@@ -21,7 +21,6 @@ Important URLS:
 - [Compare](https://acreetionos.org/compare.html): AcreetionOS vs Arch Linux, Ubuntu, Linux Mint, Fedora, and Manjaro.
 - [Lightweight Edition](https://acreetionos.org/lightweight.html): Lightweight Linux distro for old computers.
 - [AcreetionOS Immutable](https://acreetionos.org/immutable.html): Immutable Arch Linux edition focused on absolute stability.
-- [Hosting](https://acreetionos.org/hosting.html): Self-hosting with AcreetionOS.
 - [FAQ](https://acreetionos.org/faq.html): Frequently asked questions — installation, dual-booting, package management, system requirements.
 - [Community Reviews](https://acreetionos.org/community-reviews.html): User reviews and testimonials.
 - [Contributors](https://acreetionos.org/contributors.html): Contributor hub, live development stats, how to contribute.

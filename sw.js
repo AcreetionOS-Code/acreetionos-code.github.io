@@ -4,7 +4,7 @@ const STATIC_ASSETS = [
   "/", "/404.html", "/about.html", "/beginner.html", "/changelog.html",
   "/community-reviews.html", "/compare.html", "/contact.html",
   "/contributors.html", "/docs.html", "/faq.html", "/features.html",
-  "/flash.html", "/governance.html", "/hosting.html", "/immutable.html",
+  "/flash.html", "/governance.html", "/immutable.html",
   "/index.html", "/lightweight.html", "/newsletter.html", "/privacy.html",
   "/requirements.html", "/status.html", "/unofficial.html",
   "/styles.css?v=20260826", "/sidebar.css?v=20260825", "/contact.css?v=20260825",
