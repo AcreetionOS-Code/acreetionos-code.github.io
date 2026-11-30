@@ -1076,7 +1076,53 @@ async function handleNewsletterSubscribers(env) {
 
 const GH_ORG = 'AcreetionOS-Code';
 
+// Primary source for /api/community/stats: the hourly projects-feed
+// poller (workspace/projects-framework/poller.py) computes the real
+// totals server-side from the GitHub and GitLab REST APIs across all
+// four sources -- the AcreetionOS-Code org, spivanatalie64,
+// cobra3282000, and the GitLab acreetionos-code group -- and publishes
+// them, in this endpoint's response shape, at the feed URL below.
+// The previous behaviour (this Worker calling api.github.com live and
+// unauthenticated on every request) is rate-limited by GitHub from
+// shared Worker egress IPs almost all of the time, so the endpoint
+// served all-zero totals with empty repos/members arrays as its
+// normal state. The live computation is kept as a fallback, used only
+// when the feed is unreachable or malformed.
+const COMMUNITY_STATS_FEED_URL = 'https://testing.acreetionos.org/community-stats.json';
+
 async function handleCommunityStats(env) {
+  try {
+    const feedRes = await fetch(COMMUNITY_STATS_FEED_URL, {
+      headers: { 'User-Agent': 'AcreetionOS-Stats/1.0' },
+      signal: AbortSignal.timeout(8000),
+    }).catch(() => null);
+    if (feedRes && feedRes.ok) {
+      const feed = await feedRes.json();
+      if (feed && feed.totals && feed.totals.repos > 0 && Array.isArray(feed.repos) && Array.isArray(feed.members)) {
+        return new Response(JSON.stringify({
+          repos: feed.repos,
+          members: feed.members,
+          totals: {
+            repos: feed.totals.repos || 0,
+            stars: feed.totals.stars || 0,
+            forks: feed.totals.forks || 0,
+            open_issues: feed.totals.open_issues || 0,
+            members: feed.totals.members || 0,
+            recent_commits: feed.totals.recent_commits || 0,
+          },
+          latest_release: feed.latest_release || null,
+          builds: feed.builds || {},
+          updated: feed.updated || new Date().toISOString(),
+        }), {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', ...corsHeaders({ headers: { get: () => '' } }) }
+        });
+      }
+    }
+  } catch (e) {}
+  return handleCommunityStatsLive(env);
+}
+
+async function handleCommunityStatsLive(env) {
   try {
     const [reposRes, membersRes] = await Promise.all([
       fetch('https://api.github.com/orgs/' + GH_ORG + '/repos?per_page=50&sort=pushed', {
