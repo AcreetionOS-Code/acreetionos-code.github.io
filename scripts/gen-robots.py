@@ -44,7 +44,7 @@ CONTENT_API_ALLOWS = [
     "/api/news",
     "/api/counter",
     "/api/hosting/count",      # homepage ISO mirror counter (index-providers.js)
-    "/api/hosting/providers",  # provider list for index.html
+    "/api/hosting/providers",  # provider list for index.html + hosting.html
 ]
 
 # High-value content subdirectories that must be explicitly crawlable

@@ -25,52 +25,11 @@
     display: none !important;
   }
 
-  #hamburger {
-    display: flex !important;
-    top: 8px;
-    right: 12px;
-  }
-
-  /* Allow the shared sidebar drawer to work on this page. */
-  .page-wrapper {
-    transition: transform 0.3s ease;
-  }
-
-  body.sidebar-open .page-wrapper {
-    transform: translateX(300px);
-  }
-
-  #sidebar-overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 9998;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-
-  body.sidebar-open #sidebar-overlay {
-    opacity: 1;
-    visibility: visible;
-  }
-
   .search-strip {
     padding: 0.75rem 0;
   }
 
   .search-container {
     padding: 0 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  body.sidebar-open .page-wrapper {
-    transform: translateX(85vw);
-  }
-
-  #sidebar {
-    width: 85vw;
   }
 }

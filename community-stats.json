@@ -1,0 +1,3625 @@
+{
+ "repos": [
+  {
+   "name": "ace",
+   "description": "Ace - Git-native fork with workflow layer",
+   "url": "https://github.com/AcreetionOS-Code/ace",
+   "stars": 0,
+   "forks": 0,
+   "issues": 3,
+   "language": "C"
+  },
+  {
+   "name": "acreetion-appstore",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetion-appstore",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "AcreetionMediaWriter",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionMediaWriter",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "acreetionos",
+   "description": "AcreetionOS \u2014 Arch-based Linux distribution, source tree",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos",
+   "stars": 1,
+   "forks": 1,
+   "issues": 9,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-ai-docs",
+   "description": "Comprehensive AcreetionOS documentation - 73+ documents covering everything from basic Linux usage to enterprise infrastructure",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-ai-docs",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-archiso",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-archiso",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-archive-uploader",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-archive-uploader",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-awesome",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-awesome",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "acreetionos-blog",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-blog",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Astro"
+  },
+  {
+   "name": "AcreetionOS-Cinnamon-X11",
+   "description": "AcreetionOS Cinnamon X11 edition",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Cinnamon-X11",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "AcreetionOS-Cinnamon-XLibre",
+   "description": "AcreetionOS Cinnamon XLibre edition",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Cinnamon-XLibre",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-code",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-code-acreetionos",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-code-acreetionos-gnome",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-gnome",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-code-acreetionos-mate",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-mate",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-code-acreetionos-server",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-server",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "JavaScript"
+  },
+  {
+   "name": "acreetionos-code-acreetionos-terminal",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "acreetionos-code.github.io",
+   "description": "AcreetionOS Website",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
+   "stars": 1,
+   "forks": 1,
+   "issues": 57,
+   "language": "HTML"
+  },
+  {
+   "name": "acreetionos-code.gitlab.io",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.gitlab.io",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-flasher",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-flasher",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-flatpak-repo",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-flatpak-repo",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "acreetionos-gdm-es1000",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-gdm-es1000",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-gnome",
+   "description": "AcreetionOS GNOME edition \u2014 X11/XLibre",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-gnome",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-hyprland",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-hyprland",
+   "stars": 0,
+   "forks": 1,
+   "issues": 1,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-i3",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-i3",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-immutable",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-immutable",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "AcreetionOS-Mate",
+   "description": "Remember AcreetionOS GNOME? Well, we switched over because of X11. Similar feature set, same developer.",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate",
+   "stars": 1,
+   "forks": 1,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-mcp-extension",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-mcp-extension",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-memory-manager",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-memory-manager",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "acreetionos-news-tracker",
+   "description": "Aggregated Linux distro news, open source developments, security updates, and infrastructure changes.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-news-tracker",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "acreetionos-newsletter",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-newsletter",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-openbox",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-openbox",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-plasma",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-plasma",
+   "stars": 0,
+   "forks": 1,
+   "issues": 1,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-server",
+   "description": "AcreetionOS Server \u2014 headless server variant",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-server",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "acreetionos-sway",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-sway",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "AcreetionOS-Tracker",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Tracker",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "acreetionos-wallpapers",
+   "description": "Official and community wallpapers for AcreetionOS. The wallpapers page on acreetionos.org pulls from this repo. Community contributions welcome by pull request.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wallpapers",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "acreetionos-website",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-website",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "acreetionos-xen",
+   "description": "AcreetionOS Xen \u2014 auto-installing server variant tuned for Xen PVH/HVM guests",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-xen",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "acreetionos-xfce",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-xfce",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "AcreetionOS-Xlibre",
+   "description": "AcreetionOS XLibre edition",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos.gitlab.io",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos.gitlab.io",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos32",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos32",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "AcreetionOSCloud",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOSCloud",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "PHP"
+  },
+  {
+   "name": "AcreetionOS_Carousel_Wallpapers",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS_Carousel_Wallpapers",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "aiden",
+   "description": "AIDEN - AI Documentation Assistant for AcreetionOS",
+   "url": "https://github.com/AcreetionOS-Code/aiden",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "aiden-desktop",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/aiden-desktop",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "app_aosmium",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/app_aosmium",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Arch-Filling",
+   "description": "Arch Filling - A lightweight Arch Linux derivative",
+   "url": "https://github.com/AcreetionOS-Code/Arch-Filling",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "arttulos",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/arttulos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "arttulos-site",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/arttulos-site",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "build_acreetionos_iso",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/build_acreetionos_iso",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "calamares-config",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/calamares-config",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "chromiumbb",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/chromiumbb",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Scheme"
+  },
+  {
+   "name": "cinderfox",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/cinderfox",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "cinnamon-terminal",
+   "description": "Cinnamon Terminal - a fork of GNOME Terminal focused on Cinnamon Desktop integration. Read-only mirror of gitlab.acreetionos.org/acreetionos-code/cinnamon-terminal",
+   "url": "https://github.com/AcreetionOS-Code/cinnamon-terminal",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "cobra3282000-acreetionos",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/cobra3282000-acreetionos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "cobra3282000-calamares-config",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/cobra3282000-calamares-config",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "demo-repository",
+   "description": "A code repository designed to show the best GitHub has to offer.",
+   "url": "https://github.com/AcreetionOS-Code/demo-repository",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "desklet-birth",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/desklet-birth",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "docs",
+   "description": "AcreetionOS documentation \u2014 Antora-built wiki, install guide, admin guide, release notes (docs.acreetionos.org)",
+   "url": "https://github.com/AcreetionOS-Code/docs",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "ember-vulkan",
+   "description": "Mirror of the AcreetionOS GitLab repository.",
+   "url": "https://github.com/AcreetionOS-Code/ember-vulkan",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "FlatFree",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/FlatFree",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "flow-chart-software",
+   "description": "Amazintg flow chart software",
+   "url": "https://github.com/AcreetionOS-Code/flow-chart-software",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "gemini-gtk",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/gemini-gtk",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "gitlab-freedom",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/gitlab-freedom",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "gnome-calculator-cinnamon",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/gnome-calculator-cinnamon",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "harddrive-monitor",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/harddrive-monitor",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "imagetool",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/imagetool",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "ISO",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/ISO",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "iso_docker_container",
+   "description": "iso docker container",
+   "url": "https://github.com/AcreetionOS-Code/iso_docker_container",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "jalk",
+   "description": "JALK - Just Another Linux Kernel",
+   "url": "https://github.com/AcreetionOS-Code/jalk",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "Linux-Mint-Ports",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/Linux-Mint-Ports",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "llehs-emong",
+   "description": "GNOME Done the Right Way.",
+   "url": "https://github.com/AcreetionOS-Code/llehs-emong",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "machbb",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/machbb",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Scheme"
+  },
+  {
+   "name": "mdg",
+   "description": "GDM Done the Right Way.",
+   "url": "https://github.com/AcreetionOS-Code/mdg",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "messengerpwat",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/messengerpwat",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "Moxie",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/Moxie",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "natalie-acreetion-appstore",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/natalie-acreetion-appstore",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "natalie-acreetionos-code.github.io",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/natalie-acreetionos-code.github.io",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "natalie-acreetionos-gnome",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/natalie-acreetionos-gnome",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "natalie-AcreetionOS-Mate",
+   "description": "AcreetionOS MATE Edition",
+   "url": "https://github.com/AcreetionOS-Code/natalie-AcreetionOS-Mate",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "natalie-acreetionos-memory-manager",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/natalie-acreetionos-memory-manager",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "natalie-acreetionos-server",
+   "description": "AcreetionOS Server \u2014 auto-installing server ISO with full Cinnamon desktop. First-boot wizard lets you keep GUI or strip to TTY. Arch-based, just better.",
+   "url": "https://github.com/AcreetionOS-Code/natalie-acreetionos-server",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "natalie-acreetionos-terminal",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/natalie-acreetionos-terminal",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "natalie-calamares-config",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/natalie-calamares-config",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "natalie-TrumpOS",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/natalie-TrumpOS",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "oglo",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/oglo",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "openrouter-tui",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/openrouter-tui",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "OVSC",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/OVSC",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "ovsc-core",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/ovsc-core",
+   "stars": 0,
+   "forks": 0,
+   "issues": 4,
+   "language": "TypeScript"
+  },
+  {
+   "name": "ovsc-host",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/ovsc-host",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "ovsc-sidecar",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/ovsc-sidecar",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "ovsc-watcher",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/ovsc-watcher",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "Plasma-LTS",
+   "description": "PKGBUILD for KDE Plasma LTS on Arch Linux",
+   "url": "https://github.com/AcreetionOS-Code/Plasma-LTS",
+   "stars": 1,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "qt-calculator",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/qt-calculator",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "rettum",
+   "description": "Mutter Done the Right Way.",
+   "url": "https://github.com/AcreetionOS-Code/rettum",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "root-distribution",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/root-distribution",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "scrapec",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/scrapec",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "speedtest-cli",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/speedtest-cli",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "spivanatalie64.github.io",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/spivanatalie64.github.io",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "SprunglesQT",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/SprunglesQT",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "thunderos",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/thunderos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "tinyscript",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/tinyscript",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Scheme"
+  },
+  {
+   "name": "Trans_Tracker_101",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/Trans_Tracker_101",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "trumpos",
+   "description": "TrumpOS ISO builds - weekly automated",
+   "url": "https://github.com/AcreetionOS-Code/trumpos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "QML"
+  },
+  {
+   "name": "upgrade-libre",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/upgrade-libre",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "Veskto",
+   "description": "The lean, Gecko-powered Discord client built with Tauri for users who value their RAM as much as their privacy.",
+   "url": "https://github.com/AcreetionOS-Code/Veskto",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "Wallpapers",
+   "description": "AcreetionOS Wallpapers",
+   "url": "https://github.com/AcreetionOS-Code/Wallpapers",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "welcome-screen",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/welcome-screen",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "X11aw",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/X11aw",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "yacfs-kmod",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/yacfs-kmod",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "yacfs-metrics",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/yacfs-metrics",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "yacfs-replicate",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/yacfs-replicate",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "yacfs-tools",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/yacfs-tools",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "zathura",
+   "description": "zathura - a document viewer (mirror)",
+   "url": "https://github.com/AcreetionOS-Code/zathura",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": ".github",
+   "description": "Default community health files for all of my open-source projects",
+   "url": "https://github.com/spivanatalie64/.github",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "Ace",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/Ace",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "acreedom",
+   "description": "GNU IceCat source mirror for AcreetionOS \u2014 privacy-first Gecko browser",
+   "url": "https://github.com/spivanatalie64/acreedom",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "acreetboot",
+   "description": "AcreetionOS multi-OS boot orchestrator: systemd-boot -> microboot -> AcreetBootMainMenu.efi (BSD-3)",
+   "url": "https://github.com/spivanatalie64/acreetboot",
+   "stars": 0,
+   "forks": 0,
+   "issues": 4,
+   "language": "C"
+  },
+  {
+   "name": "acreetion-appstore",
+   "description": "AcreetionOS App Store \u2014 Rust-based application store for AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-appstore",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Rust"
+  },
+  {
+   "name": "acreetion-launcher",
+   "description": "Acreetion Launcher -- a Pixel Launcher clone built from LineageOS Trebuchet (Launcher3) source, for the Acreetion phone suite.",
+   "url": "https://github.com/spivanatalie64/acreetion-launcher",
+   "stars": 0,
+   "forks": 0,
+   "issues": 3,
+   "language": "Java"
+  },
+  {
+   "name": "acreetion-surf",
+   "description": "AcreetionOS Surf \u2014 WebKitGTK-based surf browser, v2.0.0",
+   "url": "https://github.com/spivanatalie64/acreetion-surf",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "C++"
+  },
+  {
+   "name": "acreetion-surf-webkit-to-firefox-addon-adapter",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/acreetion-surf-webkit-to-firefox-addon-adapter",
+   "stars": 0,
+   "forks": 0,
+   "issues": 3,
+   "language": "C"
+  },
+  {
+   "name": "AcreetionMediaWriter",
+   "description": "Fedora Media Writer Fork for AcreetionOS - Write AcreetionOS Images to Portable Media",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "acreetionos",
+   "description": "AcreetionOS \u2014 Arch Linux-based distro. Main ISO build root with Cinnamon, GNOME, Plasma, Hyprland, Sway, and more.",
+   "url": "https://github.com/spivanatalie64/acreetionos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-archive-uploader",
+   "description": "Automatically uploads AcreetionOS ISOs to the Internet Archive weekly",
+   "url": "https://github.com/spivanatalie64/acreetionos-archive-uploader",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-awesome",
+   "description": "AcreetionOS Awesome Edition \u2014 ISO build profile for the Awesome WM",
+   "url": "https://github.com/spivanatalie64/acreetionos-awesome",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Lua"
+  },
+  {
+   "name": "AcreetionOS-Cinnamon-X11",
+   "description": "AcreetionOS Cinnamon edition \u2014 X.Org Server (X11) variant. Primary mirror; AcreetionOS-Code/AcreetionOS-Cinnamon-X11 is the org-side mirror, kept in sync via sync-mirrors.sh.",
+   "url": "https://github.com/spivanatalie64/AcreetionOS-Cinnamon-X11",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "AcreetionOS-Cinnamon-XLibre",
+   "description": "AcreetionOS Cinnamon edition \u2014 XLibre (xorg-server fork) variant. Primary mirror; AcreetionOS-Code/AcreetionOS-Cinnamon-XLibre is the org-side mirror, kept in sync via sync-mirrors.sh.",
+   "url": "https://github.com/spivanatalie64/AcreetionOS-Cinnamon-XLibre",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-code",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/acreetionos-code",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-code.github.io",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/acreetionos-code.github.io",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "acreetionos-db",
+   "description": "AcreetionOS record + rate-limit store: SQLite behind a stdlib HTTP shim on the US VPS (beads ray/7k8/38u foundation)",
+   "url": "https://github.com/spivanatalie64/acreetionos-db",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-flasher",
+   "description": "AcreetionOS USB Flasher \u2014 Tauri desktop app for downloading and flashing ISOs",
+   "url": "https://github.com/spivanatalie64/acreetionos-flasher",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "acreetionos-gdm-es1000",
+   "description": "GDM + GNOME configuration patches for AMD/ATI ES1000 (R100) GPUs \u2014 making the login screen usable on legacy hardware",
+   "url": "https://github.com/spivanatalie64/acreetionos-gdm-es1000",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-gnome",
+   "description": "AcreetionOS GNOME Edition \u2014 ISO build profile for the GNOME desktop variant",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome",
+   "stars": 0,
+   "forks": 0,
+   "issues": 7,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-gnome-docs",
+   "description": "Documentation site for AcreetionOS Horizon (GNOME 48 + XLibre) \u2014 MkDocs + Material, published on Read the Docs",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome-docs",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-i3",
+   "description": "AcreetionOS I3 Edition \u2014 Community Edition ISO build profile",
+   "url": "https://github.com/spivanatalie64/acreetionos-i3",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-immutable",
+   "description": "AcreetionOS Immutable Edition \u2014 Community Edition ISO build profile",
+   "url": "https://github.com/spivanatalie64/acreetionos-immutable",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Python"
+  },
+  {
+   "name": "acreetionos-mate",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/acreetionos-mate",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-memory-manager",
+   "description": "AcreetionOS Memory Manager \u2014 C-based memory optimization tool",
+   "url": "https://github.com/spivanatalie64/acreetionos-memory-manager",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "C"
+  },
+  {
+   "name": "acreetionos-news-tracker",
+   "description": "AcreetionOS News Tracker \u2014 TypeScript-based news aggregation service",
+   "url": "https://github.com/spivanatalie64/acreetionos-news-tracker",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "TypeScript"
+  },
+  {
+   "name": "acreetionos-openbox",
+   "description": "AcreetionOS Openbox Edition \u2014 Community Edition ISO build profile",
+   "url": "https://github.com/spivanatalie64/acreetionos-openbox",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos-plasma",
+   "description": "AcreetionOS Plasma Edition \u2014 ISO build profile for the KDE Plasma desktop variant",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Shell"
+  },
+  {
+   "name": "AcreetionOS-Plasma-",
+   "description": "AcreetionOS, Plasma Community Edition.",
+   "url": "https://github.com/spivanatalie64/AcreetionOS-Plasma-",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "AcreetionOS-protonmail-bridge-docker",
+   "description": "AcreetionOS Port of ProtonMail IMAP/SMTP Bridge Docker container",
+   "url": "https://github.com/spivanatalie64/AcreetionOS-protonmail-bridge-docker",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-server",
+   "description": "AcreetionOS Server \u2014 headless server variant. Minimal, hardened, deployment-ready.",
+   "url": "https://github.com/spivanatalie64/acreetionos-server",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "acreetionos-terminal",
+   "description": "AcreetionOS Terminal \u2014 Rust-based terminal emulator for AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetionos-terminal",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Rust"
+  },
+  {
+   "name": "AcreetionOS-Tracker",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/AcreetionOS-Tracker",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "acreetionos-xfce",
+   "description": "AcreetionOS Xfce Edition \u2014 Community Edition ISO build profile",
+   "url": "https://github.com/spivanatalie64/acreetionos-xfce",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetionos32",
+   "description": "32-bit (i686) builds of AcreetionOS \u2014 from Arch Linux 32-bit repositories",
+   "url": "https://github.com/spivanatalie64/acreetionos32",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "AcreetionOS_Project_Audit_Website",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/AcreetionOS_Project_Audit_Website",
+   "stars": 0,
+   "forks": 0,
+   "issues": 16,
+   "language": "CSS"
+  },
+  {
+   "name": "AcreetionOS_Server",
+   "description": "Server deployment image for AcreetionOS repository mirrors",
+   "url": "https://github.com/spivanatalie64/AcreetionOS_Server",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos_website",
+   "description": "Mirror of acreetionos.org (AcreetionOS website) \u2014 GitHub Pages project site",
+   "url": "https://github.com/spivanatalie64/acreetionos_website",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "AcreetionOS__archiso",
+   "description": "AcreetionOS fork of archiso \u2014 ISO build tooling with DE overlay support",
+   "url": "https://github.com/spivanatalie64/AcreetionOS__archiso",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "acreetium",
+   "description": "Scaffold repo for Acreetium",
+   "url": "https://github.com/spivanatalie64/acreetium",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Acrint",
+   "description": "Scaffold repo for Acrint",
+   "url": "https://github.com/spivanatalie64/Acrint",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Acrotium",
+   "description": "Scaffold repo for Acrotium",
+   "url": "https://github.com/spivanatalie64/Acrotium",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acur-web",
+   "description": "The ACUR is an AUR mirror. This is a modernized equivalent, based on the same source. It is also including automated malware scanning during upload.",
+   "url": "https://github.com/spivanatalie64/acur-web",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Python"
+  },
+  {
+   "name": "ai-ide-templates",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/ai-ide-templates",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "aiden",
+   "description": "AIDEN AI Documentation Assistant for AcreetionOS",
+   "url": "https://github.com/spivanatalie64/aiden",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "aiden-desktop",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/aiden-desktop",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "ajs-compiler",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/ajs-compiler",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "android-titanium-browser",
+   "description": "Secure open-source Android browser with support for extensions",
+   "url": "https://github.com/spivanatalie64/android-titanium-browser",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "android_device_blu_bold_n2",
+   "description": "Device tree for BLU Bold N2 - LineageOS 23",
+   "url": "https://github.com/spivanatalie64/android_device_blu_bold_n2",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Makefile"
+  },
+  {
+   "name": "android_kernel_blu_bold_n2",
+   "description": "Linux kernel source for BLU Bold N2 - LineageOS 23",
+   "url": "https://github.com/spivanatalie64/android_kernel_blu_bold_n2",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Android_Website",
+   "description": "Android/Sprungles project website",
+   "url": "https://github.com/spivanatalie64/Android_Website",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "app_acreedom",
+   "description": "Acreedom build scripts, patches, and CI \u2014 IceCat fork for AcreetionOS",
+   "url": "https://github.com/spivanatalie64/app_acreedom",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "app_acreetium",
+   "description": "Acreetium build scripts, patches, and CI \u2014 Chromium fork for AcreetionOS",
+   "url": "https://github.com/spivanatalie64/app_acreetium",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "app_aosmium",
+   "description": "AOSmium - The AXP.OS browser",
+   "url": "https://github.com/spivanatalie64/app_aosmium",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "app_manager",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/app_manager",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "Arch-Hyprland",
+   "description": "Hyprland installer for Arch Linux distros",
+   "url": "https://github.com/spivanatalie64/Arch-Hyprland",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "archiso-bootcamp-academy",
+   "description": "An online teaching environment with one scope: teaching people how to build Arch Linux ISO images, so they can build their own flavours.",
+   "url": "https://github.com/spivanatalie64/archiso-bootcamp-academy",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "archiso-teaching-environment",
+   "description": "Upstream archiso mirror, the plan for the ArchISO Bootcamp Academy (issue #2), and the reference implementation its lab checks compare against.",
+   "url": "https://github.com/spivanatalie64/archiso-teaching-environment",
+   "stars": 0,
+   "forks": 0,
+   "issues": 11,
+   "language": null
+  },
+  {
+   "name": "arrow-machine",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/arrow-machine",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "arttulos",
+   "description": "ArttulOS Linux distribution for everyone",
+   "url": "https://github.com/spivanatalie64/arttulos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 123,
+   "language": "C"
+  },
+  {
+   "name": "auto-translate-pdf-reader",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/auto-translate-pdf-reader",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "autopost",
+   "description": "AI-powered automated social media posting tool",
+   "url": "https://github.com/spivanatalie64/autopost",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "AVX2SSE2",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/AVX2SSE2",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "blake3-wasm",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/blake3-wasm",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "Bob",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/Bob",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "Brakinator",
+   "description": "HandBrake with additional codec support",
+   "url": "https://github.com/spivanatalie64/Brakinator",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "browsers",
+   "description": "TODO/FIXME aggregation tool \u2014 scans repositories for code markers",
+   "url": "https://github.com/spivanatalie64/browsers",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": null
+  },
+  {
+   "name": "browser_translator_chromium_extension",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/browser_translator_chromium_extension",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "build_acreetionos_iso",
+   "description": "Standardized non-interactive build & test pipeline for all AcreetionOS distro variants",
+   "url": "https://github.com/spivanatalie64/build_acreetionos_iso",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Shell"
+  },
+  {
+   "name": "c920driver",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/c920driver",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "calamares-config-xfce",
+   "description": "Calamares installer configuration for XFCE desktop",
+   "url": "https://github.com/spivanatalie64/calamares-config-xfce",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "cellboot",
+   "description": "CellBoot \u2014 Windows bootloader replacement for the AcreetBoot chain (AcreetionOS): official Windows boot files as a KVM guest, host EFI chain AcreetionOS-owned",
+   "url": "https://github.com/spivanatalie64/cellboot",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Shell"
+  },
+  {
+   "name": "chromiumbb",
+   "description": "Chromium build tool \u2014 replacement for depot_tools/gn/ninja",
+   "url": "https://github.com/spivanatalie64/chromiumbb",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Scheme"
+  },
+  {
+   "name": "chromiumPWA",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/chromiumPWA",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "JavaScript"
+  },
+  {
+   "name": "cinderfox",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/cinderfox",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "cinnamon-accessibility",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/cinnamon-accessibility",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "cinnamon-terminal",
+   "description": "Cinnamon Terminal - a fork of GNOME Terminal focused on Cinnamon Desktop integration. Read-only mirror of gitlab.acreetionos.org/acreetionos-code/cinnamon-terminal",
+   "url": "https://github.com/spivanatalie64/cinnamon-terminal",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "cinnamon-wayland",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/cinnamon-wayland",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "citizen-audit",
+   "description": "Citizen audit of Washington state government -- audit.nataliespiva.us. The public's alternative records department: case files, source documents, and the site that publishes them.",
+   "url": "https://github.com/spivanatalie64/citizen-audit",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "codeberg-tool",
+   "description": "CLI tool for Codeberg (Forgejo/Gitea) \u2014 manage repos, auth, push",
+   "url": "https://github.com/spivanatalie64/codeberg-tool",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "cookie",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/cookie",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Cost-of-Living",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/Cost-of-Living",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "DAN-Qwen3-1.7B",
+   "description": "DAN-Qwen3-1.7B model from UnfilteredAI (Hugging Face)",
+   "url": "https://github.com/spivanatalie64/DAN-Qwen3-1.7B",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "darren",
+   "description": "Darren Clift \u2014 personal site",
+   "url": "https://github.com/spivanatalie64/darren",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "datcord",
+   "description": "An open-source Discord client that uses Firefox and Neutron",
+   "url": "https://github.com/spivanatalie64/datcord",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "davinci-resolve",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/davinci-resolve",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "deepseek-cli",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/deepseek-cli",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "demo-test-project",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/demo-test-project",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "dl380g7-boot-decoded",
+   "description": "Every scary boot message of a 2010-era HP ProLiant DL380 G7, decoded",
+   "url": "https://github.com/spivanatalie64/dl380g7-boot-decoded",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "doc-apocalypse",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/doc-apocalypse",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "drug_and_supplement_bulk_suppliers_search_engine",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/drug_and_supplement_bulk_suppliers_search_engine",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "ember-vulkan",
+   "description": "Ember Vulkan \u2014 Original software Vulkan ICD (Installable Client Driver) for legacy hardware without GPU Vulkan support",
+   "url": "https://github.com/spivanatalie64/ember-vulkan",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "Ermine",
+   "description": "Deploy Stoat on your own infrastructure",
+   "url": "https://github.com/spivanatalie64/Ermine",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "error-stack-parser-es",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/error-stack-parser-es",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "FlatFree",
+   "description": "FlatFree \u2014 A community Flatpak repository, free and open for everyone",
+   "url": "https://github.com/spivanatalie64/FlatFree",
+   "stars": 1,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "flathub",
+   "description": "Issue tracker and new submissions",
+   "url": "https://github.com/spivanatalie64/flathub",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "flow-chart-software",
+   "description": "Amazintg flow chart software with advanced visual capabilities",
+   "url": "https://github.com/spivanatalie64/flow-chart-software",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "fluorite",
+   "description": "Cromite a Bromite fork with ad blocking and privacy enhancements; take back your browser!",
+   "url": "https://github.com/spivanatalie64/fluorite",
+   "stars": 1,
+   "forks": 0,
+   "issues": 3,
+   "language": "C++"
+  },
+  {
+   "name": "fluoritide",
+   "description": "LTS/ESR build of fluorite",
+   "url": "https://github.com/spivanatalie64/fluoritide",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "C++"
+  },
+  {
+   "name": "for-web",
+   "description": "Stoat for Web - browser application",
+   "url": "https://github.com/spivanatalie64/for-web",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "FreedomOffice",
+   "description": "FreedomOffice - A free, open-source office suite with Microsoft Office-compatible UI. Fork of LibreOffice with MS Office Ribbon UI, zero telemetry, and full .docx/.xlsx/.pptx support.",
+   "url": "https://github.com/spivanatalie64/FreedomOffice",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "freeman",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/freeman",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "gemini-gtk",
+   "description": "GTK3 Google Gemini AI application",
+   "url": "https://github.com/spivanatalie64/gemini-gtk",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "Gentoo-Installer",
+   "description": "Gentoo Linux guided installer",
+   "url": "https://github.com/spivanatalie64/Gentoo-Installer",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "ghghhgghjf",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/ghghhgghjf",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "git",
+   "description": "Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget (https://gitgitgadget.github.io/). Please follow Documentation/SubmittingPatches procedure for any of your improvements.",
+   "url": "https://github.com/spivanatalie64/git",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "gnome-software-gtk3",
+   "description": "GTK3 port of GNOME Software with performance improvements",
+   "url": "https://github.com/spivanatalie64/gnome-software-gtk3",
+   "stars": 0,
+   "forks": 0,
+   "issues": 8,
+   "language": "C"
+  },
+  {
+   "name": "google-chrome-aur",
+   "description": "AUR package auto-updater for google-chrome (stable)",
+   "url": "https://github.com/spivanatalie64/google-chrome-aur",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "gvoice-native",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/gvoice-native",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "hydrogenos",
+   "description": "HydrogenOS -- independent copy based on AcreetionOS (AcreetionOS-Code/acreetionos); see README for credit.",
+   "url": "https://github.com/spivanatalie64/hydrogenos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "hydrogenos-cinnamon-wayland",
+   "description": "Org-side mirror of spivanatalie64/AcreetionOS-Cinnamon-Wayland. Synced via sync-mirrors.sh \u2014 do not commit here directly.",
+   "url": "https://github.com/spivanatalie64/hydrogenos-cinnamon-wayland",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-cinnamon-x11",
+   "description": "AcreetionOS Cinnamon X11 edition",
+   "url": "https://github.com/spivanatalie64/hydrogenos-cinnamon-x11",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-cinnamon-xlibre",
+   "description": "AcreetionOS Cinnamon XLibre edition",
+   "url": "https://github.com/spivanatalie64/hydrogenos-cinnamon-xlibre",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-gnome",
+   "description": "AcreetionOS GNOME edition \u2014 X11/XLibre",
+   "url": "https://github.com/spivanatalie64/hydrogenos-gnome",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-hyprland",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/hydrogenos-hyprland",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-i3",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/hydrogenos-i3",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-immutable",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/hydrogenos-immutable",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-mate",
+   "description": "Remember AcreetionOS GNOME? Well, we switched over because of X11. Similar feature set, same developer.",
+   "url": "https://github.com/spivanatalie64/hydrogenos-mate",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-openbox",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/hydrogenos-openbox",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-plasma",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/hydrogenos-plasma",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-proxmox-image",
+   "description": "AcreetionOS Proxmox ISO Variant for those using Proxmox",
+   "url": "https://github.com/spivanatalie64/hydrogenos-proxmox-image",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-server",
+   "description": "AcreetionOS Server \u2014 headless server variant",
+   "url": "https://github.com/spivanatalie64/hydrogenos-server",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-sway",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/hydrogenos-sway",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hydrogenos-xen",
+   "description": "AcreetionOS Xen \u2014 auto-installing server variant tuned for Xen PVH/HVM guests",
+   "url": "https://github.com/spivanatalie64/hydrogenos-xen",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "hyperpick",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/hyperpick",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "icecat-lite",
+   "description": "Minimal GNU IceCat distribution for AcreetIONOS - stripped gnuzilla build with lightweight replacements",
+   "url": "https://github.com/spivanatalie64/icecat-lite",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "imagetool",
+   "description": "CLI image editor \u2014 blur, darken, watermark removal with OpenCV",
+   "url": "https://github.com/spivanatalie64/imagetool",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "invidious-companion",
+   "description": "Invidious companion for handling video streams - based on youtube.js",
+   "url": "https://github.com/spivanatalie64/invidious-companion",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "ion-website",
+   "description": "Ion: The modern open-source Android ROM website",
+   "url": "https://github.com/spivanatalie64/ion-website",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "ISO",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/ISO",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "jalk",
+   "description": "JALK - Just Another Linux Kernel",
+   "url": "https://github.com/spivanatalie64/jalk",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "k9-desktop",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/k9-desktop",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "kleur",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/kleur",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "kv-asset-handler",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/kv-asset-handler",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "license-list-data",
+   "description": "Various data formats for the SPDX License List including RDFa, HTML, Text, and JSON",
+   "url": "https://github.com/spivanatalie64/license-list-data",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "license-list-XML",
+   "description": "Source XML and test text files for the SPDX License List",
+   "url": "https://github.com/spivanatalie64/license-list-XML",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "linux-hwe",
+   "description": "Hardware Enablement kernel for Arch Linux",
+   "url": "https://github.com/spivanatalie64/linux-hwe",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": null
+  },
+  {
+   "name": "Linux-Mint-Ports",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/Linux-Mint-Ports",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "linux-xanmod-edge-acreetionos-autobuild",
+   "description": "The Linux Xanmod Edge kernel autobuilds.",
+   "url": "https://github.com/spivanatalie64/linux-xanmod-edge-acreetionos-autobuild",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "literature",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/literature",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "HTML"
+  },
+  {
+   "name": "llehs-emong",
+   "description": "GNOME Done the Right Way.",
+   "url": "https://github.com/spivanatalie64/llehs-emong",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "machbb",
+   "description": "mach, but better \u2014 build tool for Firefox/IceCat/Acreedom",
+   "url": "https://github.com/spivanatalie64/machbb",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Scheme"
+  },
+  {
+   "name": "mdg",
+   "description": "GDM Done the Right Way.",
+   "url": "https://github.com/spivanatalie64/mdg",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "mds-core-wall",
+   "description": "MDS mitigation without disabling SMT: cpuset walls for Docker containers and KVM guests",
+   "url": "https://github.com/spivanatalie64/mds-core-wall",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "mesa-software-rendering",
+   "description": "Silence Mesa DRI3 warnings on GPUs without a 3D engine by forcing llvmpipe",
+   "url": "https://github.com/spivanatalie64/mesa-software-rendering",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Messenger-pwa",
+   "description": "Facebook Messenger Electron application",
+   "url": "https://github.com/spivanatalie64/Messenger-pwa",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "messengerpwat",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/messengerpwat",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "meta-linux-controller",
+   "description": "A control daemon for Natalie's Linux PC: eyes (screenshot + UI tree) and hands (input, shell) for Muse, over Tailscale.",
+   "url": "https://github.com/spivanatalie64/meta-linux-controller",
+   "stars": 0,
+   "forks": 0,
+   "issues": 17,
+   "language": null
+  },
+  {
+   "name": "mimick",
+   "description": "Immich client for Linux \u2014 background sync, library browser, album sync, and search. Built with RUST and GTK4, Adwaitaa",
+   "url": "https://github.com/spivanatalie64/mimick",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "miniflare",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/miniflare",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "mintinstall-acreetinos-port",
+   "description": "Software Manager for AcreetionOS (Arch Linux port of Linux Mint mintinstall) \u2014 Flatpak + pacman. Cherry-picks upstream only.",
+   "url": "https://github.com/spivanatalie64/mintinstall-acreetinos-port",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "mintinstall-acreetionos-port",
+   "description": "Software Manager for AcreetionOS (Arch Linux port of Linux Mint mintinstall) \u2014 Flatpak + pacman. Cherry-picks upstream only.",
+   "url": "https://github.com/spivanatalie64/mintinstall-acreetionos-port",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "Python"
+  },
+  {
+   "name": "mixee",
+   "description": "MixPost Android social media client",
+   "url": "https://github.com/spivanatalie64/mixee",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "muse-ai-webapp",
+   "description": "Chat with Meta's Muse through a Firefox/Gecko backend",
+   "url": "https://github.com/spivanatalie64/muse-ai-webapp",
+   "stars": 0,
+   "forks": 0,
+   "issues": 4,
+   "language": "TypeScript"
+  },
+  {
+   "name": "muse-browser",
+   "description": "A browser project by Natalie Cole-Clift.",
+   "url": "https://github.com/spivanatalie64/muse-browser",
+   "stars": 0,
+   "forks": 0,
+   "issues": 12,
+   "language": "Python"
+  },
+  {
+   "name": "my-tool",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/my-tool",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "natalieos",
+   "description": "NatalieOS - Arch Linux-based live/install ISO",
+   "url": "https://github.com/spivanatalie64/natalieos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "neutron",
+   "description": "A tool for creating Progressive Web Applications using Firefox and Gecko",
+   "url": "https://github.com/spivanatalie64/neutron",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "nova-browser",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/nova-browser",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "oglo",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/oglo",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "openrouter-tui",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/openrouter-tui",
+   "stars": 0,
+   "forks": 0,
+   "issues": 10,
+   "language": "Python"
+  },
+  {
+   "name": "ovmf-stable",
+   "description": "Mirror of the latest EDK II long-term stable (LTS) branch, for OVMF firmware \u2014 AcreetionOS",
+   "url": "https://github.com/spivanatalie64/ovmf-stable",
+   "stars": 0,
+   "forks": 0,
+   "issues": 9,
+   "language": "C"
+  },
+  {
+   "name": "OVSC",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/OVSC",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "pacman-remove",
+   "description": "pacman fork where you must first admit you are a dork, where n is the default answer, and where --noconfirm_IknowwhatIamdoing is the only yes. (upstream v7.1.0-9-g54d9411)",
+   "url": "https://github.com/spivanatalie64/pacman-remove",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "pamac",
+   "description": "Graphical Package Manager for Manjaro Linux with Alpm, AUR, Appstream, Flatpak and Snap support",
+   "url": "https://github.com/spivanatalie64/pamac",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "path-to-regexp",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/path-to-regexp",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "pathe",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/pathe",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "playwright-core",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/playwright-core",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "PRJCTNatalie",
+   "description": "Natalie \u2014 an AI agent named after her maintainer. Rust, CLI + HTTP, OpenAI-compatible, local AI deploy via llama.cpp.",
+   "url": "https://github.com/spivanatalie64/PRJCTNatalie",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "proprietary_vendor_blu",
+   "description": "Proprietary vendor files for BLU devices - LineageOS",
+   "url": "https://github.com/spivanatalie64/proprietary_vendor_blu",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Makefile"
+  },
+  {
+   "name": "qt-calculator",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/qt-calculator",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "reason",
+   "description": "AI-native Git client dashboard \u2014 every repo, every branch, every agent session, on one board.",
+   "url": "https://github.com/spivanatalie64/reason",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": null
+  },
+  {
+   "name": "rettum",
+   "description": "Mutter Done the Right Way.",
+   "url": "https://github.com/spivanatalie64/rettum",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "ScrapeC",
+   "description": "Modularized ScrapeC project",
+   "url": "https://github.com/spivanatalie64/ScrapeC",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Rust"
+  },
+  {
+   "name": "semver",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/semver",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "servo-messages",
+   "description": "Servo-messages is a webapp backend based on the experimental Servo Rust backend. This is the new framework being developed for Mozilla Firefox (Trademarked).",
+   "url": "https://github.com/spivanatalie64/servo-messages",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "set-default-app",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/set-default-app",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "sharp",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/sharp",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "Slave_Trade_Data",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/Slave_Trade_Data",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "SLK",
+   "description": "Sprungles' Linux Kernel Builds \u2014 hardware-tuned custom kernels",
+   "url": "https://github.com/spivanatalie64/SLK",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Shell"
+  },
+  {
+   "name": "SLK-TUI",
+   "description": "Sprungles' Linux Kernel TUI \u2014 terminal UI for custom kernel builds",
+   "url": "https://github.com/spivanatalie64/SLK-TUI",
+   "stars": 0,
+   "forks": 0,
+   "issues": 1,
+   "language": "Shell"
+  },
+  {
+   "name": "SnapFree",
+   "description": "SnapFree \u2014 community Snap repository, free and open for everyone (snap equivalent of FlatFree)",
+   "url": "https://github.com/spivanatalie64/SnapFree",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "spass",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/spass",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "spivanatalie64.github.io",
+   "description": "AcreetionOS personal and project websites \u2014 natalie.acreetionos.org & darren.acreetionos.org (GitHub Pages)",
+   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io",
+   "stars": 0,
+   "forks": 0,
+   "issues": 4,
+   "language": "HTML"
+  },
+  {
+   "name": "SprunglesQT",
+   "description": "The ultra-lightweight Qt desktop \u2014 stripped of bloat, built for speed. A fork of LXQt.",
+   "url": "https://github.com/spivanatalie64/SprunglesQT",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "stormos-build-files",
+   "description": "StormOS Linux distribution build files and configuration",
+   "url": "https://github.com/spivanatalie64/stormos-build-files",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "CSS"
+  },
+  {
+   "name": "supports-color",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/supports-color",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "tinyscript",
+   "description": "Tinyscript \u2014 a libre JavaScript alternative for Firefox, written in GNU Guile",
+   "url": "https://github.com/spivanatalie64/tinyscript",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Scheme"
+  },
+  {
+   "name": "titanium-browser",
+   "description": "Titanium Browser for Linux",
+   "url": "https://github.com/spivanatalie64/titanium-browser",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "titanium-browser-linux",
+   "description": "Titanium Browser for Linux",
+   "url": "https://github.com/spivanatalie64/titanium-browser-linux",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "C++"
+  },
+  {
+   "name": "Trans_Tracker_101",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/Trans_Tracker_101",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "TypeScript"
+  },
+  {
+   "name": "trump-linux",
+   "description": "Arch Linux themed around Donald Trump",
+   "url": "https://github.com/spivanatalie64/trump-linux",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "TrumpOS-Calamares-Configs",
+   "description": "TrumpOS Calamares installer configurations",
+   "url": "https://github.com/spivanatalie64/TrumpOS-Calamares-Configs",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "ublock-origin-falkon-port",
+   "description": "Port of uBlock Origin for Falkon browser",
+   "url": "https://github.com/spivanatalie64/ublock-origin-falkon-port",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "undici",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/undici",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "unenv",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/unenv",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "unenv-preset",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/unenv-preset",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "update_script",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/update_script",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Veskto",
+   "description": "The lean, Gecko-powered Discord client built with Tauri for users who value their RAM as much as their privacy.",
+   "url": "https://github.com/spivanatalie64/Veskto",
+   "stars": 0,
+   "forks": 0,
+   "issues": 24,
+   "language": "TypeScript"
+  },
+  {
+   "name": "vesktop-linux-mobile",
+   "description": "Vesktop Discord client adapted for Linux Mobile",
+   "url": "https://github.com/spivanatalie64/vesktop-linux-mobile",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "virtsudo",
+   "description": "Virtual sudo environment inside a container \u2014 runs sudo commands in podman/docker, outputs to host filesystem",
+   "url": "https://github.com/spivanatalie64/virtsudo",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "weave",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/weave",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Rust"
+  },
+  {
+   "name": "webapp-manager",
+   "description": "Run websites as if they were apps (using GNU IceCat)",
+   "url": "https://github.com/spivanatalie64/webapp-manager",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "websites",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/websites",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "window-tiler",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/window-tiler",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "wrangler",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/wrangler",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "ws",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/ws",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "xserver",
+   "description": "XLibre X11 display server fork",
+   "url": "https://github.com/spivanatalie64/xserver",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "yacfs-kmod",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/yacfs-kmod",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "yacfs-metrics",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/yacfs-metrics",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "yacfs-replicate",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/yacfs-replicate",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "yacfs-tools",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/yacfs-tools",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "youch",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/youch",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "youch-core",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/youch-core",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "zathura",
+   "description": "Document viewer",
+   "url": "https://github.com/spivanatalie64/zathura",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetion-assets",
+   "description": "",
+   "url": "https://github.com/cobra3282000/acreetion-assets",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetion-git-xfce-iso",
+   "description": "",
+   "url": "https://github.com/cobra3282000/acreetion-git-xfce-iso",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetion-iso",
+   "description": "",
+   "url": "https://github.com/cobra3282000/acreetion-iso",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos",
+   "description": "AcreetionOS",
+   "url": "https://github.com/cobra3282000/acreetionos",
+   "stars": 2,
+   "forks": 1,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "AcreetionOS-Netinstall",
+   "description": "AcreetionOS-netinstall",
+   "url": "https://github.com/cobra3282000/AcreetionOS-Netinstall",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "AcreetionOS-Plasma-Dracut",
+   "description": "AcreetionOS-Plasma-With-Dracut",
+   "url": "https://github.com/cobra3282000/AcreetionOS-Plasma-Dracut",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-xlibre",
+   "description": "",
+   "url": "https://github.com/cobra3282000/acreetionos-xlibre",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "AcreetionOS-zen",
+   "description": "",
+   "url": "https://github.com/cobra3282000/AcreetionOS-zen",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "blunt",
+   "description": "blunt force log scanner for arch servers.  written is python",
+   "url": "https://github.com/cobra3282000/blunt",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "builds",
+   "description": "",
+   "url": "https://github.com/cobra3282000/builds",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "calamares",
+   "description": "calamares installer",
+   "url": "https://github.com/cobra3282000/calamares",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "calamares-conf",
+   "description": "",
+   "url": "https://github.com/cobra3282000/calamares-conf",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "calamares-config",
+   "description": "",
+   "url": "https://github.com/cobra3282000/calamares-config",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "calamares-config-net",
+   "description": "",
+   "url": "https://github.com/cobra3282000/calamares-config-net",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "calamares-config-netinstall",
+   "description": "",
+   "url": "https://github.com/cobra3282000/calamares-config-netinstall",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "calamares-config-test",
+   "description": "",
+   "url": "https://github.com/cobra3282000/calamares-config-test",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "calamares-config-zen",
+   "description": "",
+   "url": "https://github.com/cobra3282000/calamares-config-zen",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
+   "name": "calamaresos",
+   "description": "Distribution-independent installer framework",
+   "url": "https://github.com/cobra3282000/calamaresos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C++"
+  },
+  {
+   "name": "cinnamon-configs",
+   "description": "",
+   "url": "https://github.com/cobra3282000/cinnamon-configs",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "drinfo",
+   "description": "A Linux CLI tool for physical and network drive information",
+   "url": "https://github.com/cobra3282000/drinfo",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "fastfetch",
+   "description": "A maintained, feature-rich and performance oriented, neofetch like system information tool.",
+   "url": "https://github.com/cobra3282000/fastfetch",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "installer",
+   "description": "using q-basic 64 to write installer for arch based installers",
+   "url": "https://github.com/cobra3282000/installer",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "installer_text",
+   "description": "",
+   "url": "https://github.com/cobra3282000/installer_text",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "LightHouseLinuxMasterMDFiles",
+   "description": "Markdown Files form Roadmap",
+   "url": "https://github.com/cobra3282000/LightHouseLinuxMasterMDFiles",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "repo_download",
+   "description": "arch repo downloader",
+   "url": "https://github.com/cobra3282000/repo_download",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "stormos-calamares",
+   "description": "stormos-calamares",
+   "url": "https://github.com/cobra3282000/stormos-calamares",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "stormos-PKGBUILDs",
+   "description": "",
+   "url": "https://github.com/cobra3282000/stormos-PKGBUILDs",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "stormos-vida-config",
+   "description": "",
+   "url": "https://github.com/cobra3282000/stormos-vida-config",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "system-drivers",
+   "description": "",
+   "url": "https://github.com/cobra3282000/system-drivers",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "C"
+  },
+  {
+   "name": "video-detect",
+   "description": "",
+   "url": "https://github.com/cobra3282000/video-detect",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "Ember-Vulkan",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/ember-vulkan",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetion-mail",
+   "description": "AcreetionOS Mail \u2014 custom mailcow fork with lightweight DB-backed webmail (replaces SOGo). Themed from acreetionos-code.github.io.",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetion-mail",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos.gitlab.io",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos.gitlab.io",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "AcreetionOS-Code",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-code.gitlab.io",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-gdm-es1000",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-gdm-es1000",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-code",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-code",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "AcreetionOS-archiso",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-archiso",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos32",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos32",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-code.github.io",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-code.github.io",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetion-appstore",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetion-appstore",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-flatpak-repo",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-flatpak-repo",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-archive-uploader",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-archive-uploader",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-blog",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-blog",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-newsletter",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-newsletter",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-news-tracker",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-news-tracker",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-memory-manager",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-memory-manager",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "build_acreetionos_iso",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/build_acreetionos_iso",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-terminal",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-terminal",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-flasher",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-flasher",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "AcreetionOS-Cinnamon-Wayland",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/AcreetionOS-Cinnamon-Wayland",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-awesome",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-awesome",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-xfce",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-xfce",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-sway",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-sway",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-server",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-server",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-plasma",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-plasma",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-openbox",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-openbox",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-mate",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-mate",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-immutable",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-immutable",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-i3",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-i3",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-hyprland",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-hyprland",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos-gnome",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos-gnome",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "acreetionos",
+   "description": "",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/acreetionos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "cinnamon-terminal",
+   "description": "Cinnamon Terminal - a fork of GNOME Terminal focused on Cinnamon Desktop integration. Tracks upstream GNOME Terminal.",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/cinnamon-terminal",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  },
+  {
+   "name": "trumpos",
+   "description": "TrumpOS ISO builds - weekly automated",
+   "url": "https://gitlab.acreetionos.org/acreetionos-code/trumpos",
+   "stars": 0,
+   "forks": 1,
+   "issues": 0,
+   "language": null
+  }
+ ],
+ "members": [
+  {
+   "login": "00Phonix00",
+   "avatar": "https://avatars.githubusercontent.com/u/221158865?v=4",
+   "url": "https://github.com/00Phonix00"
+  },
+  {
+   "login": "cobra3282000",
+   "avatar": "https://avatars.githubusercontent.com/u/77239090?v=4",
+   "url": "https://github.com/cobra3282000"
+  },
+  {
+   "login": "spivanatalie64",
+   "avatar": "https://avatars.githubusercontent.com/u/246875753?v=4",
+   "url": "https://github.com/spivanatalie64"
+  }
+ ],
+ "totals": {
+  "repos": 395,
+  "stars": 8,
+  "forks": 15,
+  "open_issues": 376,
+  "members": 3
+ },
+ "per_source": {
+  "github-org:AcreetionOS-Code": {
+   "repos": 116,
+   "stars": 4,
+   "issues": 87
+  },
+  "github-user:spivanatalie64": {
+   "repos": 215,
+   "stars": 2,
+   "issues": 289
+  },
+  "github-user:cobra3282000": {
+   "repos": 30,
+   "stars": 2,
+   "issues": 0
+  },
+  "gitlab-group:acreetionos-code": {
+   "repos": 34,
+   "issues": 0
+  }
+ },
+ "team_detail": {
+  "github_org_members": [
+   "00Phonix00",
+   "cobra3282000",
+   "spivanatalie64"
+  ],
+  "github_accounts": [
+   "spivanatalie64",
+   "cobra3282000"
+  ],
+  "gitlab_group_members": [
+   "natalie"
+  ],
+  "unique_people": [
+   "00Phonix00",
+   "cobra3282000",
+   "spivanatalie64"
+  ]
+ },
+ "latest_release": null,
+ "updated": "2026-11-30T11:33:17.832963+00:00"
+}

@@ -1,0 +1,1206 @@
+{
+ "entries": [
+  {
+   "sha": "f78a6012274b",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Merge main into release-1: remove bundled wifi-connection binaries, add wifi-connection package, stop ignoring packages in build",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/f78a6012274b1a8dcc3cfc853b15701c16b6794d",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "788098271a3c",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Remove IgnorePkg from pacman.conf",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/788098271a3c47b5e65f11045b326b767ee594a9",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "c574d668a61e",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Add wifi-connection to package list",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/c574d668a61eeef2ec085035034191943fcd1103",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "94cad4d42f9f",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Remove bundled wifi-connection binaries and blacklist package",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/94cad4d42f9f583aa34826334b1bd99ee2aeff0b",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ebfbf320e7d7",
+   "repo": "wifi-connection",
+   "message": "Initial commit",
+   "date": "2026-11-28",
+   "author": "Darren",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/wifi-connection/-/commit/ebfbf320e7d787da8976dcfc1742d551acd7d846",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "5f22b4940efa",
+   "repo": "acreetionos-wayland",
+   "message": "Remove IgnorePkg from pacman.conf",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-wayland/-/commit/5f22b4940eface927a6b0927709f4030e1650b18",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "788098271a3c",
+   "repo": "acreetionos-xlibre",
+   "message": "Remove IgnorePkg from pacman.conf",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-xlibre/-/commit/788098271a3c47b5e65f11045b326b767ee594a9",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "3856e877f908",
+   "repo": "acreetionos",
+   "message": "Remove IgnorePkg from pacman.conf",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos/-/commit/3856e877f908694f49eb46f19f84ceb327b650b2",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "6c7c8f65c399",
+   "repo": "acreetionos-wayland",
+   "message": "Add wifi-connection to package list",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-wayland/-/commit/6c7c8f65c39955349026708b22f756daf18edd72",
+   "category": "package",
+   "source": "GitLab"
+  },
+  {
+   "sha": "c574d668a61e",
+   "repo": "acreetionos-xlibre",
+   "message": "Add wifi-connection to package list",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-xlibre/-/commit/c574d668a61eeef2ec085035034191943fcd1103",
+   "category": "package",
+   "source": "GitLab"
+  },
+  {
+   "sha": "05b3e6324d24",
+   "repo": "acreetionos",
+   "message": "Add wifi-connection to package list",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos/-/commit/05b3e6324d24f6a43f52fd2b20bef1c495310693",
+   "category": "package",
+   "source": "GitLab"
+  },
+  {
+   "sha": "5c5cfd733dcc",
+   "repo": "acreetionos-wayland",
+   "message": "Remove bundled wifi-connection binaries and blacklist package",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-wayland/-/commit/5c5cfd733dcc8fa9ac465dcebb2a8471d3f7e55f",
+   "category": "package",
+   "source": "GitLab"
+  },
+  {
+   "sha": "94cad4d42f9f",
+   "repo": "acreetionos-xlibre",
+   "message": "Remove bundled wifi-connection binaries and blacklist package",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-xlibre/-/commit/94cad4d42f9f583aa34826334b1bd99ee2aeff0b",
+   "category": "package",
+   "source": "GitLab"
+  },
+  {
+   "sha": "3afbc6662e0a",
+   "repo": "acreetionos",
+   "message": "Remove bundled wifi-connection binaries and blacklist package",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos/-/commit/3afbc6662e0aa12c40d003339644663a22c5ebe9",
+   "category": "package",
+   "source": "GitLab"
+  },
+  {
+   "sha": "0c7ea324f313",
+   "repo": "wifi-connection",
+   "message": "re-created wifi-connection 1) in C 2) it was missing from repo",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/wifi-connection/-/commit/0c7ea324f31394120a8cf34846cb305216653768",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "c337a431e150",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Merge main into release-1: nvidia no-signal boot fix (kms hook)",
+   "date": "2026-11-26",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/c337a431e15066b474433453cbd00ce73ec861ad",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "458b44728217",
+   "repo": "acreetionos",
+   "message": "Add kms hook to live initramfs config to fix nvidia no-signal boot",
+   "date": "2026-11-26",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos/-/commit/458b447282174f7e9c42201eeb88f122e92686a9",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "16dba6ecfa24",
+   "repo": "acreetionos-xlibre",
+   "message": "Add kms hook to live initramfs config to fix nvidia no-signal boot",
+   "date": "2026-11-26",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-xlibre/-/commit/16dba6ecfa24fcfc9364eb474a9fa7515aa005af",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "d4c5dc508d00",
+   "repo": "meta-linux-controller",
+   "message": "Add Apache License 2.0 (matches muse-browser and acreetion-launcher)",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/meta-linux-controller/commit/d4c5dc508d004ef374f28b11458eac09e5cf8643",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d199e2c2cd27",
+   "repo": "meta-linux-controller",
+   "message": "Initial README",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/meta-linux-controller/commit/d199e2c2cd278af122c57321e5fd20adc9e173a8",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "cbce3215dd0e",
+   "repo": "muse-browser",
+   "message": "Bump actions to Node 24 versions (checkout v5, upload-artifact v5)",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/muse-browser/commit/cbce3215dd0ed1fb84de9787a34c33921a353b39",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a69ca90c62a2",
+   "repo": "muse-browser",
+   "message": "Merge Sprint 1 -- Foundations (three engine tracks, ESR default)",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/muse-browser/commit/a69ca90c62a2efa62c99cacb69591f3ae82ebe56",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a9b3d219a679",
+   "repo": "muse-browser",
+   "message": "Default track: Firefox ESR (Natalie's decision, 2026-11-25)",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/muse-browser/commit/a9b3d219a6793b4333d0cdc9a30afb97a0e7a755",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a0d31a70e2b6",
+   "repo": "muse-browser",
+   "message": "Add manually triggered smoke-test workflow",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/muse-browser/commit/a0d31a70e2b67f9c3672c0c46850b58ec19a90dd",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "586e88603ebf",
+   "repo": "muse-browser",
+   "message": "Offer three engine tracks: Firefox, IceCat (default), Firefox ESR",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/muse-browser/commit/586e88603ebf49dda370d224c5dd380e6434131c",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "018e0bc9b45c",
+   "repo": "acreetion-launcher",
+   "message": "Explain the public-template stance; add license section",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetion-launcher/commit/018e0bc9b45c94b245b6461d1d3bb860add61a0e",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ff562c5ebda4",
+   "repo": "acreetion-launcher",
+   "message": "Add Apache License 2.0 (matches the other repo and the upstream Trebuchet code)",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetion-launcher/commit/ff562c5ebda4e9ffea46dd6c1ff333291022b98d",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "2e15146fc6d7",
+   "repo": "acreetion-launcher",
+   "message": "Add personal-project disclaimer (Natalie only, not for distribution)",
+   "date": "2026-11-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetion-launcher/commit/2e15146fc6d70c5bd2a89391091c299b78911921",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "71888b24493a",
+   "repo": "acreetion-launcher",
+   "message": "Import stock LineageOS Trebuchet source (lineage-22.2)",
+   "date": "2026-11-25",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetion-launcher/commit/71888b24493a07cbd52d739cdc44bcb34d367bad",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "56239c76ee77",
+   "repo": "acreetion-launcher",
+   "message": "Initial commit",
+   "date": "2026-11-25",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetion-launcher/commit/56239c76ee771b2083eb6b72e034a3682502b9e7",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "b9273352212b",
+   "repo": "fences",
+   "message": "fixed resizing problem",
+   "date": "2026-11-25",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/fences/-/commit/b9273352212bb34fdac258311da29fb501ddae0e",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "7376198deacd",
+   "repo": "app_acreetium",
+   "message": "Add AcreetionOS branding",
+   "date": "2026-11-23",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/app_acreetium/commit/7376198deacd21face47b97ff00f073416004c83",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a2e630490113",
+   "repo": "acreedom",
+   "message": "Fix taskcluster bootstrap URL after branding",
+   "date": "2026-11-23",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreedom/commit/a2e6304901135636db22c2a49bab0b1d2f0a0b31",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1df1527a9d5f",
+   "repo": "acreedom",
+   "message": "Fix brand-acreedom.py to use correct branding directory path",
+   "date": "2026-11-23",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreedom/commit/1df1527a9d5f9b9f661a5f3eb9537ec9ca70a788",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1b10b6e05355",
+   "repo": "acreedom",
+   "message": "Fix source verification to use Mozilla's official key bundle instead of stale keyserver.ubuntu.com",
+   "date": "2026-11-23",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreedom/commit/1b10b6e05355ade740cf72ec71c8f80e993f8d78",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "8c9cc34789fb",
+   "repo": "acreedom",
+   "message": "fix: set build state path after runner allocation",
+   "date": "2026-11-23",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreedom/commit/8c9cc34789fb94c19e658b46cc7be6f576c9ff44",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "043bc833619a",
+   "repo": "acreedom",
+   "message": "build: compile and validate Acreedom Linux binaries before release",
+   "date": "2026-11-23",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreedom/commit/043bc833619a43f60e9bf195dba047e3fb6033ae",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "efcf02c29037",
+   "repo": "hydrogenos",
+   "message": "Add HydrogenOS credit to README",
+   "date": "2026-11-21",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/hydrogenos/commit/efcf02c29037aadba65a7d5bb48ec720f1d82295",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "71b60e1480b1",
+   "repo": "acreetionos-xlibre",
+   "message": "fixing",
+   "date": "2026-11-21",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-xlibre/-/commit/71b60e1480b18391fa359f7697a8a4d92f60764b",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "f778d440d253",
+   "repo": "welcome-screen",
+   "message": "updating and fixing missing stuff so its back :)",
+   "date": "2026-11-20",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/welcome-screen/-/commit/f778d440d2535956268cf8d122a597f954e08fa2",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "977d3ebaa84d",
+   "repo": "autologger",
+   "message": "fixed sudo password problem setting it up!",
+   "date": "2026-11-20",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/autologger/-/commit/977d3ebaa84d0c571b8de96cee569af9370cd0e0",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "3a9f7a7aded7",
+   "repo": "acreetionos-wayland",
+   "message": "fixed the icon's not clickable on bottom bar :)",
+   "date": "2026-11-19",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-wayland/-/commit/3a9f7a7aded70f393fb70329e89538e291821892",
+   "category": "desktop",
+   "source": "GitLab"
+  },
+  {
+   "sha": "44f4291f89e2",
+   "repo": "acreetionos",
+   "message": "fixed the icon's not clickable on bottom bar :)",
+   "date": "2026-11-19",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos/-/commit/44f4291f89e264a62fefa68ecd9d0861a199b012",
+   "category": "desktop",
+   "source": "GitLab"
+  },
+  {
+   "sha": "b8808efd9635",
+   "repo": "acreetionos-wallpapers",
+   "message": "Initial commit",
+   "date": "2026-11-19",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/natalie/acreetionos-wallpapers/-/commit/b8808efd96357f3895e7c526a2dce3791a96c012",
+   "category": "desktop",
+   "source": "GitLab"
+  },
+  {
+   "sha": "9d2da91512c7",
+   "repo": "acreetionos-wallpapers",
+   "message": "Add backgrounds submodule tracking the AcreetionOS GitLab repo",
+   "date": "2026-11-19",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wallpapers/commit/9d2da91512c781820341b5f8b797cccd5327dec1",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "333dd58eee57",
+   "repo": "acreetionos-wallpapers",
+   "message": "Initial commit",
+   "date": "2026-11-19",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wallpapers/commit/333dd58eee57db90c5516ef58862b8d667d751f1",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "28a16c4c3854",
+   "repo": "fences",
+   "message": "Initial commit",
+   "date": "2026-11-18",
+   "author": "Darren",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/fences/-/commit/28a16c4c3854c93c27cbc703f7d5dff772db50f1",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "d545f547b663",
+   "repo": "fences",
+   "message": "fixed yet another screen bug",
+   "date": "2026-11-18",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/fences/-/commit/d545f547b66345a29ab66057fdcb7f1d80e3fb98",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "7948f4004805",
+   "repo": "fences",
+   "message": "fixed a few bugs should be 100 percent now, on vers 1.0.2",
+   "date": "2026-11-18",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/fences/-/commit/7948f4004805a80f0cba0863f7ba52cb2b259f35",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "267c6d9f3eb9",
+   "repo": "fences",
+   "message": "The creation of fences version 1.0 works!",
+   "date": "2026-11-18",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/fences/-/commit/267c6d9f3eb9bb302a85f708eb8dd8aea04f2ff0",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "9e690139f16f",
+   "repo": "fluorite",
+   "message": "Add Security Layer: automatic security-only updates as a separate layer",
+   "date": "2026-11-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/9e690139f16f270d9d2e4ce4c098d92a07bf1d83",
+   "category": "security",
+   "source": "GitHub"
+  },
+  {
+   "sha": "fbd1c774e220",
+   "repo": "fluorite",
+   "message": "Patch Radar: manual-only, it serves deliberate feature jumps",
+   "date": "2026-11-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/fbd1c774e220466af9e4abef917ffcf0814f8baa",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d2227629145c",
+   "repo": "fluorite",
+   "message": "Security Watch: manual-only, feature trains are deliberate now",
+   "date": "2026-11-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/d2227629145c639a08179e9acda1cedc10c71179",
+   "category": "security",
+   "source": "GitHub"
+  },
+  {
+   "sha": "213c79e071f8",
+   "repo": "ovmf-stable",
+   "message": "LTS reminder: fix branch comparison, deliver via issue instead of SMTP",
+   "date": "2026-11-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/ovmf-stable/commit/213c79e071f8fbd95ff2011d9abc440e7464f2bd",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "cceec85a10fc",
+   "repo": "acreetionos-wayland",
+   "message": "udating to electron 44 fixes alot of deps issues",
+   "date": "2026-11-17",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/acreetionos-wayland/-/commit/cceec85a10fcc670eec21027c1bf2467b00f8a0f",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "bc52da78c9bd",
+   "repo": "PRJCTNatalie",
+   "message": "features/local-ai-deploy: add hardware detection + deploy-local-ai via llama.cpp",
+   "date": "2026-11-14",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/PRJCTNatalie/-/commit/bc52da78c9bd12233bbe69606f0774c26ea45a02",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "087130dbc546",
+   "repo": "PRJCTNatalie",
+   "message": "features/foundation-scaffold: scaffold Natalie AI agent foundation",
+   "date": "2026-11-14",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/PRJCTNatalie/-/commit/087130dbc5463175b00eedce11086324cf8053c4",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "e29f6ac24a3d",
+   "repo": "PRJCTNatalie",
+   "message": "chore: initialize repository",
+   "date": "2026-11-14",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/PRJCTNatalie/-/commit/e29f6ac24a3d21261f13cf435772877039c2cc91",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "f892b649896d",
+   "repo": "calamares-config-wayland",
+   "message": "updated wayland configs",
+   "date": "2026-11-10",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/calamares-config-wayland/-/commit/f892b649896d41abee998535252e3bc55cc74319",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "59b4d01e1bdb",
+   "repo": "autologger",
+   "message": "updating autologin software",
+   "date": "2026-11-06",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/cobra3282000/autologger/-/commit/59b4d01e1bdb9630f4c56c2b59c53b3fc3241f9e",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "bf15d11c8b64",
+   "repo": "acreetion-directory",
+   "message": "Initial commit: Acreetion Directory",
+   "date": "2026-10-28",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/acreetion-directory/-/commit/bf15d11c8b6470ab0098cb10a0bc64f91405f0e2",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "8cc98deac6dd",
+   "repo": "firefox-fix",
+   "message": "Initial commit",
+   "date": "2026-10-24",
+   "author": "Darren",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/firefox-fix/-/commit/8cc98deac6dd201a4209eaa6e6df8fbe039df5f9",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "a60b215617b8",
+   "repo": "firefox-fix",
+   "message": "Add firefox-fix package: restore window position restore on Linux",
+   "date": "2026-10-24",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/firefox-fix/-/commit/a60b215617b81fb2f98cd9e9e7dd8c1a078c1d2e",
+   "category": "package",
+   "source": "GitLab"
+  },
+  {
+   "sha": "bee8d5836239",
+   "repo": "acreetion-surf",
+   "message": "Initial commit: acreetion-surf v2.0.0",
+   "date": "2026-10-15",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/acreetion-surf/-/commit/bee8d5836239a12dae0296fc5389a2bdf4eb4d55",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "f882c2a7ce1e",
+   "repo": "ovmf-stable",
+   "message": "Add LTS release reminder workflow + tracking file, mirror docs",
+   "date": "2026-10-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/ovmf-stable/commit/f882c2a7ce1e51eee6ab7e4a6450a9594c819707",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "bdf4bf626658",
+   "repo": "ovmf-stable",
+   "message": "MIRROR.md: document ovmf-stable mirror provenance (AcreetionOS)",
+   "date": "2026-10-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/ovmf-stable/commit/bdf4bf6266587afc96a5f3126674843354c11a48",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "8b2b37da0093",
+   "repo": "calamares-config-wayland",
+   "message": "Initial commit",
+   "date": "2026-10-02",
+   "author": "Darren",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/calamares-config-wayland/-/commit/8b2b37da0093c5185eb08e3c51c85e083232c3b6",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "5672d68af879",
+   "repo": "calamares-config-wayland",
+   "message": "Force Wayland session as default desktop environment",
+   "date": "2026-10-02",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/calamares-config-wayland/-/commit/5672d68af879c8e4528799cc130440025d6b0cd8",
+   "category": "desktop",
+   "source": "GitLab"
+  },
+  {
+   "sha": "f7501b1a22f4",
+   "repo": "calamares-config-wayland",
+   "message": "Install lightdm-slick-greeter to fix displaymanager job crash",
+   "date": "2026-10-02",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/calamares-config-wayland/-/commit/f7501b1a22f49ab81caea6ecc72f024ddd669ca4",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "857f3be1ab1d",
+   "repo": "calamares-config-wayland",
+   "message": "making wayland crap",
+   "date": "2026-10-02",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/calamares-config-wayland/-/commit/857f3be1ab1d006fe2b42b2dd34f3d6800eb4d87",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "c8e139ac60b4",
+   "repo": "lmm-ai",
+   "message": "Initial commit",
+   "date": "2026-09-26",
+   "author": "Darren",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/lmm-ai/-/commit/c8e139ac60b4a604045d59034f8ecccbcf798b85",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "24e926989cfe",
+   "repo": "downgrade-desktop",
+   "message": "Initial commit",
+   "date": "2026-09-24",
+   "author": "Darren",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/downgrade-desktop/-/commit/24e926989cfeb589ee1d62e1780bd59ecb56d854",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "ee6b9c638486",
+   "repo": "downgrade-desktop",
+   "message": "made a new downgrade desktop lost old source code.   new version works with crashing the screen stuff :)",
+   "date": "2026-09-24",
+   "author": "Darren Clift",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/downgrade-desktop/-/commit/ee6b9c638486000a75640a456d77109d0844e957",
+   "category": "desktop",
+   "source": "GitLab"
+  },
+  {
+   "sha": "95d54215808b",
+   "repo": "server-commands-hyperbola",
+   "message": "Ported to hyperbola",
+   "date": "2026-09-21",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/server-commands-hyperbola/-/commit/95d54215808b72e3056764003f6d0cc2efb91415",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "e164dc3e9722",
+   "repo": "server-commands-hyperbola",
+   "message": "rename repo tools to hyperbola-* names and point at /drive1/hyperbola/; harden mutual-exclusion vs darren's tools",
+   "date": "2026-09-20",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/server-commands-hyperbola/-/commit/e164dc3e97220743b9429cda1381e80bb5c4a827",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "50ee37f0af52",
+   "repo": "server-commands-hyperbola",
+   "message": "finish hyperbola port: add repo-pacman wrapper, fix fixrepo.cfg.sample, port repocopy2 and repograb2 epoch handling",
+   "date": "2026-09-20",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/server-commands-hyperbola/-/commit/50ee37f0af52b654297462016c84f87cb1a19833",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "11909eeec163",
+   "repo": "ember-vulkan",
+   "message": "Initial commit",
+   "date": "2026-09-20",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/ember-vulkan/-/commit/11909eeec163729b1a0396866d234dc5f79f7511",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "f115a876dccd",
+   "repo": "Calendar_Autopost",
+   "message": "Add private GitHub to GitLab mirror controller",
+   "date": "2026-09-02",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/Calendar_Autopost/-/commit/f115a876dccdd9feab8b1cb9964108a0822a8ee9",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "66ff6a9de0ac",
+   "repo": "my-politecal-stances",
+   "message": "Configure Secret Detection in `.gitlab-ci.yml`, creating this file if it does not already exist",
+   "date": "2026-08-26",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/my-politecal-stances/-/commit/66ff6a9de0acce3f417f37a55ec118139eed1424",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "3e8633774e07",
+   "repo": "my-politecal-stances",
+   "message": "Configure SAST in `.gitlab-ci.yml`, creating this file if it does not already exist",
+   "date": "2026-08-26",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/my-politecal-stances/-/commit/3e8633774e07df80b189b572b66bf6bd35f7c755",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "bdfd33572a57",
+   "repo": "my-politecal-stances",
+   "message": "Initial commit",
+   "date": "2026-08-26",
+   "author": "Natalie",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/my-politecal-stances/-/commit/bdfd33572a57b737f74769c9ec2d3101de51772c",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "73e9c8b69a6c",
+   "repo": "acreetionos-xfce",
+   "message": "fix: guard cd in build.sh (SC2164)",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/73e9c8b69a6cccce91d80d0388429a77508e41cd",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "9a0d27a3081f",
+   "repo": "acreetionos-openbox",
+   "message": "fix: guard cd in build.sh (SC2164)",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/9a0d27a3081f0fd73258b590efe7dc03c38de1b1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "dce24751facf",
+   "repo": "acreetionos-i3",
+   "message": "fix: guard cd in build.sh (SC2164)",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-i3/commit/dce24751facfd40fa3c933d8acc11c7fc796f85b",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "57864d9b813c",
+   "repo": "acreetionos-awesome",
+   "message": "fix: guard cd in build.sh (SC2164)",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-awesome/commit/57864d9b813cad045aa5f6aa2df2293a7dbab521",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "665201a19b53",
+   "repo": "acreetionos32",
+   "message": "fix: guard cd in build.sh (SC2164)",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos32/commit/665201a19b53bc760c880b35d8a5adf64514fa42",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a6191428ef2d",
+   "repo": "acreetionos-xfce",
+   "message": "feat: add shared Calamares installer, AcreetionOS theming, and ISO-mirror publishing",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/a6191428ef2d121d1f07da7e78cd43bd01629e3f",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "c2545d3557fd",
+   "repo": "acreetionos-openbox",
+   "message": "feat: add shared Calamares installer, AcreetionOS theming, and ISO-mirror publishing",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/c2545d3557fd4e292539d034d628572f0d7dfc4d",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "61ce9d81f7b4",
+   "repo": "acreetionos-i3",
+   "message": "feat: add shared Calamares installer, AcreetionOS theming, and ISO-mirror publishing",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-i3/commit/61ce9d81f7b47d7df33d9ada8cc022f2bab91f58",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "bac96cb50498",
+   "repo": "acreetionos-awesome",
+   "message": "feat: add shared Calamares installer, AcreetionOS theming, and ISO-mirror publishing",
+   "date": "2026-08-26",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-awesome/commit/bac96cb50498aa0a7c470322ae7beb28a130e4cd",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "0bd2a1b8c5a0",
+   "repo": "us-infra-hub",
+   "message": "pin v0.3.0 archive checksums",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/us-infra-hub/-/commit/0bd2a1b8c5a00c2375e5d931a00fba7d8a3a62e9",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "2de2c1fec438",
+   "repo": "us-infra-hub",
+   "message": "Add MCP stdio server (us-infra-hub mcp)",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/us-infra-hub/-/commit/2de2c1fec43878935e0a683440f9fba6f58f37c0",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "6639a58a209d",
+   "repo": "us-infra-hub",
+   "message": "pin v0.2.0 archive checksums",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/us-infra-hub/-/commit/6639a58a209d1fadb0497d3d5a5660ee092ca8f3",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "ce8ec55b8581",
+   "repo": "us-infra-hub",
+   "message": "Expand catalog to 154 sources across both tiers",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/us-infra-hub/-/commit/ce8ec55b85813fe658ad84f87b6031543b5e62eb",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "97dd39356c89",
+   "repo": "us-infra-hub",
+   "message": "pin v0.1.0 archive checksums",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/us-infra-hub/-/commit/97dd39356c8914564ab341e79d6780025a0c9456",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "665a8368f79a",
+   "repo": "icecat-lite",
+   "message": "CI: lint + reference audit; validated makeicecat end-to-end vs FF 140.14.0esr",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/icecat-lite/-/commit/665a8368f79a19c48817885151b26876cf92a63e",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "089591aa8854",
+   "repo": "acreetionos-immutable",
+   "message": "ci: pass -R to gh release create (no checkout in release job)",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/acreetionos-immutable/-/commit/089591aa885436de539fca9e610ea9cfbe1ac9ec",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "2f46363672dd",
+   "repo": "acreetionos-immutable",
+   "message": "ci: fix release.yml block-scalar indentation that broke workflow validation",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/acreetionos-immutable/-/commit/2f46363672dd5cf8c89607783bc8868b04a42baa",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "efa2f1a9c257",
+   "repo": "icecat-lite",
+   "message": "icecat-lite 140.14.0: minimal strip of gnuzilla c30067b",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/icecat-lite/-/commit/efa2f1a9c2578fe0281f407c9c82e53d1e8c3222",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "225195f1dd2b",
+   "repo": "hydrogenos",
+   "message": "ci: add bidirectional mirror workflow",
+   "date": "2026-08-25",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/hydrogenos/commit/225195f1dd2bd39ed444d8e3e57118a613d18039",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Release v1.0: AcreetionOS XL 1.0 \u2014 Cinnamon XLibre",
+   "date": "2026-08-25",
+   "author": "spivanatalie64",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/releases/tag/untagged-b7f2769fe497f8f6db5c",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1ea02b4c265d",
+   "repo": "acreetionos-immutable",
+   "message": "ci: per-pipeline staging dirs to avoid publish races between concurrent builds",
+   "date": "2026-08-24",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/acreetionos-immutable/-/commit/1ea02b4c265d0185abca7597fa83009b07dd2b84",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "36c9ae187206",
+   "repo": "acreetionos-immutable",
+   "message": "ci: use relative symlink for latest.iso so it resolves on the host web root",
+   "date": "2026-08-24",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/acreetionos-immutable/-/commit/36c9ae187206171213c828d3fa406d9cbb7ad933",
+   "category": "edition",
+   "source": "GitLab"
+  },
+  {
+   "sha": "1bca94049a26",
+   "repo": "acreetionos-immutable",
+   "message": "ci: adapt pipeline for the docker executor",
+   "date": "2026-08-24",
+   "author": "Natalie Spiva",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/acreetionos-immutable/-/commit/1bca94049a26da49d4e7d45150b59cf7fc46e3c8",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "c5ea49f5794c",
+   "repo": "server-commands-hyperbola",
+   "message": "added repocopy --test thsi wil doa dry run, no changes, run like it's actually doing it but not, just test you can run before you actually run it.",
+   "date": "2026-08-22",
+   "author": "cobra3282000",
+   "url": "https://gitlab.acreetionos.org/hydrogenos/server-commands-hyperbola/-/commit/c5ea49f5794cd5710c8a7935ef3124e13f572771",
+   "category": "system",
+   "source": "GitLab"
+  },
+  {
+   "sha": "49d03c99ff28",
+   "repo": "acreetionos32",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos32/commit/49d03c99ff2858ab79abad9ffca20411984d2d0c",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "adbb2af2fd66",
+   "repo": "acreetionos-awesome",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-awesome/commit/adbb2af2fd668993d96e800f26f701e7eef91fc3",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "723d4051a55c",
+   "repo": "acreetionos-i3",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-i3/commit/723d4051a55c377526f8170e441b651e4d226b13",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "8db56f7d1f62",
+   "repo": "acreetionos-openbox",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/8db56f7d1f62f39effda9d3f198f679836ae8e56",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "5fb4a23354c9",
+   "repo": "acreetionos-xfce",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/5fb4a23354c99be855677e3f896d02236d847509",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "7f9dcd255a0e",
+   "repo": "acreetionos32",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos32/commit/7f9dcd255a0eddc9d766f399a5d1822004ac2927",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "5ce68e055f59",
+   "repo": "acreetionos-awesome",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-awesome/commit/5ce68e055f59c057c6e9a467d12af528c6473e48",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "afdb1071a043",
+   "repo": "acreetionos-i3",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-i3/commit/afdb1071a04379e46a504a1426f1b4cff22cd88d",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d2827b383f11",
+   "repo": "acreetionos-openbox",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/d2827b383f11f873bdfa7b5c6a6840791c266c4f",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "261337e1da1b",
+   "repo": "acreetionos-xfce",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/261337e1da1b0ec90db3f32741b8b8a5398b8bd1",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "5f7c8ea2b999",
+   "repo": "acreetionos32",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos32/commit/5f7c8ea2b9990dcf2fade861aa29e3959a57c0b5",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ddb9514f97d3",
+   "repo": "acreetionos-awesome",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-awesome/commit/ddb9514f97d33660993cf513d6da90d8d6ad0da6",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "2ffb72a2f427",
+   "repo": "acreetionos-i3",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-i3/commit/2ffb72a2f427d0690624084067022a30670a81be",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "91292ec73eba",
+   "repo": "acreetionos-openbox",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/91292ec73eba4709f0da84fd75033962463e0398",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "be1c8c5d15ca",
+   "repo": "acreetionos-xfce",
+   "message": "feat: complete self-contained community edition",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/be1c8c5d15ca88c6edb0326bba1ec6fcdba438fa",
+   "category": "edition",
+   "source": "GitHub"
+  }
+ ],
+ "count": 120,
+ "updated": "2026-11-30T11:58:02.912998+00:00"
+}

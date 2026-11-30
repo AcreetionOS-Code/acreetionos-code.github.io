@@ -16,6 +16,7 @@ const PAGES = [
   '/features.html',
   '/flash.html',
   '/governance.html',
+  '/hosting.html',
   '/immutable.html',
   '/lightweight.html',
   '/newsletter.html',

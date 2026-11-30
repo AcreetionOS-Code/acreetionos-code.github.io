@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="AcreetionOS Update — June 24, 2026 — Emacs 31.1 has just been released, and our community is already exploring the new features and improvements it brings, i...">
   <meta name="twitter:image" content="https://acreetionos.org/og-image.png">
 
-  <link rel="icon" type="image/webp" href="../acreetionoslogo.webp">
+  <link rel="icon" type="image/svg+xml" href="../rocket.svg">
   <link rel="stylesheet" href="../fonts.css">
 
   <script type="application/ld+json">
@@ -131,8 +131,94 @@
     }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+  <link rel="stylesheet" href="../pill-nav.css?v=20261130">
 </head>
 <body>
+<!-- Floating pill navigation (replaces the retired sidebar/hamburger drawer) -->
+<div class="pill-top" id="pillTop">
+  <div class="pill-top-in">
+    <a class="pill-wordmark" href="../index.html"><img src="../rocket.svg" alt="" class="pill-logo" width="34" height="34">Acreetion<b>OS</b></a>
+    <nav class="pill-nav" aria-label="Primary">
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Downloads <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="../flash.html">Downloads <span>Grab the latest ISO</span></a>
+          <a href="../mirrors.html">Mirrors <span>Worldwide mirror list</span></a>
+          <a href="../hosting.html">ISO Hosting <span>How the files are served</span></a>
+        </div>
+      </div>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Editions <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="../features.html">Features <span>What is inside</span></a>
+          <a href="../lightweight.html">Lightweight Edition <span>For older hardware</span></a>
+          <a href="../immutable.html">Immutable Edition <span>Read-only root, atomic updates</span></a>
+          <a href="../unofficial.html">Community Editions <span>Built by the community</span></a>
+          <a href="../compare.html">Compare Distros <span>Side by side</span></a>
+        </div>
+      </div>
+      <a href="https://wiki.acreetionos.org/">Wiki</a>
+      <a href="../status.html">Status</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Community <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="../community.html">Our Community <span>Who we are</span></a>
+          <a href="https://discord.gg/VHqQkJASw7">Discord <span>Chat with us</span></a>
+          <a href="https://matrix.acreetionos.org">Matrix Chat</a>
+          <a href="https://irc.acreetionos.org">IRC Web Chat</a>
+          <a href="https://xmpp.acreetionos.org">XMPP Chat</a>
+          <a href="https://github.com/AcreetionOS-Code">GitHub</a>
+          <a href="https://gitlab.acreetionos.org">GitLab</a>
+        </div>
+      </div>
+      <!-- Projects: entry for the dynamic projects view (generated in real time
+           from the GitLab/GitHub project list; framework supplied separately).
+           Target: /projects.html -->
+      <a href="../projects.html">Projects</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">About <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="../about.html">About <span>The project</span></a>
+          <a href="../beginner.html">Beginner Guide <span>New to Linux? Start here</span></a>
+          <a href="../changelog.html">Changelog</a>
+          <a href="../newsletter.html">Newsletter</a>
+          <a href="../contact.html">Contact</a>
+          <a href="https://darren.acreetionos.org">Darren</a>
+          <a href="https://natalie.acreetionos.org">Natalie</a>
+          <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues">Issues</a>
+          <a href="https://security.archlinux.org">Security</a>
+        </div>
+      </div>
+    </nav>
+    <div class="pill-actions">
+      <a class="pill-icon-btn pill-status-ic" href="../status.html" title="Status" aria-label="Status">&#9673;</a>
+      <a class="pill-cta" href="../flash.html">Download</a>
+      <button class="pill-icon-btn pill-menu-btn" id="pillMenuBtn" aria-expanded="false" aria-controls="pillMobilePanel" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+  <div class="pill-mobile-panel" id="pillMobilePanel">
+    <h3>Get AcreetionOS</h3>
+    <a href="../flash.html">Downloads</a>
+    <a href="../mirrors.html">Mirrors</a>
+    <a href="../lightweight.html">Lightweight Edition</a>
+    <a href="../immutable.html">Immutable Edition</a>
+    <a href="../unofficial.html">Community Editions</a>
+    <h3>Learn</h3>
+    <a href="../beginner.html">Beginner Guide</a>
+    <a href="https://wiki.acreetionos.org/">Wiki</a>
+    <a href="../features.html">Features</a>
+    <a href="../compare.html">Compare Distros</a>
+    <a href="../status.html">Status</a>
+    <h3>Community &amp; About</h3>
+    <a href="../community.html">Our Community</a>
+    <a href="https://discord.gg/VHqQkJASw7">Discord</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../about.html">About</a>
+    <a href="../changelog.html">Changelog</a>
+    <a href="../newsletter.html">Newsletter</a>
+    <a href="../contact.html">Contact</a>
+  </div>
+</div>
   <div class="breadcrumbs">
     <a href="../index.html">Home</a> &gt; <a href="../newsletter.html">Newsletter</a> &gt; <a href="index.html">Archive</a> &gt; <span>2026-06-24</span>
   </div>
@@ -159,5 +245,19 @@ If you&#x27;re looking to get the most out of your AcreetionOS setup, be sure to
       <a href="../newsletter.html">Subscribe</a> · <a href="../feed.xml">RSS Feed</a> · <a href="../index.html">Home</a>
     </div>
   </footer>
+<!-- "Why the redesign?" bubble -->
+<button id="why-bubble" aria-haspopup="dialog" aria-expanded="false" aria-controls="why-popover" aria-label="Why the new navigation?" title="Why the new navigation?">?</button>
+<div id="why-popover" role="dialog" aria-labelledby="why-title" hidden>
+  <button id="why-close" aria-label="Close">&times;</button>
+  <h2 id="why-title">Why the new navigation?</h2>
+  <p>This redesign has been a long time coming.</p>
+  <p>As AcreetionOS grew, the menu bar grew with it -- every new page added another link, until the bar was too long. The old sidebar menu that was meant to catch the overflow kept breaking at different screen sizes and zoom levels, sliding over the page's own links and making some of them unclickable.</p>
+  <p>The new design condenses everything. Links are grouped and tucked down into dropdowns where they belong, so the pages are cleaner and the content sits pushed down properly in its own space, instead of fighting the menu for room.</p>
+  <p>It is dynamic, too. When a new AcreetionOS project appears on <a href="https://gitlab.acreetionos.org">GitLab</a> or <a href="https://github.com/AcreetionOS-Code">GitHub</a>, the site finds it and adds its page automatically -- generated in real time from the project list, not piled up as static pages, so the site does not bloat as the project grows.</p>
+  <p>Background: <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues/709">GitHub issue #709</a></p>
+</div>
+<script src="../pill-nav.js?v=20261130" defer></script>
+<!-- acreetion-ai-assistant -->
+<script src="../ai-loader.js?v=20261130d" defer></script>
 </body>
 </html>

@@ -41,8 +41,8 @@
   <meta name="twitter:title" content="Release Changelog – AcreetionOS">
   <meta name="twitter:description" content="Track AcreetionOS releases.">
   <meta name="twitter:image" content="https://acreetionos.org/og-image.png">
-  <link rel="icon" type="image/webp" href="acreetionoslogo.webp">
-  <link rel="stylesheet" href="sidebar.css?v=20261113" media="print" data-acss><noscript><link rel="stylesheet" href="sidebar.css?v=20261113"></noscript>
+  <link rel="icon" type="image/svg+xml" href="rocket.svg">
+  
   <link rel="preload" href="vendor/icons/icons-subset.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825" media="print" data-acss><noscript><link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825"></noscript>
   <style>:root{--green:#2ecc71;--bg:#121212;--panel:#1a1a1a;--border:#333;--text:#b2b2b2;--text-bright:#e5e5e5;--font-sans:'Roboto',sans-serif;--font-mono:'Fira Code',monospace}
@@ -87,25 +87,98 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);
 @media(max-width:600px){.hero h1{font-size:1.5rem}}
   </style>
 <!-- Google tag (gtag.js) -- GTM-WW9RFH5B -- compliance + relationship-building only, no ads, no identifiable cookies, Consent Mode v2 default denied -->
-<script src="consent-init.js?v=20261121"></script>
+<script src="consent-init.js?v=20261130"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B"></script>
+  <link rel="stylesheet" href="pill-nav.css?v=20261130">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW9RFH5B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div id="page-wrap">
     <div id="page-scale">
-      <header class="page-header">
-        <div class="header-content">
-          <a href="index.html" class="logo">
-            <img src="logo.webp" alt="AcreetionOS" class="logo-img" width="40" height="40">
-            <span class="logo-text">Acreetion <span>OS</span></span>
-          </a>
-          <nav class="main-nav">
-            <a href="index.html">Home</a>
-            <a href="flash.html">Downloads</a>
-          </nav>
+      <!-- Floating pill navigation (replaces the retired sidebar/hamburger drawer) -->
+<div class="pill-top" id="pillTop">
+  <div class="pill-top-in">
+    <a class="pill-wordmark" href="index.html"><img src="rocket.svg" alt="" class="pill-logo" width="34" height="34">Acreetion<b>OS</b></a>
+    <nav class="pill-nav" aria-label="Primary">
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Downloads <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="flash.html">Downloads <span>Grab the latest ISO</span></a>
+          <a href="mirrors.html">Mirrors <span>Worldwide mirror list</span></a>
         </div>
-      </header>
+      </div>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Editions <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="features.html">Features <span>What is inside</span></a>
+          <a href="lightweight.html">Lightweight Edition <span>For older hardware</span></a>
+          <a href="immutable.html">Immutable Edition <span>Read-only root, atomic updates</span></a>
+          <a href="unofficial.html">Community Editions <span>Built by the community</span></a>
+          <a href="compare.html">Compare Distros <span>Side by side</span></a>
+        </div>
+      </div>
+      <a href="https://wiki.acreetionos.org/">Wiki</a>
+      <a href="status.html">Status</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Community <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="community.html">Our Community <span>Who we are</span></a>
+          <a href="https://discord.gg/VHqQkJASw7">Discord <span>Chat with us</span></a>
+          <a href="https://matrix.acreetionos.org">Matrix Chat</a>
+          <a href="https://irc.acreetionos.org">IRC Web Chat</a>
+          <a href="https://xmpp.acreetionos.org">XMPP Chat</a>
+          <a href="https://github.com/AcreetionOS-Code">GitHub</a>
+          <a href="https://gitlab.acreetionos.org">GitLab</a>
+        </div>
+      </div>
+      <!-- Projects: entry for the dynamic projects view (generated in real time
+           from the GitLab/GitHub project list; framework supplied separately).
+           Target: /projects.html -->
+      <a href="projects.html">Projects</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">About <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="about.html">About <span>The project</span></a>
+          <a href="beginner.html">Beginner Guide <span>New to Linux? Start here</span></a>
+          <a href="changelog.html">Changelog</a>
+          <a href="newsletter.html">Newsletter</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://darren.acreetionos.org">Darren</a>
+          <a href="https://natalie.acreetionos.org">Natalie</a>
+          <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues">Issues</a>
+          <a href="https://security.archlinux.org">Security</a>
+        </div>
+      </div>
+    </nav>
+    <div class="pill-actions">
+      <a class="pill-icon-btn pill-status-ic" href="status.html" title="Status" aria-label="Status">&#9673;</a>
+      <a class="pill-cta" href="flash.html">Download</a>
+      <button class="pill-icon-btn pill-menu-btn" id="pillMenuBtn" aria-expanded="false" aria-controls="pillMobilePanel" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+  <div class="pill-mobile-panel" id="pillMobilePanel">
+    <h3>Get AcreetionOS</h3>
+    <a href="flash.html">Downloads</a>
+    <a href="mirrors.html">Mirrors</a>
+    <a href="lightweight.html">Lightweight Edition</a>
+    <a href="immutable.html">Immutable Edition</a>
+    <a href="unofficial.html">Community Editions</a>
+    <h3>Learn</h3>
+    <a href="beginner.html">Beginner Guide</a>
+    <a href="https://wiki.acreetionos.org/">Wiki</a>
+    <a href="features.html">Features</a>
+    <a href="compare.html">Compare Distros</a>
+    <a href="status.html">Status</a>
+    <h3>Community &amp; About</h3>
+    <a href="community.html">Our Community</a>
+    <a href="https://discord.gg/VHqQkJASw7">Discord</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
       <div class="wrap">
         <div class="hero">
           <h1><span>Release</span> Changelog</h1>
@@ -125,22 +198,22 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);
         </div>
 
         <div class="timeline" id="timeline">
-          <div class="loading" id="loading-indicator" style="text-align:center;padding:2rem;color:var(--text);font-family:var(--font-mono);font-size:.9rem"><div class="spin" style="display:inline-block;width:24px;height:24px;border:2px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin.7s linear infinite;margin-bottom:.5rem"></div><br>Loading live changelog from GitLab...</div>
+          <div class="loading" id="loading-indicator" style="text-align:center;padding:2rem;color:var(--text);font-family:var(--font-mono);font-size:.9rem"><div class="spin" style="display:inline-block;width:24px;height:24px;border:2px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin.7s linear infinite;margin-bottom:.5rem"></div><br>Loading live changelog...</div>
           <!-- Static fallback: visible to crawlers and no-JS users; JS replaces it with the live list -->
           <div class="release">
             <div class="release-dot"></div>
             <div class="release-card">
               <div class="release-header">
-                <span class="tag">hyperpick<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
+                <span class="tag">AcreetionOS-Xlibre<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span></span>
                 <div style="display:flex;gap:.4rem;align-items:center">
-                  <span class="category cat-edition">edition</span>
-                  <span class="date">2026-08-09</span>
+                  <span class="category cat-package">package</span>
+                  <span class="date">2026-11-28</span>
                 </div>
               </div>
               <div class="release-body">
-                <p style="margin-bottom:.25rem">hyperpick: pick the right hypervisor for testing OS ISOs</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Natalie Spiva</p>
-                <a href="https://gitlab.acreetionos.org/natalie/hyperpick/-/commit/b264b9b94759f2f1ce5b2816ab02736a3ebbf649" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+                <p style="margin-bottom:.25rem">Merge main into release-1: remove bundled wifi-connection binaries, add wifi-connection package, stop ignoring packages in build</p>
+                <p style="font-size:.75rem;color:#777;margin:0">by cobra3282000</p>
+                <a href="https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/f78a6012274b1a8dcc3cfc853b15701c16b6794d" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
               </div>
             </div>
           </div>
@@ -148,16 +221,67 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);
             <div class="release-dot"></div>
             <div class="release-card">
               <div class="release-header">
-                <span class="tag">Linux_App_Drawer<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
+                <span class="tag">AcreetionOS-Xlibre<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span></span>
                 <div style="display:flex;gap:.4rem;align-items:center">
                   <span class="category cat-system">system</span>
-                  <span class="date">2026-08-08</span>
+                  <span class="date">2026-11-28</span>
+                </div>
+              </div>
+              <div class="release-body">
+                <p style="margin-bottom:.25rem">Remove IgnorePkg from pacman.conf</p>
+                <p style="font-size:.75rem;color:#777;margin:0">by cobra3282000</p>
+                <a href="https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/788098271a3c47b5e65f11045b326b767ee594a9" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+              </div>
+            </div>
+          </div>
+          <div class="release">
+            <div class="release-dot"></div>
+            <div class="release-card">
+              <div class="release-header">
+                <span class="tag">AcreetionOS-Xlibre<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span></span>
+                <div style="display:flex;gap:.4rem;align-items:center">
+                  <span class="category cat-package">package</span>
+                  <span class="date">2026-11-28</span>
+                </div>
+              </div>
+              <div class="release-body">
+                <p style="margin-bottom:.25rem">Add wifi-connection to package list</p>
+                <p style="font-size:.75rem;color:#777;margin:0">by cobra3282000</p>
+                <a href="https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/c574d668a61eeef2ec085035034191943fcd1103" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+              </div>
+            </div>
+          </div>
+          <div class="release">
+            <div class="release-dot"></div>
+            <div class="release-card">
+              <div class="release-header">
+                <span class="tag">AcreetionOS-Xlibre<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span></span>
+                <div style="display:flex;gap:.4rem;align-items:center">
+                  <span class="category cat-package">package</span>
+                  <span class="date">2026-11-28</span>
+                </div>
+              </div>
+              <div class="release-body">
+                <p style="margin-bottom:.25rem">Remove bundled wifi-connection binaries and blacklist package</p>
+                <p style="font-size:.75rem;color:#777;margin:0">by cobra3282000</p>
+                <a href="https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/94cad4d42f9f583aa34826334b1bd99ee2aeff0b" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+              </div>
+            </div>
+          </div>
+          <div class="release">
+            <div class="release-dot"></div>
+            <div class="release-card">
+              <div class="release-header">
+                <span class="tag">wifi-connection<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
+                <div style="display:flex;gap:.4rem;align-items:center">
+                  <span class="category cat-system">system</span>
+                  <span class="date">2026-11-28</span>
                 </div>
               </div>
               <div class="release-body">
                 <p style="margin-bottom:.25rem">Initial commit</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Natalie Spiva</p>
-                <a href="https://gitlab.acreetionos.org/natalie/Linux_App_Drawer/-/commit/cdb84df8fff4ce36af7ebdf27215d9da146b0c18" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+                <p style="font-size:.75rem;color:#777;margin:0">by Darren</p>
+                <a href="https://gitlab.acreetionos.org/cobra3282000/wifi-connection/-/commit/ebfbf320e7d787da8976dcfc1742d551acd7d846" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
               </div>
             </div>
           </div>
@@ -165,33 +289,16 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);
             <div class="release-dot"></div>
             <div class="release-card">
               <div class="release-header">
-                <span class="tag">application_menu_search<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
+                <span class="tag">acreetionos-wayland<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
                 <div style="display:flex;gap:.4rem;align-items:center">
                   <span class="category cat-system">system</span>
-                  <span class="date">2026-08-08</span>
+                  <span class="date">2026-11-28</span>
                 </div>
               </div>
               <div class="release-body">
-                <p style="margin-bottom:.25rem">Initial commit</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Natalie Spiva</p>
-                <a href="https://gitlab.acreetionos.org/natalie/application_menu_search/-/commit/604bfe9d645a35c83860160c58dc34f7206d6a16" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
-              </div>
-            </div>
-          </div>
-          <div class="release">
-            <div class="release-dot"></div>
-            <div class="release-card">
-              <div class="release-header">
-                <span class="tag">acreetionos<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
-                <div style="display:flex;gap:.4rem;align-items:center">
-                  <span class="category cat-system">system</span>
-                  <span class="date">2026-08-06</span>
-                </div>
-              </div>
-              <div class="release-body">
-                <p style="margin-bottom:.25rem">Fix geocode-glib update conflict on installed systems</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Darren Clift</p>
-                <a href="https://gitlab.acreetionos.org/cobra3282000/acreetionos/-/commit/b6708d8ca65a6f1ec572d6f9a9a6367af180f5df" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+                <p style="margin-bottom:.25rem">Remove IgnorePkg from pacman.conf</p>
+                <p style="font-size:.75rem;color:#777;margin:0">by cobra3282000</p>
+                <a href="https://gitlab.acreetionos.org/cobra3282000/acreetionos-wayland/-/commit/5f22b4940eface927a6b0927709f4030e1650b18" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
               </div>
             </div>
           </div>
@@ -201,14 +308,14 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);
               <div class="release-header">
                 <span class="tag">acreetionos-xlibre<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
                 <div style="display:flex;gap:.4rem;align-items:center">
-                  <span class="category cat-package">package</span>
-                  <span class="date">2026-08-06</span>
+                  <span class="category cat-system">system</span>
+                  <span class="date">2026-11-28</span>
                 </div>
               </div>
               <div class="release-body">
-                <p style="margin-bottom:.25rem">changes to packaget build to fix error with glib geo stuff</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Darren Clift</p>
-                <a href="https://gitlab.acreetionos.org/cobra3282000/acreetionos-xlibre/-/commit/85bd3ecc2d42002ed874705a695f5de56c17eade" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+                <p style="margin-bottom:.25rem">Remove IgnorePkg from pacman.conf</p>
+                <p style="font-size:.75rem;color:#777;margin:0">by cobra3282000</p>
+                <a href="https://gitlab.acreetionos.org/cobra3282000/acreetionos-xlibre/-/commit/788098271a3c47b5e65f11045b326b767ee594a9" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
               </div>
             </div>
           </div>
@@ -218,60 +325,40 @@ body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);
               <div class="release-header">
                 <span class="tag">acreetionos<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
                 <div style="display:flex;gap:.4rem;align-items:center">
-                  <span class="category cat-edition">edition</span>
-                  <span class="date">2026-07-31</span>
+                  <span class="category cat-system">system</span>
+                  <span class="date">2026-11-28</span>
                 </div>
               </div>
               <div class="release-body">
-                <p style="margin-bottom:.25rem">ci: publish ISO to the real public ISO server over SSH</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Natalie Spiva</p>
-                <a href="https://gitlab.acreetionos.org/natalie/acreetionos/-/commit/3c2519b1db7bfb4f0fe526770c1dd8d783acc1ef" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
-              </div>
-            </div>
-          </div>
-          <div class="release">
-            <div class="release-dot"></div>
-            <div class="release-card">
-              <div class="release-header">
-                <span class="tag">acreetionos<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
-                <div style="display:flex;gap:.4rem;align-items:center">
-                  <span class="category cat-edition">edition</span>
-                  <span class="date">2026-07-31</span>
-                </div>
-              </div>
-              <div class="release-body">
-                <p style="margin-bottom:.25rem">ci: publish:iso must not re-checkout (GIT_STRATEGY: none)</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Natalie Spiva</p>
-                <a href="https://gitlab.acreetionos.org/natalie/acreetionos/-/commit/7aad134d4d1f57dbb979011a65ad3cbab317b374" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
-              </div>
-            </div>
-          </div>
-          <div class="release">
-            <div class="release-dot"></div>
-            <div class="release-card">
-              <div class="release-header">
-                <span class="tag">acreetionos<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span></span>
-                <div style="display:flex;gap:.4rem;align-items:center">
-                  <span class="category cat-edition">edition</span>
-                  <span class="date">2026-07-31</span>
-                </div>
-              </div>
-              <div class="release-body">
-                <p style="margin-bottom:.25rem">ci: drop 2.1GB ISO from job artifacts (nginx 413 limit)</p>
-                <p style="font-size:.75rem;color:#777;margin:0">by Natalie Spiva</p>
-                <a href="https://gitlab.acreetionos.org/natalie/acreetionos/-/commit/f4592e047ea476c3ceea9e353bf34df46bb247f3" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
+                <p style="margin-bottom:.25rem">Remove IgnorePkg from pacman.conf</p>
+                <p style="font-size:.75rem;color:#777;margin:0">by cobra3282000</p>
+                <a href="https://gitlab.acreetionos.org/cobra3282000/acreetionos/-/commit/3856e877f908694f49eb46f19f84ceb327b650b2" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--green);text-decoration:none;display:inline-block;margin-top:.25rem">View commit →</a>
               </div>
             </div>
           </div>
         </div>
       </div>
       <script src="scale-page.js?v=20260824" defer></script>
-      <script src="sidebar.js?v=20260825" defer></script>
+      
     </div>
   </div>
   <script src="page-changelog.js"></script>
   <script src="footer.js?v=20260825" defer></script>
 <script src="vendor/instantpage.min.js?v=20260825" type="module" defer></script>
 <script src="tor-badge.js?v=20260825" defer></script>
+<!-- "Why the redesign?" bubble -->
+<button id="why-bubble" aria-haspopup="dialog" aria-expanded="false" aria-controls="why-popover" aria-label="Why the new navigation?" title="Why the new navigation?">?</button>
+<div id="why-popover" role="dialog" aria-labelledby="why-title" hidden>
+  <button id="why-close" aria-label="Close">&times;</button>
+  <h2 id="why-title">Why the new navigation?</h2>
+  <p>This redesign has been a long time coming.</p>
+  <p>As AcreetionOS grew, the menu bar grew with it -- every new page added another link, until the bar was too long. The old sidebar menu that was meant to catch the overflow kept breaking at different screen sizes and zoom levels, sliding over the page's own links and making some of them unclickable.</p>
+  <p>The new design condenses everything. Links are grouped and tucked down into dropdowns where they belong, so the pages are cleaner and the content sits pushed down properly in its own space, instead of fighting the menu for room.</p>
+  <p>It is dynamic, too. When a new AcreetionOS project appears on <a href="https://gitlab.acreetionos.org">GitLab</a> or <a href="https://github.com/AcreetionOS-Code">GitHub</a>, the site finds it and adds its page automatically -- generated in real time from the project list, not piled up as static pages, so the site does not bloat as the project grows.</p>
+  <p>Background: <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues/709">GitHub issue #709</a></p>
+</div>
+<script src="pill-nav.js?v=20261130" defer></script>
+<!-- acreetion-ai-assistant -->
+<script src="ai-loader.js?v=20261130d" defer></script>
 </body>
 </html>

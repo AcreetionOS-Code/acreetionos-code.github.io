@@ -4,19 +4,24 @@
     async function loadChangelog() {
       try {
         document.getElementById('loading-indicator').style.display = 'block';
-        var res = await fetch('/api/changelog');
+        // Feed: /changelog-feed.json, published hourly to this origin by
+        // the projects poller from the GitHub/GitLab REST APIs. (The
+        // original source, /api/changelog, exists only behind the
+        // production Cloudflare Worker and 404s on this vhost.)
+        var res = await fetch('/changelog-feed.json');
         var data = await res.json();
         document.getElementById('loading-indicator').style.display = 'none';
         if (data.error) throw new Error(data.error);
         if (!data.entries || data.entries.length === 0) {
-          document.getElementById('timeline').innerHTML = '<p style="text-align:center;padding:2rem;color:#777">No commits yet. Check back after the next push.</p>';
+          // Empty feed: leave the static fallback entries in place.
           return;
         }
         changelogData = data.entries;
         render();
       } catch (e) {
+        // Feed unreachable: the static fallback entries already in the
+        // timeline stay visible -- real entries, never a stub message.
         document.getElementById('loading-indicator').style.display = 'none';
-        document.getElementById('timeline').innerHTML = '<p style="text-align:center;padding:2rem;color:#e74c3c">Changelog is coming soon!. Head to our Github or Gitlab!</p>'
       }
     }
 

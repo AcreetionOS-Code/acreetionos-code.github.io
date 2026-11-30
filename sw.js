@@ -1,5 +1,5 @@
-const CACHE_VERSION = "v18";
-const CACHE_NAME = "acreetionos-v18";
+const CACHE_VERSION = "v25";
+const CACHE_NAME = "acreetionos-v25";
 const STATIC_ASSETS = [
   "/", "/404.html", "/about.html", "/beginner.html", "/changelog.html",
   "/community-reviews.html", "/compare.html", "/contact.html",
@@ -7,8 +7,9 @@ const STATIC_ASSETS = [
   "/flash.html", "/governance.html", "/immutable.html",
   "/index.html", "/lightweight.html", "/newsletter.html", "/privacy.html",
   "/requirements.html", "/status.html", "/unofficial.html",
-  "/styles.css?v=20260826", "/sidebar.css?v=20260825", "/contact.css?v=20260825",
-  "/acreetionoslogo.webp", "/logo.webp"
+  "/styles.css?v=20260826", "/contact.css?v=20260825",
+  "/rocket.svg", "/rocket-blastoff.gif", "/rocket-still.png",
+  "/rocket-gif.js?v=20261130b"
 ];
 
 // Tell the page it is looking at a cached copy (triggers the disclosure bubble).

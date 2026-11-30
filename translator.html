@@ -3,22 +3,120 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="index, follow">
   <meta name="description" content="Translate a public webpage or text document into your language with AcreetionOS's free AI-powered document translator."><meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://cloudflareinsights.com https://static.cloudflareinsights.com https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'">
-  <title>Document Translator – AcreetionOS</title><link rel="canonical" href="https://acreetionos.org/translator.html"><meta property="og:type" content="website"><meta property="og:url" content="https://acreetionos.org/translator.html"><meta property="og:title" content="Document Translator – AcreetionOS"><meta property="og:description" content="Translate a public webpage or text document into your language with AcreetionOS's free AI-powered document translator."><meta property="og:image" content="https://acreetionos.org/og-image.png"><meta property="og:site_name" content="AcreetionOS"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://acreetionos.org/translator.html"><meta property="twitter:title" content="Document Translator – AcreetionOS"><meta property="twitter:description" content="Translate a public webpage or text document into your language with AcreetionOS's free AI-powered document translator."><meta property="twitter:image" content="https://acreetionos.org/og-image.png"><link rel="icon" type="image/webp" href="acreetionoslogo.webp"><link rel="stylesheet" href="sidebar.css?v=20260826"><link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825">
+  <title>Document Translator – AcreetionOS</title><link rel="canonical" href="https://acreetionos.org/translator.html"><meta property="og:type" content="website"><meta property="og:url" content="https://acreetionos.org/translator.html"><meta property="og:title" content="Document Translator – AcreetionOS"><meta property="og:description" content="Translate a public webpage or text document into your language with AcreetionOS's free AI-powered document translator."><meta property="og:image" content="https://acreetionos.org/og-image.png"><meta property="og:site_name" content="AcreetionOS"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://acreetionos.org/translator.html"><meta property="twitter:title" content="Document Translator – AcreetionOS"><meta property="twitter:description" content="Translate a public webpage or text document into your language with AcreetionOS's free AI-powered document translator."><meta property="twitter:image" content="https://acreetionos.org/og-image.png"><link rel="icon" type="image/svg+xml" href="rocket.svg"><link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825">
   <script defer src="https://cdn.jsdelivr.net/npm/marked@18.0.5/lib/marked.umd.js" integrity="sha384-ZD0fTOwPMHi7zM6WTVIWJR21I07lq0ccnqz3J6WMvQKG9thh4y7TA1QE6PJu0Af8" crossorigin="anonymous"></script>
   <style>
     :root{--green:#2ecc71;--bg:#121212;--panel:#1a1a1a;--box:#222;--border:#333;--bright:#e5e5e5;--text:#b2b2b2;--mono:'Fira Code',monospace}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--bright);line-height:1.6}.wrap{max-width:900px;margin:2.5rem auto;padding:0 1.5rem}h1{font:700 clamp(1.55rem,4vw,2.2rem)/1.25 var(--mono);margin-bottom:.6rem}.lead{color:var(--text);max-width:700px;margin-bottom:1.7rem}.translator-card,.result-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:clamp(1.2rem,4vw,2rem);box-shadow:0 16px 40px rgba(0,0,0,.16)}label{display:block;color:var(--bright);font-weight:700;margin-bottom:.45rem}.url-row{display:flex;gap:.8rem;align-items:end}.url-field{flex:1}input,select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--bright);font-size:1rem;padding:.9rem 1rem;outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,204,113,.1)}.language-field{width:220px}.primary{width:100%;margin-top:1.2rem;padding:.9rem 1.2rem;border:0;border-radius:8px;background:var(--green);color:#07150c;font:700 .95rem var(--mono);cursor:pointer}.primary:hover{filter:brightness(1.08)}.primary:disabled{opacity:.6;cursor:wait}.examples{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;color:#888;font-size:.78rem}.examples span{border:1px solid var(--border);border-radius:20px;padding:.25rem .7rem}.privacy{color:#898989;font-size:.76rem;margin-top:1rem}.status{margin:1.1rem 0 0;padding:.8rem 1rem;border-radius:8px;font-size:.88rem}.status.working{color:#f1c40f;background:rgba(241,196,15,.08);border:1px solid rgba(241,196,15,.35)}.status.success{color:var(--green);background:rgba(46,204,113,.07);border:1px solid rgba(46,204,113,.3)}.status.error{color:#ff7d86;background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.35)}.result-card{margin-top:1.5rem}.result-head{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1.2rem}.result-head h2{font:700 1.1rem var(--mono);color:var(--green)}.actions{display:flex;gap:.55rem}.actions a,.actions button{border:1px solid var(--border);background:var(--box);color:var(--bright);padding:.5rem .75rem;border-radius:7px;text-decoration:none;cursor:pointer;font-size:.8rem}.translation{color:var(--text);line-height:1.8;overflow-wrap:anywhere}.translation h1,.translation h2,.translation h3{color:var(--bright);margin:1.3rem 0 .55rem}.translation p,.translation ul,.translation ol,.translation pre{margin-bottom:.9rem}.translation ul,.translation ol{padding-left:1.5rem}.translation a{color:var(--green)}.translation code{font-family:var(--mono);background:var(--bg);padding:.12rem .35rem;border-radius:4px}.translation pre{background:var(--bg);padding:1rem;border-radius:8px;overflow:auto}.page-footer{text-align:center;padding:2.5rem 1rem;color:#888;font-size:.82rem}.page-footer a{color:var(--green)}@media(max-width:680px){.url-row{display:block}.language-field{width:100%;margin-top:1rem}.result-head{align-items:flex-start;flex-direction:column}}
   </style>
 <!-- Google tag (gtag.js) -- GTM-WW9RFH5B -- compliance + relationship-building only, no ads, no identifiable cookies, Consent Mode v2 default denied -->
-<script src="consent-init.js?v=20261121"></script>
+<script src="consent-init.js?v=20261130"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B"></script>
+  <link rel="stylesheet" href="pill-nav.css?v=20261130">
 </head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW9RFH5B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a href="#main-content" class="skip-link">Skip to main content</a><div id="page-wrap"><div id="page-scale">
-  <header class="page-header"><div class="header-content"><a href="https://acreetionos.org/" class="logo"><img src="logo.webp" alt="AcreetionOS" class="logo-img" width="40" height="40"><span class="logo-text">Acreetion<span>OS</span></span></a><nav class="main-nav"><a href="https://acreetionos.org/">Home</a><a href="https://acreetionos.org/flash.html">Downloads</a><a href="https://wiki.acreetionos.org/">Wiki</a><a href="https://acreetionos.org/status.html">Status</a></nav></div></header>
+  <!-- Floating pill navigation (replaces the retired sidebar/hamburger drawer) -->
+<div class="pill-top" id="pillTop">
+  <div class="pill-top-in">
+    <a class="pill-wordmark" href="index.html"><img src="rocket.svg" alt="" class="pill-logo" width="34" height="34">Acreetion<b>OS</b></a>
+    <nav class="pill-nav" aria-label="Primary">
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Downloads <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="flash.html">Downloads <span>Grab the latest ISO</span></a>
+          <a href="mirrors.html">Mirrors <span>Worldwide mirror list</span></a>
+        </div>
+      </div>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Editions <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="features.html">Features <span>What is inside</span></a>
+          <a href="lightweight.html">Lightweight Edition <span>For older hardware</span></a>
+          <a href="immutable.html">Immutable Edition <span>Read-only root, atomic updates</span></a>
+          <a href="unofficial.html">Community Editions <span>Built by the community</span></a>
+          <a href="compare.html">Compare Distros <span>Side by side</span></a>
+        </div>
+      </div>
+      <a href="https://wiki.acreetionos.org/">Wiki</a>
+      <a href="status.html">Status</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Community <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="community.html">Our Community <span>Who we are</span></a>
+          <a href="https://discord.gg/VHqQkJASw7">Discord <span>Chat with us</span></a>
+          <a href="https://matrix.acreetionos.org">Matrix Chat</a>
+          <a href="https://irc.acreetionos.org">IRC Web Chat</a>
+          <a href="https://xmpp.acreetionos.org">XMPP Chat</a>
+          <a href="https://github.com/AcreetionOS-Code">GitHub</a>
+          <a href="https://gitlab.acreetionos.org">GitLab</a>
+        </div>
+      </div>
+      <!-- Projects: entry for the dynamic projects view (generated in real time
+           from the GitLab/GitHub project list; framework supplied separately).
+           Target: /projects.html -->
+      <a href="projects.html">Projects</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">About <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="about.html">About <span>The project</span></a>
+          <a href="beginner.html">Beginner Guide <span>New to Linux? Start here</span></a>
+          <a href="changelog.html">Changelog</a>
+          <a href="newsletter.html">Newsletter</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://darren.acreetionos.org">Darren</a>
+          <a href="https://natalie.acreetionos.org">Natalie</a>
+          <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues">Issues</a>
+          <a href="https://security.archlinux.org">Security</a>
+        </div>
+      </div>
+    </nav>
+    <div class="pill-actions">
+      <a class="pill-icon-btn pill-status-ic" href="status.html" title="Status" aria-label="Status">&#9673;</a>
+      <a class="pill-cta" href="flash.html">Download</a>
+      <button class="pill-icon-btn pill-menu-btn" id="pillMenuBtn" aria-expanded="false" aria-controls="pillMobilePanel" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+  <div class="pill-mobile-panel" id="pillMobilePanel">
+    <h3>Get AcreetionOS</h3>
+    <a href="flash.html">Downloads</a>
+    <a href="mirrors.html">Mirrors</a>
+    <a href="lightweight.html">Lightweight Edition</a>
+    <a href="immutable.html">Immutable Edition</a>
+    <a href="unofficial.html">Community Editions</a>
+    <h3>Learn</h3>
+    <a href="beginner.html">Beginner Guide</a>
+    <a href="https://wiki.acreetionos.org/">Wiki</a>
+    <a href="features.html">Features</a>
+    <a href="compare.html">Compare Distros</a>
+    <a href="status.html">Status</a>
+    <h3>Community &amp; About</h3>
+    <a href="community.html">Our Community</a>
+    <a href="https://discord.gg/VHqQkJASw7">Discord</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
   <main id="main-content" class="wrap"><h1>Document Translator</h1><p class="lead">Paste a link to any public webpage or text document and turn it into a readable translation while keeping its headings, lists, links, and code.</p>
     <section class="translator-card" aria-labelledby="translator-heading"><h2 id="translator-heading" style="font:700 1rem var(--mono);color:var(--green);margin-bottom:1.2rem"><i class="bi bi-translate" aria-hidden="true"></i> Translate from a link</h2>
       <form id="translator-form"><div class="url-row"><div class="url-field"><label for="document-url">Document link</label><input id="document-url" name="url" type="url" inputmode="url" placeholder="https://example.org/document" autocomplete="url" required></div><div class="language-field"><label for="target-language">Translate to</label><select id="target-language" name="language"><option>English</option><option>Spanish</option><option>French</option><option>German</option><option>Portuguese</option><option>Italian</option><option>Dutch</option><option>Polish</option><option>Ukrainian</option><option>Russian</option><option>Arabic</option><option>Hindi</option><option>Bengali</option><option>Chinese (Simplified)</option><option>Chinese (Traditional)</option><option>Japanese</option><option>Korean</option><option>Vietnamese</option><option>Indonesian</option><option>Turkish</option></select></div></div><button id="translate-btn" class="primary" type="submit">Translate document</button></form>
       <div class="examples"><span>Web articles</span><span>Documentation</span><span>Plain text</span><span>Markdown</span><span>Public pages</span></div><p class="privacy">Only public links are supported. Password-protected pages, PDFs, images, and pages that require JavaScript cannot be read. Document text is sent to the project's free AI provider chain for translation.</p><div id="translation-status" class="status" role="status" aria-live="polite" hidden></div>
     </section><section id="translation-result" class="result-card" aria-labelledby="result-title" hidden><div class="result-head"><h2 id="result-title">Translated document</h2><div class="actions"><button id="copy-translation" type="button">Copy translation</button><a id="source-link" href="#" target="_blank" rel="noopener noreferrer">Open source ↗</a></div></div><article id="translation-output" class="translation"></article></section>
   </main><footer class="page-footer"><p>A free community tool from <a href="https://acreetionos.org/">AcreetionOS</a>.</p></footer></div></div>
-  <script src="sidebar.js?v=20260825" defer></script><script src="translator-page.js?v=20260902" defer></script><script src="footer.js?v=20260825" defer></script><script src="vendor/instantpage.min.js?v=20260825" type="module" defer></script>
+  <script src="translator-page.js?v=20260902" defer></script><script src="footer.js?v=20260825" defer></script><script src="vendor/instantpage.min.js?v=20260825" type="module" defer></script>
+<!-- "Why the redesign?" bubble -->
+<button id="why-bubble" aria-haspopup="dialog" aria-expanded="false" aria-controls="why-popover" aria-label="Why the new navigation?" title="Why the new navigation?">?</button>
+<div id="why-popover" role="dialog" aria-labelledby="why-title" hidden>
+  <button id="why-close" aria-label="Close">&times;</button>
+  <h2 id="why-title">Why the new navigation?</h2>
+  <p>This redesign has been a long time coming.</p>
+  <p>As AcreetionOS grew, the menu bar grew with it -- every new page added another link, until the bar was too long. The old sidebar menu that was meant to catch the overflow kept breaking at different screen sizes and zoom levels, sliding over the page's own links and making some of them unclickable.</p>
+  <p>The new design condenses everything. Links are grouped and tucked down into dropdowns where they belong, so the pages are cleaner and the content sits pushed down properly in its own space, instead of fighting the menu for room.</p>
+  <p>It is dynamic, too. When a new AcreetionOS project appears on <a href="https://gitlab.acreetionos.org">GitLab</a> or <a href="https://github.com/AcreetionOS-Code">GitHub</a>, the site finds it and adds its page automatically -- generated in real time from the project list, not piled up as static pages, so the site does not bloat as the project grows.</p>
+  <p>Background: <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues/709">GitHub issue #709</a></p>
+</div>
+<script src="pill-nav.js?v=20261130" defer></script>
+<!-- acreetion-ai-assistant -->
+<script src="ai-loader.js?v=20261130d" defer></script>
 </body></html>
