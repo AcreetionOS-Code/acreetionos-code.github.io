@@ -1,0 +1,32 @@
+# Chrome-contract allowlist.
+#
+# Every page listed here is EXEMPT from the shared site-chrome contract
+# (tests/chrome-contract.json) for the reason written next to it. This
+# file exists so deviations are explicit and reviewed -- never silent.
+# Format:  path-or-glob | reason
+# An entry without a reason is a configuration error and fails the run.
+#
+# --- Meta-refresh redirect stubs: they render no page of their own ---
+ask.html | meta-refresh redirect stub
+build.html | meta-refresh redirect stub
+contributing.html | meta-refresh redirect stub
+developers.html | meta-refresh redirect stub
+donate.html | meta-refresh redirect stub
+download.html | meta-refresh redirect stub
+downloads.html | meta-refresh redirect stub
+gitlab.html | meta-refresh redirect stub
+install.html | meta-refresh redirect stub
+migrated.html | meta-refresh redirect stub
+openbox.html | meta-refresh redirect stub
+security.html | meta-refresh redirect stub
+selfhelp.html | meta-refresh redirect stub
+immutable/index.html | meta-refresh redirect stub
+# --- Archived documents: standalone by design, not site pages ---
+newsletter-archive/*.html | archived newsletter email documents; standalone by design
+wiki-guides/*.html | guide documents read through reader.html; no site chrome by design
+Reviews/*.html | standalone video-review embed pages
+# --- Special-purpose pages with their own self-contained UI ---
+reader.html | the reader app: a full-screen document UI of its own (covered by tests/smoke.spec.js)
+carousel.html | headless carousel fragment, embedded into other pages
+404.html | error page with self-contained inline chrome
+frontend/index.html | frontend dev wrapper (Vite scaffold), not a public page

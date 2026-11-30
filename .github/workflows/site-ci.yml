@@ -1,0 +1,81 @@
+name: Site CI (build + full test suite)
+
+# The visible gate for the website. On every pull request and every push
+# to main this workflow:
+#   1. builds the deployable site tree (scripts/build.py),
+#   2. runs the full suite (scripts/run-tests.py): internal link
+#      integrity, the site-chrome contract, sitemap consistency, and
+#      rendered browser tests (Playwright/Firefox) at phone, tablet,
+#      desktop and 200%-zoom widths,
+#   3. uploads the screenshots + results as the `site-ci-results`
+#      artifact, and posts the plain-language summary as a PR comment.
+# The job FAILS when any suite fails -- a red check here means the
+# tests found something, and the PR comment says exactly what, by page.
+#
+# This complements the older test-on-build.yml (tests/smoke.spec.js
+# page-load smoke tests); site-ci is the full gating pipeline.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  site-ci:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright + Firefox
+        run: |
+          pip install playwright==1.65.0
+          playwright install --with-deps firefox
+
+      - name: Build + run the full test suite
+        id: tests
+        run: python3 scripts/run-tests.py
+
+      - name: Upload screenshots + results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-ci-results
+          path: test-results/
+          if-no-files-found: warn
+
+      - name: Post the summary on the PR
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let summary = 'Site CI finished, but no summary was produced -- see the Actions log.';
+            try { summary = fs.readFileSync('test-results/summary.md', 'utf8'); } catch (e) {}
+            const marker = '<!-- site-ci-summary -->';
+            const body = marker + '\n' + summary;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, per_page: 100,
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                comment_id: existing.id, body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: context.issue.number, body,
+              });
+            }
