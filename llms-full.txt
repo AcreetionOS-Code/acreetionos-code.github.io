@@ -12,7 +12,6 @@
 - [Compare](https://acreetionos.org/compare.html) — vs Arch, Ubuntu, Mint, Fedora, Manjaro
 - [Lightweight](https://acreetionos.org/lightweight.html) — Lightweight edition for old hardware
 - [Immutable](https://acreetionos.org/immutable.html) — Immutable Arch Linux edition
-- [Hosting](https://acreetionos.org/hosting.html) — Self-hosting with AcreetionOS
 - [FAQ](https://acreetionos.org/faq.html) — Frequently asked questions
 - [Requirements](https://acreetionos.org/requirements.html) — System requirements
 - [Changelog](https://acreetionos.org/changelog.html) — Release changelog
