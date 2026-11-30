@@ -4,9 +4,17 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- November 30, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-11-30.html"/>
+    <id>tag:acreetionos.org,2026-11-30:newsletter</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <published>2026-11-30T00:00:00Z</published>
+    <summary>AcreetionOS-Xlibre drops bundled wifi binaries for a proper package in the latest release-1 merge The release-1 branch just landed a meaningful cleanup: bundled wifi-connection binaries are gone, replaced by a proper wifi-connection package, and the build no longer ignores packages via pacman.conf. …</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- November 29, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-11-29.html"/>
@@ -1198,13 +1206,5 @@
     <updated>2026-07-03T00:00:00Z</updated>
     <published>2026-07-03T00:00:00Z</published>
     <summary>Our continuous integration pipeline just got another boost with the introduction of per-pipeline staging directories, significantly reducing the likelihood of publish races between concurrent builds, and the use of relative symlinks for the latest.iso file, ensuring it resolves correctly on the host…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 02, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-02.html"/>
-    <id>tag:acreetionos.org,2026-07-02:newsletter</id>
-    <updated>2026-07-02T00:00:00Z</updated>
-    <published>2026-07-02T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just seen another round of refinements, building on the recent introduction of per-pipeline staging directories and relative symlinks for the latest.iso file, which have significantly improved the reliability of our ISO build process. These changes…</summary>
   </entry>
 </feed>
