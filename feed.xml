@@ -4,9 +4,17 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 03, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-03.html"/>
+    <id>tag:acreetionos.org,2026-12-03:newsletter</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <published>2026-12-03T00:00:00Z</published>
+    <summary>AcreetionOS-Xlibre replaces bundled wifi-connection binaries; AUR adoption halted after malware wave Arch Linux halted AUR package adoption today after more than 400 hijacked packages were used to deploy an infostealer and eBPF rootkit, which makes our own package hygiene changes in AcreetionOS-Xlib…</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- December 02, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-12-02.html"/>
@@ -1198,13 +1206,5 @@
     <updated>2026-07-05T00:00:00Z</updated>
     <published>2026-07-05T00:00:00Z</published>
     <summary>The AcreetionOS continuous integration pipeline has seen significant enhancements recently, with the introduction of per-pipeline staging directories and the use of relative symlinks for the latest.iso file, ensuring a more stable and reliable ISO build process. This refinement is part of our ongoin…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 04, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-04.html"/>
-    <id>tag:acreetionos.org,2026-07-04:newsletter</id>
-    <updated>2026-07-04T00:00:00Z</updated>
-    <published>2026-07-04T00:00:00Z</published>
-    <summary>Emacs 31.1 has just been released, bringing a plethora of changes and improvements to this venerable editor, and our community is abuzz with the news, particularly in the context of our Arch-based distribution where such updates are seamlessly integrated through pacman and the Arch repos. This updat…</summary>
   </entry>
 </feed>
