@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+  <meta name="msvalidate.01" content="8738943710B70112309DBE6476B55A91" >
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://cloudflareinsights.com https://static.cloudflareinsights.com https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Moved: GitLab to GitHub - AcreetionOS</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://acreetionos.org/gitlab-migration.html">
+  <meta property="og:title" content="We Moved: GitLab to GitHub - AcreetionOS">
+  <meta property="og:description" content="AcreetionOS repositories have moved from gitlab.acreetionos.org to GitHub. Keep your existing clones working for 365 days with a git config shim, or switch your remote permanently - no re-clone needed.">
+  <meta property="og:image" content="https://acreetionos.org/og-image.png">
+  <meta property="og:site_name" content="AcreetionOS">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://acreetionos.org/gitlab-migration.html">
+  <meta property="twitter:title" content="We Moved: GitLab to GitHub - AcreetionOS">
+  <meta property="twitter:description" content="AcreetionOS repositories have moved from gitlab.acreetionos.org to GitHub. Keep your existing clones working for 365 days with a git config shim, or switch your remote permanently - no re-clone needed.">
+  <meta property="twitter:image" content="https://acreetionos.org/og-image.png">
+  <meta name="description" content="AcreetionOS repositories have moved from gitlab.acreetionos.org to GitHub. Keep your existing clones working for 365 days with a git config shim, or switch your remote permanently - no re-clone needed.">
+  <link rel="canonical" href="https://acreetionos.org/gitlab-migration.html" >
+  <link rel="alternate" type="application/atom+xml" title="AcreetionOS News" href="https://acreetionos.org/feed.xml" >
+  <link rel="preload" href="vendor/icons/icons-subset.woff2?v=2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825"></noscript>
+  <link rel="stylesheet" href="sidebar.css?v=20260825" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="sidebar.css?v=20260825"></noscript>
+  <style>
+        #hamburger{position:absolute;top:6px;right:14px;z-index:1001;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:none;width:36px;height:36px;padding:4px}#hamburger span{display:block;width:22px;height:2px;background:var(--acreetion-text-bright,#e5e5e5);border-radius:2px}#sidebar{position:fixed;visibility:hidden}#sidebar-overlay{position:fixed;display:none}.main-nav{display:none}html{touch-action:manipulation}input,textarea,select{font-size:16px}:root {
+            --acreetion-green: #2ecc71;
+            --acreetion-body-bg: #121212;
+            --acreetion-panel-bg: #1a1a1a;
+            --acreetion-box-bg: #222222;
+            --acreetion-box-border: #333333;
+            --acreetion-text-bright: #e5e5e5;
+            --acreetion-text: #b2b2b2;
+            --acreetion-purple: #9b59b6;
+            --acreetion-purple-dark: #8e44ad;
+            --acreetion-warning-bg: #2a1a1a;
+            --acreetion-warning-border: #e74c3c;
+            --font-sans: 'Roboto', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--acreetion-body-bg);
+            color: var(--acreetion-text-bright);
+            line-height: 1.6;
+            margin: 0;
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .page-header {
+            background-color: rgba(24, 26, 27, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--acreetion-purple);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.75rem 2rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--acreetion-text-bright);
+            text-decoration: none;
+        }
+        .logo span { color: var(--acreetion-purple); }
+        .main-nav a {
+            color: var(--acreetion-text);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .content-box {
+            background-color: var(--acreetion-panel-bg);
+            border: 1px solid var(--acreetion-box-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .box-header {
+            padding: 1.5rem 2rem 0 2rem;
+        }
+        .box-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .box-header h1 span { color: var(--acreetion-purple); }
+        .box-body {
+            padding: 1rem 2rem 2rem 2rem;
+            color: var(--acreetion-text);
+        }
+        .box-body h2 {
+            color: var(--acreetion-text-bright);
+            margin-top: 2rem;
+        }
+        .box-body a { color: var(--acreetion-purple); }
+        .warning-box {
+            background-color: var(--acreetion-warning-bg);
+            border: 2px solid var(--acreetion-warning-border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            color: var(--acreetion-text-bright);
+        }
+        .warning-box strong { color: #ff8a7a; }
+        .code-block {
+            position: relative;
+            background-color: #0d0d0d;
+            border: 1px solid var(--acreetion-box-border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        .code-block pre {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--acreetion-text-bright);
+            white-space: pre;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: linear-gradient(135deg, var(--acreetion-purple), var(--acreetion-purple-dark));
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.35rem 0.8rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        table.mapping {
+            border-collapse: collapse;
+            margin: 1rem 0;
+            width: 100%;
+        }
+        table.mapping th, table.mapping td {
+            border: 1px solid var(--acreetion-box-border);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        table.mapping th { color: var(--acreetion-text-bright); background-color: var(--acreetion-box-bg); }
+        code { font-family: var(--font-mono); }
+        .generator-input {
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #0d0d0d;
+            border: 1px solid var(--acreetion-box-border);
+            border-radius: 8px;
+            color: var(--acreetion-text-bright);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            padding: 0.75rem;
+            margin: 0.5rem 0 1rem 0;
+        }
+        .generator-error {
+            display: none;
+            background-color: var(--acreetion-warning-bg);
+            border: 1px solid var(--acreetion-warning-border);
+            border-radius: 8px;
+            color: var(--acreetion-text-bright);
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+        }
+        @media (max-width: 768px) {
+            .page-wrapper { padding: 0 1rem; }
+            .box-body { padding: 1rem 1rem 1.5rem 1rem; }
+            .box-header { padding: 1.25rem 1rem 0 1rem; }
+        }
+  </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B"></script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW9RFH5B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="page-wrap">
+    <div id="page-scale">
+      <header class="page-header">
+        <div class="header-content">
+          <a href="index.html" class="logo">
+            <img src="logo.webp" alt="AcreetionOS" class="logo-img" width="40" height="40">
+            <span class="logo-text">
+              Acreetion
+              <span>
+                OS
+              </span>
+            </span>
+          </a>
+          <nav class="main-nav">
+            <a href="index.html">
+              Home
+            </a>
+            <a href="flash.html">
+              Downloads
+            </a>
+            <a href="https://wiki.acreetionos.org/">
+              Wiki
+            </a>
+            <a href="status.html">
+              Status
+            </a>
+          </nav>
+        </div>
+      </header>
+      <div class="page-wrapper">
+        <main id="main-content">
+          <article class="content-box">
+            <div class="box-header">
+              <h1>
+              We Moved -- <span>GitLab to GitHub</span>
+            </h1>
+          </div>
+          <div class="box-body">
+            <p>
+              The AcreetionOS repositories have moved. Everything that used to live on our self-hosted
+              GitLab at <code>gitlab.acreetionos.org</code> now lives on GitHub:
+            </p>
+            <table class="mapping">
+              <tr><th>Old GitLab namespace</th><th>New GitHub home</th></tr>
+              <tr><td><code>gitlab.acreetionos.org/natalie/</code></td><td><code>github.com/spivanatalie64/</code></td></tr>
+              <tr><td><code>gitlab.acreetionos.org/cobra3282000/</code></td><td><code>github.com/AcreetionOS-Code/</code></td></tr>
+              <tr><td><code>gitlab.acreetionos.org/acreetionos-code/</code></td><td><code>github.com/AcreetionOS-Code/</code></td></tr>
+            </table>
+            <p>
+              You do <strong>not</strong> need to re-clone anything. Your existing local clones keep all of
+              their history and branches. Either paste in the forwarding configuration below so your old
+              GitLab addresses keep working for a while, or run one command per clone (the generator
+              further down) to switch its remote to GitHub permanently.
+            </p>
+
+            <div class="warning-box" role="alert">
+              <p style="margin:0">
+                <strong>Warning -- this forwarding only works for 365 days.</strong>
+                The configuration below keeps old <code>gitlab.acreetionos.org</code> addresses working
+                from <strong>December 3, 2026 until December 3, 2027</strong>. After
+                <strong>December 3, 2027</strong>, the old GitLab addresses stop working for good, and
+                anyone still relying on them will have to switch their remote to GitHub.
+                To be clear about how this works: the git configuration itself does not expire or
+                delete itself -- December 3, 2027 is when we retire the old GitLab host and end support
+                for this forwarding shim. Switch your remotes over (next section) as soon as you can,
+                and you will never notice the cutoff.
+              </p>
+            </div>
+
+            <h2>Option 1: Forward the old addresses (SSH and HTTPS)</h2>
+            <p>
+              These commands use git's <code>url.insteadOf</code> rewriting: any time git sees an old
+              GitLab address, it quietly uses the GitHub counterpart instead -- for SSH
+              (<code>git@gitlab.acreetionos.org:...</code>) and HTTPS remotes alike. Run them once per
+              machine; they apply to every clone on it.
+            </p>
+            <p><strong>SSH remotes:</strong></p>
+            <div class="code-block">
+              <button type="button" class="copy-btn" data-copy-target="ssh-config">Copy</button>
+              <pre><code id="ssh-config">git config --global url."git@github.com:spivanatalie64/".insteadOf "git@gitlab.acreetionos.org:natalie/"
+git config --global url."git@github.com:AcreetionOS-Code/".insteadOf "git@gitlab.acreetionos.org:cobra3282000/"
+git config --global --add url."git@github.com:AcreetionOS-Code/".insteadOf "git@gitlab.acreetionos.org:acreetionos-code/"</code></pre>
+            </div>
+            <p><strong>HTTPS remotes:</strong></p>
+            <div class="code-block">
+              <button type="button" class="copy-btn" data-copy-target="https-config">Copy</button>
+              <pre><code id="https-config">git config --global url."https://github.com/spivanatalie64/".insteadOf "https://gitlab.acreetionos.org/natalie/"
+git config --global url."https://github.com/AcreetionOS-Code/".insteadOf "https://gitlab.acreetionos.org/cobra3282000/"
+git config --global --add url."https://github.com/AcreetionOS-Code/".insteadOf "https://gitlab.acreetionos.org/acreetionos-code/"</code></pre>
+            </div>
+            <p>
+              The third line in each block needs <code>--add</code>: two GitLab namespaces
+              (<code>cobra3282000/</code> and <code>acreetionos-code/</code>) both forward into the same
+              GitHub organization, and without <code>--add</code> the third line would replace the
+              second one instead of adding to it.
+            </p>
+            <p>
+              Once you have switched a clone's remote to GitHub (Option 2), you can remove the
+              forwarding again:
+            </p>
+            <div class="code-block">
+              <button type="button" class="copy-btn" data-copy-target="remove-config">Copy</button>
+              <pre><code id="remove-config">git config --global --unset-all url."git@github.com:spivanatalie64/".insteadOf
+git config --global --unset-all url."git@github.com:AcreetionOS-Code/".insteadOf
+git config --global --unset-all url."https://github.com/spivanatalie64/".insteadOf
+git config --global --unset-all url."https://github.com/AcreetionOS-Code/".insteadOf</code></pre>
+            </div>
+
+            <h2>Option 2: Switch a clone's remote permanently (recommended)</h2>
+            <p>
+              Paste your clone's old remote URL below. The command updates live as you type, keeps your
+              transport (SSH stays SSH, HTTPS stays HTTPS), and is ready to run inside your clone --
+              no re-clone, no lost history, no lost branches.
+            </p>
+            <label for="old-remote"><strong>Your old GitLab remote URL:</strong></label>
+            <input type="text" id="old-remote" class="generator-input" value="git@gitlab.acreetionos.org:cobra3282000/acreetionos.git" spellcheck="false" autocomplete="off">
+            <div id="generator-error" class="generator-error"></div>
+            <div id="generator-output">
+              <p>New GitHub remote: <code id="new-url">git@github.com:AcreetionOS-Code/acreetionos.git</code></p>
+              <p>Run this inside your clone:</p>
+              <div class="code-block">
+                <button type="button" class="copy-btn" id="copy-command-btn">Copy</button>
+                <pre><code id="set-url-command">git remote set-url origin git@github.com:AcreetionOS-Code/acreetionos.git
+git remote -v</code></pre>
+              </div>
+              <p>
+                The second line, <code>git remote -v</code>, just prints your remotes afterwards so you
+                can verify the switch took effect.
+              </p>
+            </div>
+
+            <h2>That's it</h2>
+            <p>
+              No re-clone is needed either way. Existing local clones keep everything -- full history,
+              branches, and your unpushed work. Run the <code>git remote set-url origin</code> command
+              from the generator once inside each clone and that clone is on GitHub permanently, well
+              ahead of the December 3, 2027 cutoff.
+            </p>
+          </div>
+          </article>
+        </main>
+      </div>
+    </div>
+  </div>
+<script src="scale-page.js?v=20260824" defer>
+</script>
+<script src="sidebar.js?v=20260825" defer>
+</script>
+<script src="gitlab-migration.js?v=20261203" defer>
+</script>
+<script src="footer.js?v=20260825" defer>
+</script>
+<script src="vendor/instantpage.min.js?v=20260825" type="module" defer></script>
+<script src="tor-badge.js?v=20260825" defer></script>
+</body>
+</html>
