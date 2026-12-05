@@ -503,6 +503,7 @@ def render_guide_html(guide):
     }}
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+<script src="../clarity.js?v=20261204"></script>
 </head>
 <body>
   <div class="breadcrumbs">
@@ -689,6 +690,7 @@ def render_index_html(guides):
     footer a {{ color: var(--green); text-decoration: none; }}
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+<script src="../clarity.js?v=20261204"></script>
 </head>
 <body>
   <div class="breadcrumbs">

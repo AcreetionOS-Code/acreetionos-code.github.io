@@ -212,6 +212,7 @@ def render_issue_html(date_str, data):
     }}
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+<script src="../clarity.js?v=20261204"></script>
 </head>
 <body>
   <div class="breadcrumbs">
@@ -384,6 +385,7 @@ def render_archive_index(entries):
     footer a {{ color: var(--green); text-decoration: none; }}
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+<script src="../clarity.js?v=20261204"></script>
 </head>
 <body>
   <div class="breadcrumbs">
