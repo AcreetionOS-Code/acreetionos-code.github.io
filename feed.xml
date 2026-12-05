@@ -4,9 +4,17 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-05T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 05, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-05.html"/>
+    <id>tag:acreetionos.org,2026-12-05:newsletter</id>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <published>2026-12-05T00:00:00Z</published>
+    <summary>NixOS 26.11 drops with 8,486 new packages and a refreshed GNOME 47 stack Development The NixOS 26.11 release landed this week, bringing nearly eight and a half thousand new packages alongside GNOME 47, KDE Plasma 6.2, and Linux kernel 6.11 by default. It&#x27;s a reminder of how fast the wider ecosystem …</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- December 04, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-12-04.html"/>
@@ -1198,13 +1206,5 @@
     <updated>2026-07-07T00:00:00Z</updated>
     <published>2026-07-07T00:00:00Z</published>
     <summary>The AcreetionOS continuous integration pipeline has just seen another round of enhancements, building on the recent introduction of per-pipeline staging directories and relative symlinks for the latest.iso file, which has significantly improved the reliability of our ISO build process. This ongoing …</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 06, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-06.html"/>
-    <id>tag:acreetionos.org,2026-07-06:newsletter</id>
-    <updated>2026-07-06T00:00:00Z</updated>
-    <published>2026-07-06T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just been refined with the introduction of per-pipeline staging directories, significantly enhancing the reliability of our ISO build process by avoiding publish races between concurrent builds. This improvement is a direct result of our community&#x27;…</summary>
   </entry>
 </feed>
