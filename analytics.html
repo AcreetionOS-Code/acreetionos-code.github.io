@@ -157,7 +157,7 @@ td{color:var(--text)}
           <h1>Analytics <span>Disclosure</span></h1>
           <p>What AcreetionOS.org loads to measure the website (not the OS), why, and how to opt out. The operating system itself still collects <strong style="color:var(--text-bright)">zero telemetry</strong>.</p>
           <div class="badge"><i class="bi bi-shield-check"></i> Live -- GTM container GTM-WW9RFH5B</div>
-          <p class="meta">Last updated: 2026-11-20 &middot; Related: <a href="privacy.html">Privacy Policy</a> &middot; Issue <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues/668">#668</a></p>
+          <p class="meta">Last updated: 2026-12-05 &middot; Related: <a href="privacy.html">Privacy Policy</a> &middot; Issue <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues/668">#668</a></p>
         </div>
 
         <div class="card" style="border-color:var(--green);background:rgba(46,204,113,.08)">
@@ -168,7 +168,7 @@ td{color:var(--text)}
         </div>
 
         <div class="notice">
-          <p><strong style="color:var(--text-bright)">TL;DR:</strong> This site uses <strong>Google Tag Manager (GTM)</strong> (container <code>GTM-WW9RFH5B</code>) to load one measurement tag: <strong>Ahrefs Web Analytics</strong> (cookie-free, aggregate), for <strong>compliance &amp; relationship-building</strong> purposes only. No ads. No Google Analytics (GA4) property is configured. Consent Mode v2 defaults are set to <code>denied</code> on every page. There is currently <strong>no consent banner</strong> on this site and no in-page way to change consent settings -- to opt out completely, block the scripts with a content blocker. See <a href="#opt-out">How to opt out</a>.</p>
+          <p><strong style="color:var(--text-bright)">TL;DR:</strong> This site uses <strong>Google Tag Manager (GTM)</strong> (container <code>GTM-WW9RFH5B</code>) to load one measurement tag: <strong>Ahrefs Web Analytics</strong> (cookie-free, aggregate), for <strong>compliance &amp; relationship-building</strong> purposes only. No ads. No Google Analytics (GA4) property is configured. Consent Mode v2 defaults are set to <code>denied</code> on every page. Analytics is now <strong>opt-in</strong>: a prompt on every page asks first, and nothing loads before you opt in. Choosing <strong>No</strong> -- or closing the prompt with the X -- takes you to <a href="https://noanalytic.acreetionos.org">noanalytic.acreetionos.org</a>, the same site with no analytics at all. A content blocker is still a complete opt-out. See <a href="#opt-out">How to opt out</a>.</p>
         </div>
 
         <div class="card">
@@ -178,11 +178,12 @@ td{color:var(--text)}
               <thead><tr><th>Tag</th><th>Source</th><th>Purpose</th><th>Gating</th></tr></thead>
               <tbody>
                 <tr><td><strong>Ahrefs Web Analytics</strong></td><td><code>https://analytics.ahrefs.com/analytics.js</code><br><span style="color:#888">key <code>o6LG+Kcq+miQXsnNotVUHw</code></span></td><td>Aggregate page views, referrers, device/browser family, country -- no cross-site tracking</td><td>Via GTM; Consent Mode v2 defaults <code>denied</code></td></tr>
-                <tr><td><strong>Google Tag Manager</strong></td><td><code>https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B</code></td><td>Container that loads other tags per trigger rules -- no tracking by itself</td><td>Consent Mode v2 defaults <code>denied</code> (via <code>gtm.js</code>)</td></tr>
+                <tr><td><strong>Google Tag Manager</strong></td><td><code>https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B</code><br>First-party fallback: <code>/lib/tag.js</code> on this origin (see note below the table)</td><td>Container that loads other tags per trigger rules -- no tracking by itself</td><td>Consent Mode v2 defaults <code>denied</code> (via <code>consent-init.js</code>)</td></tr>
                 <tr><td><strong>Other GTM tags</strong></td><td>GTM-managed</td><td colspan="2" style="color:#2ecc71;font-weight:700">Ads and any ad-serving tags are explicitly excluded by policy (see guarantee above). If ever proposed, they will be rejected in GTM container review.</td></tr>
               </tbody>
             </table>
           </div>
+          <p>First-party GTM fallback, disclosed plainly: the primary GTM script loads from <code>googletagmanager.com</code>. If that load is blocked or fails, <code>consent-init.js</code> retries the same GTM container through a first-party route on this site's own origin -- <code>/lib/tag.js</code>, proxied by our server -- checking at 3 seconds and again at 6 seconds after the page loads. The fallback loads the same container (<code>GTM-WW9RFH5B</code>) under the same Consent Mode v2 denied defaults; it does not add any new tag, cookie, or data collection. It does mean that blocking <code>googletagmanager.com</code> alone does <strong>not</strong> stop GTM on this site -- see §5 for what a complete opt-out requires.</p>
           <p style="color:#888;font-size:.8rem">GTM container ID: <code>GTM-WW9RFH5B</code> (live). No GA4 measurement ID exists -- Google Analytics is not used on this site.</p>
         </div>
 
@@ -208,7 +209,7 @@ td{color:var(--text)}
             <dt>Legal basis (EU/UK)</dt><dd>Consent (GDPR Art. 6(1)(a) / UK GDPR, ePrivacy) for GTM-loaded measurement; legitimate interest for aggregate, cookie-free Ahrefs counts where consent not required -- consent-gated via GTM.</dd>
             <dt>Legal basis (US)</dt><dd>Consent where required (e.g., opt-in for sensitive contexts) + opt-out rights honored everywhere (CCPA/CPRA, VCDPA, CPA, CTDPA, UCPA, TDPSA, Oregon CPA). No sale/share of personal information (see §4).</dd>
             <dt>Data categories</dt><dd>Ahrefs: aggregate page views, referrer, country/region, device/browser family (no IP stored with analytics, no user ID, no cross-site ID). Any feature that would identify you is refused by container policy.</dd>
-            <dt>Cookies / storage</dt><dd><strong>Default: none.</strong> Ahrefs: none (cookie-free, always). GTM itself sets no cookies, and the only tag it loads is Ahrefs. Consent Mode v2 defaults are set to <code>denied</code> on every page, and we refuse identifiable cookies. Identifiable cookies such as ad personalization IDs are not set, period.</dd>
+            <dt>Cookies / storage</dt><dd><strong>Default: none.</strong> Ahrefs: none (cookie-free, always). GTM itself sets no cookies, and the only tag it loads is Ahrefs. Consent Mode v2 defaults are set to <code>denied</code> on every page, and we refuse identifiable cookies. Identifiable cookies such as ad personalization IDs are not set, period. One storage item is set by the consent prompt itself: the <code>acreetion-analytics-choice</code> cookie -- first-party, set on the <code>.acreetionos.org</code> domain so the no-analytics version honors it, storing only your opt-in/opt-out choice for 12 months. It is not an analytics or identification cookie, and deleting it resets the choice.</dd>
             <dt>Retention</dt><dd>Ahrefs: per Ahrefs policy (aggregate). GTM itself stores no analytics data.</dd>
             <dt>Transfers</dt><dd>Google may process in the US (GTM container hosting); Standard Contractual Clauses (SCCs) apply where required. Ahrefs: Singapore (aggregate, no IP).</dd>
           </dl>
@@ -221,12 +222,12 @@ td{color:var(--text)}
           <ul>
             <li><strong>CCPA as amended by CPRA (California)</strong> + <strong>CalOPPA</strong> -- we disclose categories collected (aggregate page analytics, not personal identifiers), purposes (compliance &amp; aggregate relationship-building), retention, and that we <strong>do not sell or share personal information</strong> and do not use/share sensitive personal information beyond what is necessary. No sale/share means no "Do Not Sell/Share" sale to opt out of, but we still honor your opt-out signals.</li>
             <li><strong>State privacy laws</strong> -- Virginia (VCDPA), Colorado (CPA), Connecticut (CTDPA), Utah (UCPA), Texas (TDPSA), Oregon (OCPA), Montana, Delaware, Iowa, Nebraska, New Hampshire, New Jersey, Tennessee, Indiana and others -- we honor the rights they grant where you live: right to know/access, delete, correct (where applicable), opt out of sale/share/targeted advertising, and non-discrimination for exercising rights.</li>
-            <li><strong>FTC Act / common law</strong> -- no deceptive tracking; this disclosure is the notice, and blocking the analytics scripts (see §5) is the choice mechanism -- there is no consent banner on this site yet.</li>
+            <li><strong>FTC Act / common law</strong> -- no deceptive tracking; this disclosure is the notice, and blocking the analytics scripts (see §5) is a complete opt-out, and the opt-in prompt described in §5 is the choice mechanism.</li>
           </ul>
           <h3>Your U.S. rights -- how to exercise</h3>
           <ul>
             <li><strong>Do Not Sell or Share:</strong> we do not sell or share personal information (as defined by CCPA/CPRA). You don't need to opt out of a sale that doesn't happen -- blocking the analytics scripts (see §5) guarantees it.</li>
-            <li><strong>Opt out of analytics:</strong> use the <a href="#opt-out">opt-out controls in §5</a> (block <code>analytics.ahrefs.com</code> / <code>googletagmanager.com</code> with a content blocker). The site remains fully usable.</li>
+            <li><strong>Opt out of analytics:</strong> use the <a href="#opt-out">opt-out controls in §5</a> (block <code>analytics.ahrefs.com</code> / <code>googletagmanager.com</code> <em>and</em> the first-party fallback path <code>/lib/tag.js</code> on this origin with a content blocker). The site remains fully usable.</li>
             <li><strong>Global Privacy Control (GPC):</strong> we honor GPC as an opt-out of any sale/share and as a request to treat you as having opted out of analytics where GPC is a valid signal under CCPA/CPRA and Colorado CPA. No separate form needed.</li>
             <li><strong>Know / delete / correct:</strong> because we collect only aggregate, non-identifiable counts (and refuse identifiable cookies -- see §3), there is typically no personal information about you to know/delete/correct. If you believe we hold something identifiable, <a href="contact.html">contact us</a> -- we respond within 45 days (CCPA/CPRA timeline) and we will not discriminate against you for exercising rights.</li>
             <li><strong>Minors:</strong> this site is not directed to children under 13 (COPPA) and we do not knowingly collect personal information from children.</li>
@@ -238,11 +239,11 @@ td{color:var(--text)}
         <div class="card" id="opt-out">
           <h2><i class="bi bi-sliders"></i> 5. How to opt out / withdraw consent</h2>
           <ul>
-            <li><strong>No consent banner yet:</strong> this site does not currently show a consent banner or preferences UI, and there is no in-page control to change consent settings. Consent Mode v2 defaults are set to <code>denied</code> on every page. Until a banner exists, the content-blocker option below is the complete opt-out.</li>
-            <li><strong>Content blocker:</strong> block <code>analytics.ahrefs.com</code> and <code>googletagmanager.com</code> / <code>google-analytics.com</code> -- the site remains fully usable.</li>
-            <li><strong>Browser:</strong> enable Do Not Track / GPC where honored, or clear cookies for this site; GTM respects <code>ad_storage</code>/<code>analytics_storage</code> denied.</li>
+            <li><strong>Opt-in prompt:</strong> every page on this site shows an analytics opt-in prompt before anything loads. Choosing <strong>Opt in to analytics</strong> grants <code>analytics_storage</code> only and loads GTM once -- directly from <code>googletagmanager.com</code>, or through the first-party fallback path <code>/lib/tag.js</code> if the direct load is blocked (see §1). Choosing <strong>No thanks</strong> -- or closing the prompt with the X -- stores a decline and takes you to the same page on <a href="https://noanalytic.acreetionos.org">noanalytic.acreetionos.org</a>, the no-analytics version. Your choice is stored in the <code>acreetion-analytics-choice</code> cookie for 12 months (see §3); it only remembers the choice, and deleting the cookie resets it.</li>
+            <li><strong>Content blocker:</strong> block <code>analytics.ahrefs.com</code> and <code>googletagmanager.com</code> / <code>google-analytics.com</code> -- <strong>and</strong> block this site's own first-party fallback path <code>/lib/tag.js</code> (a request to this origin, <code>acreetionos.org/lib/tag.js</code>). Blocking <code>googletagmanager.com</code> by itself is <strong>not</strong> a complete opt-out, because <code>consent-init.js</code> retries GTM through <code>/lib/tag.js</code> when the direct load is blocked (see §1). Blocking all of the above -- the Ahrefs domain, the Google domains, and the <code>/lib/tag.js</code> fallback path on this origin -- <strong>is</strong> a complete opt-out of GTM and Ahrefs loading, and the site remains fully usable.</li>
+            <li><strong>No-analytics version:</strong> <a href="https://noanalytic.acreetionos.org">noanalytic.acreetionos.org</a> carries the same pages with GTM, the <code>/lib/tag.js</code> fallback, and Ahrefs removed entirely; its Content-Security-Policy does not allow those origins, and no opt-in prompt is shown there. To change your mind, delete the <code>acreetion-analytics-choice</code> cookie, or return to <a href="https://acreetionos.org">acreetionos.org</a> and opt in.</li>
+            <li><strong>Browser / Global Privacy Control (GPC):</strong> enable Do Not Track / GPC where honored -- we honor GPC as an opt-out (see §4) -- or clear cookies for this site, which also resets the prompt's stored choice; GTM respects <code>ad_storage</code>/<code>analytics_storage</code> denied.</li>
           </ul>
-          <p style="color:#888;font-size:.85rem">There is no "Manage consent" control on this page yet: no consent banner or CMP is installed, so there is currently no in-page way to change consent. Blocking the scripts above is a complete opt-out, and the site remains fully usable with them blocked.</p>
         </div>
 
         <div class="card">
