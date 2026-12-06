@@ -4,9 +4,17 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-12-05T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 06, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-06.html"/>
+    <id>tag:acreetionos.org,2026-12-06:newsletter</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <published>2026-12-06T00:00:00Z</published>
+    <summary>IgnorePkg is gone from pacman.conf in acreetionos, acreetionos-wayland, and AcreetionOS-Xlibre — the same day cobra3282000&#x27;s acreetionos-mate and acreetionos-wayland trees landed in AcreetionOS-Code main. Three editions, one baseline, no more silent package pins holding things back. Development The …</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- December 05, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-12-05.html"/>
@@ -1198,13 +1206,5 @@
     <updated>2026-07-08T00:00:00Z</updated>
     <published>2026-07-08T00:00:00Z</published>
     <summary>Emacs 31.1 has just been released, bringing a plethora of changes and improvements to the iconic editor, and our community is already exploring its potential. This release is a significant milestone, and you can learn more about the changes and updates on our wiki page at https://acreetionos.org/wik…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 07, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-07.html"/>
-    <id>tag:acreetionos.org,2026-07-07:newsletter</id>
-    <updated>2026-07-07T00:00:00Z</updated>
-    <published>2026-07-07T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just seen another round of enhancements, building on the recent introduction of per-pipeline staging directories and relative symlinks for the latest.iso file, which has significantly improved the reliability of our ISO build process. This ongoing …</summary>
   </entry>
 </feed>
