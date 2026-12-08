@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="msvalidate.01" content="8738943710B70112309DBE6476B55A91">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <title>Daily AcreetionOS Update -- December 07, 2026</title>
+  <meta name="description" content="Daily AcreetionOS Update -- December 07, 2026 — Subject: Kernel 7.4-rc6 drops as AcreetionOS tracks upstream stabilization">
+  <link rel="canonical" href="https://acreetionos.org/newsletter-archive/2026-12-07.html">
+  <link rel="alternate" type="application/atom+xml" title="AcreetionOS News" href="https://acreetionos.org/feed.xml">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://acreetionos.org/newsletter-archive/2026-12-07.html">
+  <meta property="og:title" content="Daily AcreetionOS Update -- December 07, 2026">
+  <meta property="og:description" content="Daily AcreetionOS Update -- December 07, 2026 — Subject: Kernel 7.4-rc6 drops as AcreetionOS tracks upstream stabilization">
+  <meta property="og:site_name" content="AcreetionOS">
+  <meta property="og:image" content="https://acreetionos.org/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@acreetionos">
+  <meta name="twitter:title" content="Daily AcreetionOS Update -- December 07, 2026">
+  <meta name="twitter:description" content="Daily AcreetionOS Update -- December 07, 2026 — Subject: Kernel 7.4-rc6 drops as AcreetionOS tracks upstream stabilization">
+  <meta name="twitter:image" content="https://acreetionos.org/og-image.png">
+
+  <link rel="icon" type="image/webp" href="../acreetionoslogo.webp">
+  <link rel="stylesheet" href="../fonts.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NewsArticle",
+        "@id": "https://acreetionos.org/newsletter-archive/2026-12-07.html#article",
+        "headline": "Daily AcreetionOS Update -- December 07, 2026",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "description": "Daily AcreetionOS Update -- December 07, 2026 — Subject: Kernel 7.4-rc6 drops as AcreetionOS tracks upstream stabilization",
+        "publisher": {
+          "@type": "Organization",
+          "name": "AcreetionOS",
+          "url": "https://acreetionos.org",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://acreetionos.org/logo.webp"
+          }
+        },
+        "mainEntityOfPage": "https://acreetionos.org/newsletter-archive/2026-12-07.html",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://acreetionos.org/newsletter-archive/2026-12-07.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://acreetionos.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Newsletter",
+            "item": "https://acreetionos.org/newsletter.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Archive",
+            "item": "https://acreetionos.org/newsletter-archive/index.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "2026-12-07",
+            "item": "https://acreetionos.org/newsletter-archive/2026-12-07.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --green: #2ecc71;
+      --bg: #121212;
+      --panel: #1a1a1a;
+      --border: #333;
+      --text: #ddd;
+      --muted: #888;
+      --font-sans: 'Roboto', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-sans);
+      max-width: 740px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1 { color: var(--green); font-size: 1.75rem; margin-bottom: 0.25rem; }
+    h2 { color: var(--green); font-size: 1.3rem; margin-top: 1.8rem; margin-bottom: 0.5rem; }
+    h3 { color: #a3e635; font-size: 1.1rem; margin-top: 1.2rem; }
+    .date { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.75rem; }
+    p { margin: 0.85rem 0; }
+    ul { margin: 0.85rem 0 1rem 1.75rem; }
+    li { margin-bottom: 0.4rem; }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-bottom: 1.5rem; font-weight: 500; }
+    .breadcrumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .breadcrumbs a { color: var(--muted); }
+    .breadcrumbs a:hover { color: var(--green); }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+</head>
+<body>
+  <div class="breadcrumbs">
+    <a href="../index.html">Home</a> &gt; <a href="../newsletter.html">Newsletter</a> &gt; <a href="index.html">Archive</a> &gt; <span>2026-12-07</span>
+  </div>
+
+  <a class="back" href="index.html">← All newsletters</a>
+
+  <article>
+    <h1>Daily AcreetionOS Update -- December 07, 2026</h1>
+    <div class="date">December 07, 2026</div>
+    <p>Subject: Kernel 7.4-rc6 drops as AcreetionOS tracks upstream stabilization</p>
+<p>Linux 7.4-rc6 landed this weekend with Linus noting things are finally settling down, which matters directly for our ISO builds since we ship the latest stable kernel series. The 7.3.8 and 6.18.67 stable releases also dropped, giving us clean upgrade paths for both the current and LTS branches we maintain in the acreetionos and acreetionos-xlibre repos.</p>
+<p>Development
+Darren has been stress-testing the 7.4-rc series against our Calamares customizations and the XLibre display stack — no regressions so far, which means we&#x27;ll likely flip the default kernel to 7.4 once it hits stable. The AlmaLinux security batch from Monday (firefox, kernel, glib2, mariadb, postgresql-odbc among others) has already been mirrored to our repos; if you&#x27;re running the xlibre variant, the geocode-glib conflict that bit a few testers last month is fully resolved in the current package set. Check the changelog for the exact package versions shipping in the next ISO refresh.</p>
+<p>Community
+Our Discord hit 300 members this week — welcome to the folks who joined after the Cinnamon 6.4 showcase on the wiki. A reminder that the mirror network now spans 72+ nodes globally; if you&#x27;re seeing slow downloads from flash.html, the wiki has a one-liner to pick the fastest mirror automatically. Natalie&#x27;s infrastructure post on natalie.acreetionos.org breaks down how the Cloudflare load balancing works if you&#x27;re into that sort of thing.</p>
+<p>Tip of the day
+Running <code>pacman -Syu</code> after a kernel bump? Rebuild your initramfs with <code>sudo mkinitcpio -P</code> before rebooting — the Calamares installer handles this on first boot, but manual upgrades need the nudge. The docs cover the mkinitcpio hooks we ship by default if you&#x27;ve customized yours.</p>
+  </article>
+
+  <a class="back" style="margin-top: 2rem;" href="index.html">← Back to all newsletters</a>
+
+  <footer>
+    <div>&copy; 2026 AcreetionOS Project. Open Source under GPLv3.</div>
+    <div>
+      <a href="../newsletter.html">Subscribe</a> · <a href="../feed.xml">RSS Feed</a> · <a href="../index.html">Home</a>
+    </div>
+  </footer>
+</body>
+</html>
