@@ -138,15 +138,22 @@
       gap: 1rem;
     }
     footer a { color: var(--green); text-decoration: none; }
+    a:focus-visible, .read-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    @media (max-width: 600px) {
+      body { margin: 1rem auto; padding: 0 1rem 2rem; }
+      h1 { font-size: 1.6rem; }
+      footer { flex-direction: column; }
+    }
   </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
 <script src="../clarity.js?v=20261204"></script>
 </head>
 <body>
-  <div class="breadcrumbs">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="../index.html">Home</a> &gt; <a href="../wiki.html">Wiki</a> &gt; <span>Guides</span>
-  </div>
+  </nav>
 
+  <main>
   <h1>AcreetionOS Wiki Guides</h1>
   <p class="lead">Step-by-step tutorials and official documentation for AcreetionOS (Arch Linux &amp; Cinnamon Desktop).</p>
 
@@ -207,6 +214,8 @@
       🔍 Looking for something else? Try the <strong>Interactive AI Wiki Search →</strong>
     </a>
   </div>
+
+  </main>
 
   <footer>
     <div>&copy; 2026 AcreetionOS Project. Open Source under GPLv3.</div>
