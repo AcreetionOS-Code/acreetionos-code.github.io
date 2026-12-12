@@ -4,9 +4,17 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-12-11T00:00:00Z</updated>
+  <updated>2026-12-12T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 12, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-12.html"/>
+    <id>tag:acreetionos.org,2026-12-12:newsletter</id>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <published>2026-12-12T00:00:00Z</published>
+    <summary>A critical security update has been released for Home Assistant, version 2026.12.2, which fixes a major bug that could potentially compromise user systems, and we recommend all Home Assistant users to update as soon as possible, you can find more information on the Home Assistant blog and check the …</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- December 11, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-12-11.html"/>
@@ -1198,13 +1206,5 @@
     <updated>2026-07-14T00:00:00Z</updated>
     <published>2026-07-14T00:00:00Z</published>
     <summary>Our continuous integration pipeline just got a significant boost with the implementation of per-pipeline staging directories, which will help avoid publish races between concurrent builds, and relative symlinks for the latest.iso file, making our ISO build process more reliable. This enhancement is …</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 13, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-13.html"/>
-    <id>tag:acreetionos.org,2026-07-13:newsletter</id>
-    <updated>2026-07-13T00:00:00Z</updated>
-    <published>2026-07-13T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has become even more robust with the latest enhancements, including per-pipeline staging directories and relative symlinks for the latest.iso file, significantly improving the reliability of our ISO build process, and you can learn more about our curre…</summary>
   </entry>
 </feed>
