@@ -4,9 +4,17 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-12-13T00:00:00Z</updated>
+  <updated>2026-12-14T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 14, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-14.html"/>
+    <id>tag:acreetionos.org,2026-12-14:newsletter</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <published>2026-12-14T00:00:00Z</published>
+    <summary>A critical security update has been released in Home Assistant 2026.12.2, fixing a major bug that affected the popular home automation platform. This update is a must-install for all Home Assistant users, and we recommend checking out the official blog post for more information on the issue and the …</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- December 13, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-12-13.html"/>
@@ -1198,13 +1206,5 @@
     <updated>2026-07-16T00:00:00Z</updated>
     <published>2026-07-16T00:00:00Z</published>
     <summary>A significant update to our continuous integration pipeline has just been implemented, with the addition of per-pipeline staging directories to avoid publish races between concurrent builds, and relative symlinks for the latest.iso file, making our ISO build process more reliable. This enhancement i…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 15, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-15.html"/>
-    <id>tag:acreetionos.org,2026-07-15:newsletter</id>
-    <updated>2026-07-15T00:00:00Z</updated>
-    <published>2026-07-15T00:00:00Z</published>
-    <summary>Emacs 31.1 has just been released, bringing a long list of changes, including the removal of the old Emacs Lisp compiler, and you can read more about it on our wiki at https://acreetionos.org/wiki.html. This release is a great example of the vibrant ecosystem surrounding Arch-based distributions lik…</summary>
   </entry>
 </feed>
