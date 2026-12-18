@@ -4,9 +4,17 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 18, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-18.html"/>
+    <id>tag:acreetionos.org,2026-12-18:newsletter</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <summary>Systemd v263 has been released, bringing exciting new features to the table, including the addition of a pseudo-TTY broker and the ability to handle file descriptor passing more efficiently. This update is now available for AcreetionOS users, and you can find more information about the changes in th…</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- December 17, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-12-17.html"/>
@@ -1198,13 +1206,5 @@
     <updated>2026-07-20T00:00:00Z</updated>
     <published>2026-07-20T00:00:00Z</published>
     <summary>Emacs 31.1 has been released, bringing a long list of changes to the popular editor, including the removal of the old Emacs Lisp compiler and many other improvements. This update is now available to AcreetionOS users through the Arch repositories, and can be easily installed using pacman, highlighti…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 19, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-19.html"/>
-    <id>tag:acreetionos.org,2026-07-19:newsletter</id>
-    <updated>2026-07-19T00:00:00Z</updated>
-    <published>2026-07-19T00:00:00Z</published>
-    <summary>A significant milestone has been achieved in our continuous integration pipeline with the implementation of per-pipeline staging directories to avoid publish races between concurrent builds, and relative symlinks for the latest.iso file, making our ISO build process more reliable. This improvement i…</summary>
   </entry>
 </feed>
