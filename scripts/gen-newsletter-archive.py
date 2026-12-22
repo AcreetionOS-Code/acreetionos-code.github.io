@@ -79,13 +79,15 @@ def render_issue_html(date_str, data):
     if len(meta_desc) > 160:
         meta_desc = meta_desc[:157] + "..."
 
+    # No frame-ancestors in the meta CSP: browsers ignore it inside <meta>.
+    # The Cloudflare edge Transform Rule delivers it in the HTTP header.
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="msvalidate.01" content="8738943710B70112309DBE6476B55A91">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <title>{html.escape(subject)}</title>
   <meta name="description" content="{html.escape(meta_desc)}">
@@ -253,13 +255,15 @@ def render_archive_index(entries):
 
     items_html = "\n".join(rows)
 
+    # No frame-ancestors in the meta CSP: browsers ignore it inside <meta>.
+    # The Cloudflare edge Transform Rule delivers it in the HTTP header.
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="msvalidate.01" content="8738943710B70112309DBE6476B55A91">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <title>AcreetionOS Newsletter Archive – Project News & Updates</title>
   <meta name="description" content="Browse the complete archive of daily AcreetionOS newsletters. Track Arch Linux distribution updates, development commits, community news, and tips.">
