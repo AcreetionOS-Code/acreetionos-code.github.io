@@ -4,10 +4,10 @@
     async function loadChangelog() {
       try {
         document.getElementById('loading-indicator').style.display = 'block';
-        // Feed: /changelog-feed.json, published hourly to this origin by
-        // the projects poller from the GitHub/GitLab REST APIs. (The
-        // original source, /api/changelog, exists only behind the
-        // production Cloudflare Worker and 404s on this vhost.)
+        // Feed: /changelog-feed.json, published hourly to the testing origin
+        // by the projects poller (scripts/projects-poller.py) from the GitHub
+        // REST API. (The original source, /api/changelog, exists only behind
+        // the production Cloudflare Worker and 404s on this vhost.)
         var res = await fetch('/changelog-feed.json');
         var data = await res.json();
         document.getElementById('loading-indicator').style.display = 'none';
@@ -37,7 +37,8 @@
 
       var html = '';
       entries.forEach(function(e) {
-        var sourceBadge = e.source === 'GitLab' ? '<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span>' : '<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span>';
+        // GitLab is retired; every feed entry is a GitHub commit now.
+        var sourceBadge = '<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span>';
         html += '<div class="release">' +
           '<div class="release-dot"></div>' +
           '<div class="release-card">' +
