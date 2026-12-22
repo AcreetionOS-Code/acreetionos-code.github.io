@@ -1,0 +1,1 @@
+Why: frame-ancestors is ignored in a <meta> CSP (Console warning on every page); the HTTP header from _headers/cloudflare-edge-hardening.sh already enforces it. Stripped it from all 264 page metas and both generator templates so regenerated wiki/archive pages stay clean. No other CSP token changed.
