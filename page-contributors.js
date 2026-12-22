@@ -4,7 +4,7 @@
         // (e.g. served from the local cached copy / file://), so stats still load.
         const onSite = location.protocol.startsWith('http') && /(^|\.)acreetionos\.org$/.test(location.hostname);
         const API = onSite ? '' : 'https://acreetionos.org';
-        const res = await fetch(API + '/api/community/stats');
+        const res = await fetch('/community-stats.json');
         const data = await res.json();
         if (data.error) throw new Error(data.error);
 

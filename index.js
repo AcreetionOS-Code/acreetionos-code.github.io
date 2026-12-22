@@ -1076,7 +1076,53 @@ async function handleNewsletterSubscribers(env) {
 
 const GH_ORG = 'AcreetionOS-Code';
 
+// Primary source for /api/community/stats: the hourly projects-feed
+// poller (workspace/projects-framework/poller.py) computes the real
+// totals server-side from the GitHub and GitLab REST APIs across all
+// four sources -- the AcreetionOS-Code org, spivanatalie64,
+// cobra3282000, and the GitLab acreetionos-code group -- and publishes
+// them, in this endpoint's response shape, at the feed URL below.
+// The previous behaviour (this Worker calling api.github.com live and
+// unauthenticated on every request) is rate-limited by GitHub from
+// shared Worker egress IPs almost all of the time, so the endpoint
+// served all-zero totals with empty repos/members arrays as its
+// normal state. The live computation is kept as a fallback, used only
+// when the feed is unreachable or malformed.
+const COMMUNITY_STATS_FEED_URL = 'https://testing.acreetionos.org/community-stats.json';
+
 async function handleCommunityStats(env) {
+  try {
+    const feedRes = await fetch(COMMUNITY_STATS_FEED_URL, {
+      headers: { 'User-Agent': 'AcreetionOS-Stats/1.0' },
+      signal: AbortSignal.timeout(8000),
+    }).catch(() => null);
+    if (feedRes && feedRes.ok) {
+      const feed = await feedRes.json();
+      if (feed && feed.totals && feed.totals.repos > 0 && Array.isArray(feed.repos) && Array.isArray(feed.members)) {
+        return new Response(JSON.stringify({
+          repos: feed.repos,
+          members: feed.members,
+          totals: {
+            repos: feed.totals.repos || 0,
+            stars: feed.totals.stars || 0,
+            forks: feed.totals.forks || 0,
+            open_issues: feed.totals.open_issues || 0,
+            members: feed.totals.members || 0,
+            recent_commits: feed.totals.recent_commits || 0,
+          },
+          latest_release: feed.latest_release || null,
+          builds: feed.builds || {},
+          updated: feed.updated || new Date().toISOString(),
+        }), {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', ...corsHeaders({ headers: { get: () => '' } }) }
+        });
+      }
+    }
+  } catch (e) {}
+  return handleCommunityStatsLive(env);
+}
+
+async function handleCommunityStatsLive(env) {
   try {
     const [reposRes, membersRes] = await Promise.all([
       fetch('https://api.github.com/orgs/' + GH_ORG + '/repos?per_page=50&sort=pushed', {
@@ -2859,6 +2905,44 @@ export default {
     // flash.html with the correct text/html content-type like every other page.
 
     // Page view counter — GET returns count, POST increments
+    // First-party feed + tag routes (2026-11-30, pill-build production
+    // merge). The merged pages fetch these paths same-origin.
+    // /community-stats.json and /changelog-feed.json are generated hourly
+    // by the projects-feed poller and published on the testing origin;
+    // proxy them so production always serves the fresh copy (the copies
+    // committed to the repo are a fallback if these routes are removed).
+    // /lib/tag.js is the first-party Google Tag Manager route that
+    // consent-init.js falls back to when an ad blocker kills the direct
+    // googletagmanager.com load (same behaviour as the testing nginx
+    // proxy). Zone routes for these three paths point at this Worker.
+    if (url.hostname === 'acreetionos.org' && request.method === 'GET' && url.pathname === '/lib/tag.js') {
+      const gtm = await fetch('https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B', {
+        headers: { 'User-Agent': 'AcreetionOS-TagProxy/1.0' },
+        signal: AbortSignal.timeout(10000),
+      }).catch(() => null);
+      if (gtm && gtm.ok) {
+        return new Response(gtm.body, {
+          headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
+        });
+      }
+      return new Response('// tag unavailable\n', { status: 502, headers: { 'Content-Type': 'application/javascript' } });
+    }
+    if (url.hostname === 'acreetionos.org' && request.method === 'GET' &&
+        (url.pathname === '/community-stats.json' || url.pathname === '/changelog-feed.json')) {
+      const feed = await fetch('https://testing.acreetionos.org' + url.pathname, {
+        headers: { 'User-Agent': 'AcreetionOS-FeedProxy/1.0' },
+        signal: AbortSignal.timeout(8000),
+      }).catch(() => null);
+      if (feed && feed.ok) {
+        return new Response(feed.body, {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
+        });
+      }
+      return new Response(JSON.stringify({ error: 'feed unavailable' }), {
+        status: 502, headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     if (url.pathname === '/api/news') {
       return handleNews(env);
     }

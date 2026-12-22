@@ -1,0 +1,80 @@
+/* rocket-stage.css -- In-browser rocket stage (testing build).
+ *
+ * Replaces the baked rocket-blastoff.gif: a small space scene -- starfield,
+ * a shaded planet, and Natalie's rocket artwork as a plain <img> -- animated
+ * live by rocket-stage.js with transforms/opacity only. The rocket image is
+ * her pixel-exact cutout (rocket-cutout.png); it is never redrawn, filtered,
+ * or re-rendered. Planet and stars are CSS scene dressing.
+ *
+ * The stage adopts the exact box of the GIF it replaces:
+ *  - homepage hero:      .hero-logo sizing from styles.css (110x110)
+ *  - carousel logo media: sized by the .ed-slide-media--logo rule below
+ *    (mirrors the old img rule: width min(250px, 68%), max-height 190px)
+ *  - 404/contact/newsletter heroes: inline 80x80 styles in the markup
+ *  - download-thank-you overlay: sized in download-thanks.css (128px)
+ */
+.rocket-stage{
+  position:relative; overflow:hidden; flex:none;
+  background:transparent;
+}
+
+/* --- starfield: two layers of soft radial-gradient dots ----------------- */
+.rs-stars{ position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(3px 3px at 12% 20%, rgba(235,245,240,.95), rgba(235,245,240,0) 70%),
+    radial-gradient(2px 2px at 28% 68%, rgba(190,235,215,.8), rgba(190,235,215,0) 70%),
+    radial-gradient(2.4px 2.4px at 41% 12%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+    radial-gradient(2px 2px at 57% 82%, rgba(240,230,190,.75), rgba(240,230,190,0) 70%),
+    radial-gradient(3px 3px at 66% 30%, rgba(235,245,240,.85), rgba(235,245,240,0) 70%),
+    radial-gradient(2px 2px at 78% 62%, rgba(200,220,255,.8), rgba(200,220,255,0) 70%),
+    radial-gradient(2.2px 2.2px at 88% 16%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+    radial-gradient(2px 2px at 92% 84%, rgba(190,235,215,.7), rgba(190,235,215,0) 70%),
+    radial-gradient(1.8px 1.8px at 35% 44%, rgba(255,255,255,.65), rgba(255,255,255,0) 70%),
+    radial-gradient(1.8px 1.8px at 6% 52%, rgba(240,230,190,.6), rgba(240,230,190,0) 70%),
+    radial-gradient(1.8px 1.8px at 72% 90%, rgba(255,255,255,.6), rgba(255,255,255,0) 70%),
+    radial-gradient(1.8px 1.8px at 50% 58%, rgba(200,220,255,.55), rgba(200,220,255,0) 70%);
+}
+.rs-stars::after{ content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(2px 2px at 19% 86%, rgba(255,255,255,.8), rgba(255,255,255,0) 70%),
+    radial-gradient(1.8px 1.8px at 33% 30%, rgba(190,235,215,.7), rgba(190,235,215,0) 70%),
+    radial-gradient(2.6px 2.6px at 48% 74%, rgba(235,245,240,.85), rgba(235,245,240,0) 70%),
+    radial-gradient(1.8px 1.8px at 61% 8%, rgba(240,230,190,.7), rgba(240,230,190,0) 70%),
+    radial-gradient(2px 2px at 83% 40%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+    radial-gradient(1.8px 1.8px at 95% 55%, rgba(190,235,215,.6), rgba(190,235,215,0) 70%),
+    radial-gradient(1.8px 1.8px at 24% 8%, rgba(200,220,255,.6), rgba(200,220,255,0) 70%),
+    radial-gradient(1.8px 1.8px at 55% 38%, rgba(255,255,255,.5), rgba(255,255,255,0) 70%);
+}
+
+/* --- planet: shaded sphere in the site's greens/teals ------------------- */
+.rs-planet{ position:absolute; z-index:2; left:50%; top:47.9%;
+  width:49.2%; aspect-ratio:1/1; transform:translate(-50%,-50%);
+  border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 34% 30%,
+    #8ff0c0 0%, #3ed598 21%, #12996e 45%, #0d6e52 62%, #07332a 82%, #04150f 100%);
+  box-shadow:
+    inset -10px -12px 28px rgba(0,0,0,.55),
+    inset 4px 6px 14px rgba(143,240,192,.25),
+    0 0 26px rgba(46,204,113,.30),
+    0 0 64px rgba(46,204,113,.12);
+}
+
+/* --- rocket: her artwork, moved by JS transforms only --------------------
+   Default pose (no JS, or before JS init): in front of the planet, centered
+   at the hover point -- the same pose rocket-stage.js uses for
+   prefers-reduced-motion. JS switches left/top to 50%/50% and drives the
+   transform from there. */
+.rs-rocket{ position:absolute; z-index:3; left:51.25%; top:60%;
+  width:27.65%; height:auto; display:block;
+  transform:translate(-50%,-50%);
+  will-change:transform,opacity;
+  pointer-events:none; user-select:none; -webkit-user-drag:none;
+}
+
+/* --- placement sizing (boxes identical to the GIF spots they replace) --- */
+.rocket-stage.hero-logo{ margin-left:auto; margin-right:auto; }
+.ed-slide-media--logo .rocket-stage{ width:min(250px, 68%, 190px); aspect-ratio:1/1; }
+
+@media (prefers-reduced-motion: reduce){
+  .rs-rocket{ will-change:auto; }
+}

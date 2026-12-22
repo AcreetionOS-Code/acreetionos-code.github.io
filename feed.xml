@@ -4,9 +4,193 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 22, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-22.html"/>
+    <id>tag:acreetionos.org,2026-12-22:newsletter</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <published>2026-12-22T00:00:00Z</published>
+    <summary>AcreetionOS v1.0-2026.12 Released with Enhanced Security Features The latest release of AcreetionOS, version 1.0-2026.12, is now available for download from https://acreetionos.org/flash.html, bringing a safety buffer to the Arch Linux base with a beginner-friendly Cinnamon desktop. Every update is …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 21, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-21.html"/>
+    <id>tag:acreetionos.org,2026-12-21:newsletter</id>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <published>2026-12-21T00:00:00Z</published>
+    <summary>The 7.4 kernel has been released, marking a significant milestone in the development of the Linux kernel, with Linus noting it was a &quot;pretty big final week to cap off a big release&quot;. This new kernel version brings numerous updates and improvements to the operating system, which will eventually make …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 20, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-20.html"/>
+    <id>tag:acreetionos.org,2026-12-20:newsletter</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <published>2026-12-20T00:00:00Z</published>
+    <summary>A major fix has been committed to AcreetionOS-Xlibre by cobra3282000, resolving the issue of the taskbar being unclickable and also addressing a problem with the wallpaper program, which is now properly setting the background. This update is a significant improvement to the overall user experience o…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 19, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-19.html"/>
+    <id>tag:acreetionos.org,2026-12-19:newsletter</id>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <published>2026-12-19T00:00:00Z</published>
+    <summary>AcreetionOS-Xlibre taskbar clickability fixed after wallpaper daemon conflict A regression that made the Xlibre taskbar unresponsive to clicks has been resolved in the latest merge — cobra3282000 traced the issue to a conflict between the taskbar and the wallpaper background daemon, and the fix rest…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 18, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-18.html"/>
+    <id>tag:acreetionos.org,2026-12-18:newsletter</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <published>2026-12-18T00:00:00Z</published>
+    <summary>Systemd v263 has been released, bringing exciting new features to the table, including the addition of a pseudo-TTY broker and the ability to handle file descriptor passing more efficiently. This update is now available for AcreetionOS users, and you can find more information about the changes in th…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 17, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-17.html"/>
+    <id>tag:acreetionos.org,2026-12-17:newsletter</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <published>2026-12-17T00:00:00Z</published>
+    <summary>A major fix has been committed to AcreetionOS-Xlibre by cobra3282000, resolving the issue of the taskbar being unclickable and also addressing problems with the wallpaper program and background, significantly improving the user experience for AcreetionOS users. This fix is now available in the lates…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 16, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-16.html"/>
+    <id>tag:acreetionos.org,2026-12-16:newsletter</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <published>2026-12-16T00:00:00Z</published>
+    <summary>AcreetionOS now includes Kdenlive 26.12, the latest version of the popular video editor, which brings a host of new features and improvements to our users. This update is part of our ongoing effort to provide the best possible experience for our community, and we&#x27;re excited to see what our users wil…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 15, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-15.html"/>
+    <id>tag:acreetionos.org,2026-12-15:newsletter</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <published>2026-12-15T00:00:00Z</published>
+    <summary>AcreetionOS now features five stable kernel updates, including versions 7.3.9 and 6.1.32, as announced by Greg Kroah-Hartman, ensuring our users have the latest security patches and performance enhancements. This update is particularly significant as it demonstrates our commitment to keeping Acreeti…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 14, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-14.html"/>
+    <id>tag:acreetionos.org,2026-12-14:newsletter</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <published>2026-12-14T00:00:00Z</published>
+    <summary>A critical security update has been released in Home Assistant 2026.12.2, fixing a major bug that affected the popular home automation platform. This update is a must-install for all Home Assistant users, and we recommend checking out the official blog post for more information on the issue and the …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 13, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-13.html"/>
+    <id>tag:acreetionos.org,2026-12-13:newsletter</id>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <published>2026-12-13T00:00:00Z</published>
+    <summary>A critical bug fix has been implemented in AcreetionOS-Xlibre, thanks to the efforts of cobra3282000, who fixed the taskbar not being clickable and also resolved issues with the wallpaper program and background. This update is now available and users can download the latest version from https://acre…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 12, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-12.html"/>
+    <id>tag:acreetionos.org,2026-12-12:newsletter</id>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <published>2026-12-12T00:00:00Z</published>
+    <summary>A critical security update has been released for Home Assistant, version 2026.12.2, which fixes a major bug that could potentially compromise user systems, and we recommend all Home Assistant users to update as soon as possible, you can find more information on the Home Assistant blog and check the …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 11, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-11.html"/>
+    <id>tag:acreetionos.org,2026-12-11:newsletter</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <published>2026-12-11T00:00:00Z</published>
+    <summary>Subject: Arch Linux AUR package adoption halted after 400+ hijacked packages More than 400 Arch Linux AUR packages were hijacked this week to deploy an infostealer and eBPF rootkit, and Arch Linux has responded by disabling package adoption entirely. Because AcreetionOS is Arch-based, this supply ch…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 10, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-10.html"/>
+    <id>tag:acreetionos.org,2026-12-10:newsletter</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <published>2026-12-10T00:00:00Z</published>
+    <summary>AcreetionOS now includes security updates from Debian and Fedora, with recent patches for dbus, glibc, kernel, pgbouncer, strongswan, and util-linux, ensuring our users have the latest protections against known vulnerabilities. This update is part of our ongoing effort to provide a secure and reliab…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 09, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-09.html"/>
+    <id>tag:acreetionos.org,2026-12-09:newsletter</id>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <published>2026-12-09T00:00:00Z</published>
+    <summary>AcreetionOS now includes Firefox 162.0, which was released today, bringing numerous security fixes and improvements to our users, and this update is already available for download from our website at https://acreetionos.org/flash.html. This new version of Firefox is a significant upgrade, and we&#x27;re …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 08, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-08.html"/>
+    <id>tag:acreetionos.org,2026-12-08:newsletter</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <published>2026-12-08T00:00:00Z</published>
+    <summary>AcreetionOS tracks upstream Linux 7.3.8 and 6.18.67 stable drops alongside the 7.4-rc6 prepatch Development The kernel line moves fast and we move with it — 7.3.8 and 6.18.67 landed in the repo this week while 7.4-rc6 signals the next merge window is settling. Darren rebased our config against the n…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 07, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-07.html"/>
+    <id>tag:acreetionos.org,2026-12-07:newsletter</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <published>2026-12-07T00:00:00Z</published>
+    <summary>Subject: Kernel 7.4-rc6 drops as AcreetionOS tracks upstream stabilization Linux 7.4-rc6 landed this weekend with Linus noting things are finally settling down, which matters directly for our ISO builds since we ship the latest stable kernel series. The 7.3.8 and 6.18.67 stable releases also dropped…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 06, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-06.html"/>
+    <id>tag:acreetionos.org,2026-12-06:newsletter</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <published>2026-12-06T00:00:00Z</published>
+    <summary>IgnorePkg is gone from pacman.conf in acreetionos, acreetionos-wayland, and AcreetionOS-Xlibre — the same day cobra3282000&#x27;s acreetionos-mate and acreetionos-wayland trees landed in AcreetionOS-Code main. Three editions, one baseline, no more silent package pins holding things back. Development The …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 05, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-05.html"/>
+    <id>tag:acreetionos.org,2026-12-05:newsletter</id>
+    <updated>2026-12-05T00:00:00Z</updated>
+    <published>2026-12-05T00:00:00Z</published>
+    <summary>NixOS 26.11 drops with 8,486 new packages and a refreshed GNOME 47 stack Development The NixOS 26.11 release landed this week, bringing nearly eight and a half thousand new packages alongside GNOME 47, KDE Plasma 6.2, and Linux kernel 6.11 by default. It&#x27;s a reminder of how fast the wider ecosystem …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 04, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-04.html"/>
+    <id>tag:acreetionos.org,2026-12-04:newsletter</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <published>2026-12-04T00:00:00Z</published>
+    <summary>Arch Linux just disabled AUR package adoption after over four hundred packages were hijacked to push an infostealer and eBPF rootkit — a supply-chain mess that hits every Arch derivative including us. Development The AUR freeze means no new package adoptions until the Arch team finishes auditing the…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 03, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-03.html"/>
+    <id>tag:acreetionos.org,2026-12-03:newsletter</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <published>2026-12-03T00:00:00Z</published>
+    <summary>AcreetionOS-Xlibre replaces bundled wifi-connection binaries; AUR adoption halted after malware wave Arch Linux halted AUR package adoption today after more than 400 hijacked packages were used to deploy an infostealer and eBPF rootkit, which makes our own package hygiene changes in AcreetionOS-Xlib…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 02, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-02.html"/>
+    <id>tag:acreetionos.org,2026-12-02:newsletter</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <published>2026-12-02T00:00:00Z</published>
+    <summary>The team finally removed the problematic IgnorePkg entry from pacman.conf, eliminating a hidden roadblock in AcreetionOS package management. Development cobra3282000 merged the cleanup into the main branch on December 2, 2026, after testing that the change lets pacman consider every package during i…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- November 30, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-11-30.html"/>
+    <id>tag:acreetionos.org,2026-11-30:newsletter</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <published>2026-11-30T00:00:00Z</published>
+    <summary>AcreetionOS-Xlibre drops bundled wifi binaries for a proper package in the latest release-1 merge The release-1 branch just landed a meaningful cleanup: bundled wifi-connection binaries are gone, replaced by a proper wifi-connection package, and the build no longer ignores packages via pacman.conf. …</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- November 29, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-11-29.html"/>
+    <id>tag:acreetionos.org,2026-11-29:newsletter</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <published>2026-11-29T00:00:00Z</published>
+    <summary>Subject: Xlibre edition stops ignoring packages, and wifi-connection becomes a real package The AcreetionOS-Xlibre edition just got less stubborn: IgnorePkg is out of pacman.conf, and the bundled wifi-connection binaries are gone in favor of an actual package. That&#x27;s two long-standing workarounds re…</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- November 28, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-11-28.html"/>
@@ -1022,189 +1206,5 @@
     <updated>2026-07-24T00:00:00Z</updated>
     <published>2026-07-24T00:00:00Z</published>
     <summary>The AcreetionOS continuous integration pipeline has been further refined with the implementation of per-pipeline staging directories, significantly reducing the likelihood of publish races between concurrent builds and making our ISO build process more efficient. This improvement is a testament to t…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 23, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-23.html"/>
-    <id>tag:acreetionos.org,2026-07-23:newsletter</id>
-    <updated>2026-07-23T00:00:00Z</updated>
-    <published>2026-07-23T00:00:00Z</published>
-    <summary>Emacs 31.1 has just been released, bringing a plethora of changes and improvements to this versatile editor, and our community is already exploring its potential. This release is a significant milestone, and we&#x27;re excited to see how it will be utilized within the AcreetionOS ecosystem, which can be …</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 22, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-22.html"/>
-    <id>tag:acreetionos.org,2026-07-22:newsletter</id>
-    <updated>2026-07-22T00:00:00Z</updated>
-    <published>2026-07-22T00:00:00Z</published>
-    <summary>Our continuous integration pipeline has just received another significant refinement, with the addition of per-pipeline staging directories and relative symlinks for the latest.iso file, making our ISO build process even more reliable and efficient. This improvement is a direct result of our communi…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 21, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-21.html"/>
-    <id>tag:acreetionos.org,2026-07-21:newsletter</id>
-    <updated>2026-07-21T00:00:00Z</updated>
-    <published>2026-07-21T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just been further refined with the implementation of per-pipeline staging directories and relative symlinks for the latest.iso file, making our ISO build process even more reliable and efficient. This improvement is a direct result of our community…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 20, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-20.html"/>
-    <id>tag:acreetionos.org,2026-07-20:newsletter</id>
-    <updated>2026-07-20T00:00:00Z</updated>
-    <published>2026-07-20T00:00:00Z</published>
-    <summary>Emacs 31.1 has been released, bringing a long list of changes to the popular editor, including the removal of the old Emacs Lisp compiler and many other improvements. This update is now available to AcreetionOS users through the Arch repositories, and can be easily installed using pacman, highlighti…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 19, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-19.html"/>
-    <id>tag:acreetionos.org,2026-07-19:newsletter</id>
-    <updated>2026-07-19T00:00:00Z</updated>
-    <published>2026-07-19T00:00:00Z</published>
-    <summary>A significant milestone has been achieved in our continuous integration pipeline with the implementation of per-pipeline staging directories to avoid publish races between concurrent builds, and relative symlinks for the latest.iso file, making our ISO build process more reliable. This improvement i…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 18, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-18.html"/>
-    <id>tag:acreetionos.org,2026-07-18:newsletter</id>
-    <updated>2026-07-18T00:00:00Z</updated>
-    <published>2026-07-18T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has been further refined with the addition of per-pipeline staging directories and relative symlinks for the latest.iso file, making our ISO build process more reliable and efficient. This enhancement is a testament to our community&#x27;s dedication to imp…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 17, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-17.html"/>
-    <id>tag:acreetionos.org,2026-07-17:newsletter</id>
-    <updated>2026-07-17T00:00:00Z</updated>
-    <published>2026-07-17T00:00:00Z</published>
-    <summary>Our continuous integration pipeline has just been improved with the addition of per-pipeline staging directories to avoid publish races between concurrent builds, and relative symlinks for the latest.iso file, making our ISO build process more reliable. This enhancement is a direct result of our com…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 16, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-16.html"/>
-    <id>tag:acreetionos.org,2026-07-16:newsletter</id>
-    <updated>2026-07-16T00:00:00Z</updated>
-    <published>2026-07-16T00:00:00Z</published>
-    <summary>A significant update to our continuous integration pipeline has just been implemented, with the addition of per-pipeline staging directories to avoid publish races between concurrent builds, and relative symlinks for the latest.iso file, making our ISO build process more reliable. This enhancement i…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 15, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-15.html"/>
-    <id>tag:acreetionos.org,2026-07-15:newsletter</id>
-    <updated>2026-07-15T00:00:00Z</updated>
-    <published>2026-07-15T00:00:00Z</published>
-    <summary>Emacs 31.1 has just been released, bringing a long list of changes, including the removal of the old Emacs Lisp compiler, and you can read more about it on our wiki at https://acreetionos.org/wiki.html. This release is a great example of the vibrant ecosystem surrounding Arch-based distributions lik…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 14, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-14.html"/>
-    <id>tag:acreetionos.org,2026-07-14:newsletter</id>
-    <updated>2026-07-14T00:00:00Z</updated>
-    <published>2026-07-14T00:00:00Z</published>
-    <summary>Our continuous integration pipeline just got a significant boost with the implementation of per-pipeline staging directories, which will help avoid publish races between concurrent builds, and relative symlinks for the latest.iso file, making our ISO build process more reliable. This enhancement is …</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 13, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-13.html"/>
-    <id>tag:acreetionos.org,2026-07-13:newsletter</id>
-    <updated>2026-07-13T00:00:00Z</updated>
-    <published>2026-07-13T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has become even more robust with the latest enhancements, including per-pipeline staging directories and relative symlinks for the latest.iso file, significantly improving the reliability of our ISO build process, and you can learn more about our curre…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 12, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-12.html"/>
-    <id>tag:acreetionos.org,2026-07-12:newsletter</id>
-    <updated>2026-07-12T00:00:00Z</updated>
-    <published>2026-07-12T00:00:00Z</published>
-    <summary>Emacs 31.1 has been released, bringing a plethora of changes and improvements to the beloved editor, and our community is already exploring its new features and capabilities. This release is a great reminder of the vibrant ecosystem surrounding AcreetionOS, an Arch-based Linux distribution that thri…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 11, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-11.html"/>
-    <id>tag:acreetionos.org,2026-07-11:newsletter</id>
-    <updated>2026-07-11T00:00:00Z</updated>
-    <published>2026-07-11T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just become even more robust with the latest enhancements, including per-pipeline staging directories and relative symlinks for the latest.iso file, significantly improving the reliability of our ISO build process. This is a direct result of our co…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 10, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-10.html"/>
-    <id>tag:acreetionos.org,2026-07-10:newsletter</id>
-    <updated>2026-07-10T00:00:00Z</updated>
-    <published>2026-07-10T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has become even more robust with the latest enhancements, including per-pipeline staging directories and relative symlinks for the latest.iso file, significantly improving the reliability of our ISO build process. These updates are a direct result of o…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 09, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-09.html"/>
-    <id>tag:acreetionos.org,2026-07-09:newsletter</id>
-    <updated>2026-07-09T00:00:00Z</updated>
-    <published>2026-07-09T00:00:00Z</published>
-    <summary>Our continuous integration pipeline has just become even more robust with the latest enhancements, including per-pipeline staging directories and relative symlinks for the latest.iso file, which significantly improve the reliability of our ISO build process. This is a direct result of our community&#x27;…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 08, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-08.html"/>
-    <id>tag:acreetionos.org,2026-07-08:newsletter</id>
-    <updated>2026-07-08T00:00:00Z</updated>
-    <published>2026-07-08T00:00:00Z</published>
-    <summary>Emacs 31.1 has just been released, bringing a plethora of changes and improvements to the iconic editor, and our community is already exploring its potential. This release is a significant milestone, and you can learn more about the changes and updates on our wiki page at https://acreetionos.org/wik…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 07, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-07.html"/>
-    <id>tag:acreetionos.org,2026-07-07:newsletter</id>
-    <updated>2026-07-07T00:00:00Z</updated>
-    <published>2026-07-07T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just seen another round of enhancements, building on the recent introduction of per-pipeline staging directories and relative symlinks for the latest.iso file, which has significantly improved the reliability of our ISO build process. This ongoing …</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 06, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-06.html"/>
-    <id>tag:acreetionos.org,2026-07-06:newsletter</id>
-    <updated>2026-07-06T00:00:00Z</updated>
-    <published>2026-07-06T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just been refined with the introduction of per-pipeline staging directories, significantly enhancing the reliability of our ISO build process by avoiding publish races between concurrent builds. This improvement is a direct result of our community&#x27;…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 05, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-05.html"/>
-    <id>tag:acreetionos.org,2026-07-05:newsletter</id>
-    <updated>2026-07-05T00:00:00Z</updated>
-    <published>2026-07-05T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has seen significant enhancements recently, with the introduction of per-pipeline staging directories and the use of relative symlinks for the latest.iso file, ensuring a more stable and reliable ISO build process. This refinement is part of our ongoin…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 04, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-04.html"/>
-    <id>tag:acreetionos.org,2026-07-04:newsletter</id>
-    <updated>2026-07-04T00:00:00Z</updated>
-    <published>2026-07-04T00:00:00Z</published>
-    <summary>Emacs 31.1 has just been released, bringing a plethora of changes and improvements to this venerable editor, and our community is abuzz with the news, particularly in the context of our Arch-based distribution where such updates are seamlessly integrated through pacman and the Arch repos. This updat…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 03, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-03.html"/>
-    <id>tag:acreetionos.org,2026-07-03:newsletter</id>
-    <updated>2026-07-03T00:00:00Z</updated>
-    <published>2026-07-03T00:00:00Z</published>
-    <summary>Our continuous integration pipeline just got another boost with the introduction of per-pipeline staging directories, significantly reducing the likelihood of publish races between concurrent builds, and the use of relative symlinks for the latest.iso file, ensuring it resolves correctly on the host…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 02, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-02.html"/>
-    <id>tag:acreetionos.org,2026-07-02:newsletter</id>
-    <updated>2026-07-02T00:00:00Z</updated>
-    <published>2026-07-02T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has just seen another round of refinements, building on the recent introduction of per-pipeline staging directories and relative symlinks for the latest.iso file, which have significantly improved the reliability of our ISO build process. These changes…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 01, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-01.html"/>
-    <id>tag:acreetionos.org,2026-07-01:newsletter</id>
-    <updated>2026-07-01T00:00:00Z</updated>
-    <published>2026-07-01T00:00:00Z</published>
-    <summary>Recent updates to our continuous integration pipeline have significantly improved the reliability of our ISO build process, with changes such as per-pipeline staging directories to avoid publish races between concurrent builds, and the use of relative symlinks for the latest.iso file, ensuring it re…</summary>
   </entry>
 </feed>

@@ -37,7 +37,6 @@ STATIC_PAGES = [
     ("/features.html", "monthly", "0.8"),
     ("/flash.html", "monthly", "0.9"),
     ("/governance.html", "monthly", "0.6"),
-    ("/hosting.html", "monthly", "0.6"),
     ("/immutable.html", "monthly", "0.7"),
     ("/lightweight.html", "monthly", "0.8"),
     ("/mirrors.html", "weekly", "0.8"),

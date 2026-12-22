@@ -4,19 +4,24 @@
     async function loadChangelog() {
       try {
         document.getElementById('loading-indicator').style.display = 'block';
-        var res = await fetch('/api/changelog');
+        // Feed: /changelog-feed.json, published hourly to the testing origin
+        // by the projects poller (scripts/projects-poller.py) from the GitHub
+        // REST API. (The original source, /api/changelog, exists only behind
+        // the production Cloudflare Worker and 404s on this vhost.)
+        var res = await fetch('/changelog-feed.json');
         var data = await res.json();
         document.getElementById('loading-indicator').style.display = 'none';
         if (data.error) throw new Error(data.error);
         if (!data.entries || data.entries.length === 0) {
-          document.getElementById('timeline').innerHTML = '<p style="text-align:center;padding:2rem;color:#777">No commits yet. Check back after the next push.</p>';
+          // Empty feed: leave the static fallback entries in place.
           return;
         }
         changelogData = data.entries;
         render();
       } catch (e) {
+        // Feed unreachable: the static fallback entries already in the
+        // timeline stay visible -- real entries, never a stub message.
         document.getElementById('loading-indicator').style.display = 'none';
-        document.getElementById('timeline').innerHTML = '<p style="text-align:center;padding:2rem;color:#e74c3c">Changelog is coming soon!. Head to our Github or Gitlab!</p>'
       }
     }
 
@@ -32,7 +37,8 @@
 
       var html = '';
       entries.forEach(function(e) {
-        var sourceBadge = e.source === 'GitLab' ? '<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(155,89,182,.15);color:#9b59b6;margin-left:.4rem">GitLab</span>' : '<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span>';
+        // GitLab is retired; every feed entry is a GitHub commit now.
+        var sourceBadge = '<span style="font-size:.7rem;padding:.1rem .4rem;border-radius:4px;background:rgba(97,175,239,.15);color:#61afef;margin-left:.4rem">GitHub</span>';
         html += '<div class="release">' +
           '<div class="release-dot"></div>' +
           '<div class="release-card">' +
