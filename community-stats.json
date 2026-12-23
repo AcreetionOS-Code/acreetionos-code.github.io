@@ -132,7 +132,7 @@
    "url": "https://github.com/spivanatalie64/acreetion-launcher",
    "stars": 1,
    "forks": 0,
-   "issues": 11,
+   "issues": 16,
    "language": "Java"
   },
   {
@@ -186,7 +186,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos",
    "stars": 0,
    "forks": 0,
-   "issues": 11,
+   "issues": 13,
    "language": "Python"
   },
   {
@@ -384,7 +384,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 63,
+   "issues": 61,
    "language": "HTML"
   },
   {
@@ -636,7 +636,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-plasma",
    "stars": 0,
    "forks": 0,
-   "issues": 5,
+   "issues": 7,
    "language": "Shell"
   },
   {
@@ -1810,6 +1810,15 @@
    "language": null
   },
   {
+   "name": "discord-phoenix-unofficial-stability",
+   "description": "Unofficial Discord Phoenix repackage: patched development build with the complete runtime feature set and stability/performance hardening",
+   "url": "https://github.com/spivanatalie64/discord-phoenix-unofficial-stability",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": null
+  },
+  {
    "name": "dl380g7-boot-decoded",
    "description": "Every scary boot message of a 2010-era HP ProLiant DL380 G7, decoded",
    "url": "https://github.com/spivanatalie64/dl380g7-boot-decoded",
@@ -2679,8 +2688,8 @@
    "url": "https://github.com/spivanatalie64/muse-ide",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
-   "language": null
+   "issues": 0,
+   "language": "C"
   },
   {
    "name": "my-politecal-stances",
@@ -3489,7 +3498,7 @@
    "url": "https://github.com/spivanatalie64/update_script",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
    "language": null
   },
   {
@@ -3772,10 +3781,10 @@
   }
  ],
  "totals": {
-  "repos": 417,
+  "repos": 418,
   "stars": 7,
   "forks": 16,
-  "open_issues": 441,
+  "open_issues": 450,
   "members": 3
  },
  "per_source": {
@@ -3785,9 +3794,9 @@
    "issues": 98
   },
   "github-user:spivanatalie64": {
-   "repos": 272,
+   "repos": 273,
    "stars": 3,
-   "issues": 337
+   "issues": 346
   },
   "github-user:cobra3282000": {
    "repos": 35,
@@ -3812,5 +3821,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-20T12:14:48.419384+00:00"
+ "updated": "2026-12-23T06:20:37.391727+00:00"
 }
