@@ -41,5 +41,6 @@ jobs:
             echo "Feeds unchanged; nothing to commit."
           else
             git commit -m "chore(feed): regenerate changelog-feed.json [bot]"
+            git pull --rebase origin main
             git push
           fi
