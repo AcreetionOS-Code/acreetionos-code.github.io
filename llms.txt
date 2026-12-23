@@ -8,7 +8,7 @@ Important URLS:
 - [Documentation](https://acreetionos.org/docs.html)
 - [Wiki](https://acreetionos.org/wiki.html)
 - [GitHub Organization](https://github.com/AcreetionOS-Code)
-- [GitLab Instance](https://gitlab.acreetionos.org)
+- [Agent Readiness](https://acreetionos.org/agent-readiness.md)
 - [Release Changelog](https://acreetionos.org/changelog.html)
 - [System Requirements](https://acreetionos.org/requirements.html)
 - [Installation Guide](https://acreetionos.org/beginner.html)
@@ -21,12 +21,13 @@ Important URLS:
 - [Compare](https://acreetionos.org/compare.html): AcreetionOS vs Arch Linux, Ubuntu, Linux Mint, Fedora, and Manjaro.
 - [Lightweight Edition](https://acreetionos.org/lightweight.html): Lightweight Linux distro for old computers.
 - [AcreetionOS Immutable](https://acreetionos.org/immutable.html): Immutable Arch Linux edition focused on absolute stability.
+- [Hosting](https://acreetionos.org/hosting.html): Self-hosting with AcreetionOS.
 - [FAQ](https://acreetionos.org/faq.html): Frequently asked questions — installation, dual-booting, package management, system requirements.
 - [Community Reviews](https://acreetionos.org/community-reviews.html): User reviews and testimonials.
 - [Contributors](https://acreetionos.org/contributors.html): Contributor hub, live development stats, how to contribute.
 - [Governance](https://acreetionos.org/governance.html): Project governance model and decision-making.
 - [Status](https://acreetionos.org/status.html): Live project status, services, and infrastructure.
-- [Privacy Policy](https://acreetionos.org/privacy.html): No telemetry, no tracking, no data collection in the OS. Website uses cookie-free Ahrefs Web Analytics for aggregate traffic.
+- [Privacy Policy](https://acreetionos.org/privacy.html): No telemetry, no tracking, no data collection in the OS. Website uses cookie-free Ahrefs Web Analytics for aggregate traffic, and also loads Google Tag Manager (container GTM-WW9RFH5B) under Consent Mode v2 defaults denied -- see the Analytics Disclosure (analytics.html).
 - [Newsletter](https://acreetionos.org/newsletter.html): Project news and updates.
 - [Newsletter Archive](https://acreetionos.org/newsletter-archive/index.html): All past issues (HTML).
 - [News Feed (Atom)](https://acreetionos.org/feed.xml): Machine-readable update feed.
