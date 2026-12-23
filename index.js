@@ -3227,7 +3227,7 @@ export default {
     // is inert until the acreetionos.org/* route is enabled; /api/* and all
     // other hosts fall through to the existing handlers below).
     if (url.hostname === 'acreetionos.org' && !url.pathname.startsWith('/api/') && (request.method === 'GET' || request.method === 'HEAD')
-        && !['/changelog-feed.json', '/lib/tag.js', '/community-stats.json'].includes(url.pathname)) {
+        && !['/lib/tag.js'].includes(url.pathname)) {
       return handleAgentReadinessAr(request, url);
     }
 
