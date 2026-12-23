@@ -32,6 +32,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Probe, not a fix: CLOUDFLARE_TOKEN_GITHUB fails /rulesets with code
+      # 10000 (Authentication error), so learn whether CLOUDFLARE_API_TOKEN is
+      # valid and has the Zone scopes before wiring it into the hardening run.
+      - name: Verify Cloudflare secrets (names only, never values)
+        env:
+          T_GITHUB: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
+          T_API: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          for name in T_GITHUB T_API; do
+            val="${!name}"
+            echo "== $name (len ${#val}) =="
+            curl -sS -H "Authorization: Bearer $val" \
+              https://api.cloudflare.com/client/v4/user/tokens/verify \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); r=d.get("result") or {}; print("verify:", d.get("success"), "status:", r.get("status"), "errors:", d.get("errors"))'
+            curl -sS -H "Authorization: Bearer $val" \
+              "https://api.cloudflare.com/client/v4/zones/db323c9c253366cf392af8d90d2b7f69/rulesets/phases/http_response_headers_transform/entrypoint" \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print("rulesets GET:", d.get("success"), "errors:", d.get("errors"))'
+            curl -sS -H "Authorization: Bearer $val" \
+              "https://api.cloudflare.com/client/v4/zones?name=acreetionos.org" \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); r=d.get("result") or []; print("zones:", d.get("success"), "count:", len(r), "ids:", [(z.get("id"), z.get("name"), z.get("status")) for z in r], "errors:", d.get("errors"))'
+          done
       - name: Apply edge rules
         env:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
