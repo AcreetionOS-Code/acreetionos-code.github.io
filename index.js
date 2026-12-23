@@ -1412,23 +1412,53 @@ async function handleChangelog(env) {
     const ghHeaders = { 'User-Agent': 'AcreetionOS-Changelog/1.0', 'Accept': 'application/vnd.github+json' };
     if (env && env.GH_TOKEN) ghHeaders['Authorization'] = 'Bearer ' + env.GH_TOKEN;
 
-    async function fetchGitHubJson(url) {
-      const res = await fetch(url, { headers: ghHeaders, signal: AbortSignal.timeout(10000) }).catch(() => null);
+    async function fetchGitHubJson(url, useAuth) {
+      const headers = useAuth ? ghHeaders : { 'User-Agent': ghHeaders['User-Agent'], 'Accept': ghHeaders['Accept'] };
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) }).catch(() => null);
       if (!res || !res.ok) return null;
       const data = await res.json().catch(() => null);
       return Array.isArray(data) ? data : null;
+    }
+
+    // Last-resort fallback: the repo-committed changelog feed (same
+    // entry shape, all source: "GitHub", generated from these same
+    // GitHub commits; last generated 2026-12-20, so it is stale but
+    // real). Raw GitHub content is not subject to api.github.com
+    // rate limits, which matters because unauthenticated API calls
+    // from shared Cloudflare egress IPs are frequently rate-limited
+    // (observed live 2026-12-22: API path yielded no entries in the
+    // Worker while succeeding from a residential IP).
+    async function fetchFallbackFeed() {
+      const urls = [
+        'https://raw.githubusercontent.com/' + GH_ORG + '/acreetionos-code.github.io/main/changelog-feed.json',
+        'https://cdn.jsdelivr.net/gh/' + GH_ORG + '/acreetionos-code.github.io@main/changelog-feed.json',
+      ];
+      for (const feedUrl of urls) {
+        const res = await fetch(feedUrl, { headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+        if (!res || !res.ok) continue;
+        const data = await res.json().catch(() => null);
+        if (data && Array.isArray(data.entries) && data.entries.length > 0) return data;
+      }
+      return null;
     }
 
     const sources = [
       { kind: 'orgs', slug: GH_ORG },
       { kind: 'users', slug: 'spivanatalie64' },
     ];
-    for (const source of sources) {
-      const repos = await fetchGitHubJson('https://api.github.com/' + source.kind + '/' + source.slug + '/repos?per_page=30&sort=pushed');
+    // Try the GitHub API unauthenticated first, then with GH_TOKEN if
+    // one is configured: a token that is invalid for api.github.com
+    // must not poison an otherwise working unauthenticated path, and
+    // vice versa.
+    const authModes = (env && env.GH_TOKEN) ? [false, true] : [false];
+    for (const useAuth of authModes) {
+      if (entries.length > 0) break;
+      for (const source of sources) {
+      const repos = await fetchGitHubJson('https://api.github.com/' + source.kind + '/' + source.slug + '/repos?per_page=30&sort=pushed', useAuth);
       if (!repos) continue;
       const topRepos = repos.slice(0, 8);
       const commitGroups = await Promise.all(topRepos.map(repo =>
-        fetchGitHubJson('https://api.github.com/repos/' + repo.full_name + '/commits?per_page=10')
+        fetchGitHubJson('https://api.github.com/repos/' + repo.full_name + '/commits?per_page=10', useAuth)
       ));
       for (let pi = 0; pi < topRepos.length; pi++) {
         const repo = topRepos[pi];
@@ -1453,8 +1483,18 @@ async function handleChangelog(env) {
         }
       }
     }
+    }
 
-    if (entries.length === 0) return json502();
+    if (entries.length === 0) {
+      const feed = await fetchFallbackFeed();
+      if (feed) {
+        const top = feed.entries.slice(0, 50);
+        return new Response(JSON.stringify({ entries: top, count: top.length, updated: feed.updated || new Date().toISOString(), source: 'changelog-feed.json (fallback)' }), {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600', ...corsHeaders({ headers: { get: () => '' } }) }
+        });
+      }
+      return json502();
+    }
 
     entries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     const top = entries.slice(0, 50);
