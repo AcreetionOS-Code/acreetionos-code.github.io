@@ -1977,7 +1977,7 @@
    "url": "https://github.com/spivanatalie64/fluorite",
    "stars": 1,
    "forks": 0,
-   "issues": 3,
+   "issues": 13,
    "language": "C++"
   },
   {
@@ -3784,7 +3784,7 @@
   "repos": 418,
   "stars": 7,
   "forks": 16,
-  "open_issues": 450,
+  "open_issues": 460,
   "members": 3
  },
  "per_source": {
@@ -3796,7 +3796,7 @@
   "github-user:spivanatalie64": {
    "repos": 273,
    "stars": 3,
-   "issues": 346
+   "issues": 356
   },
   "github-user:cobra3282000": {
    "repos": 35,
@@ -3821,5 +3821,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-23T06:20:37.391727+00:00"
+ "updated": "2026-12-23T14:03:11.920575+00:00"
 }

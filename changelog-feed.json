@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "sha": "edaf277d38fe",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/edaf277d38fe47b708f37ff2087072a64d24d1e9",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "e6c28e106395",
    "repo": "acreetionos-code.github.io",
    "message": "fix(feed): rebase before push in regen workflow (first run push rejected: remote moved during run)",
@@ -91,13 +101,13 @@
    "source": "GitHub"
   },
   {
-   "sha": "320a583fd602",
-   "repo": "acreetionos-code.github.io",
-   "message": "Fix /api/changelog: build entries from GitHub API instead of shut-down GitLab (was HTTP 500 HTML parse error); clean JSON 502 on upstream failure",
+   "sha": "5f0a9ee20fe2",
+   "repo": "fluorite",
+   "message": "test-fluorite: move BT env to step scope (#4)",
    "date": "2026-12-23",
    "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/320a583fd60237f9dcb5b5f33f74807e876f97b1",
-   "category": "edition",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/5f0a9ee20fe27dc49d5926cf644c1fcb025822df",
+   "category": "system",
    "source": "GitHub"
   },
   {
@@ -871,26 +881,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "bf965d161d9f",
-   "repo": "fluorite",
-   "message": "Build Chromium 158.0.8127.36",
-   "date": "2026-11-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/fluorite/commit/bf965d161d9fe2129503c83fa2c023a29702e630",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "d2d57bed7951",
-   "repo": "fluorite",
-   "message": "Patch Radar: echo the summary code fences instead of executing them",
-   "date": "2026-11-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/fluorite/commit/d2d57bed79517d43916adcf69c84dd49f5cbf40f",
-   "category": "security",
-   "source": "GitHub"
-  },
-  {
    "sha": "213c79e071f8",
    "repo": "ovmf-stable",
    "message": "LTS reminder: fix branch comparison, deliver via issue instead of SMTP",
@@ -1201,6 +1191,6 @@
    "source": "GitHub"
   }
  ],
- "count": 120,
- "updated": "2026-12-23T06:20:37.391727+00:00"
+ "count": 119,
+ "updated": "2026-12-23T14:03:11.920575+00:00"
 }
