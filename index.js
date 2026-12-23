@@ -1387,66 +1387,74 @@ ${document.text}
 }
 
 async function handleChangelog(env) {
+  // Changelog built live from the public GitHub API.
+  //
+  // History: this handler previously read commits from
+  // gitlab.acreetionos.org, which was shut down on 2026-12-07. That host
+  // now serves a static HTML "moved to GitHub" page with HTTP 200, so
+  // res.ok was true and res.json() threw "Unexpected token '<' ..." --
+  // the HTTP 500 this endpoint used to return. GitLab is gone and is
+  // never fetched again. The durable source is GitHub, where the
+  // projects actually live now: the AcreetionOS-Code org plus Natalie's
+  // own account (spivanatalie64), matching the repo-committed
+  // changelog-feed.json entries (all source: "GitHub").
+  //
+  // Degradation contract: any upstream failure (non-200, non-JSON,
+  // timeout) skips that source/repo. If no entries can be built at
+  // all, the endpoint returns a clean JSON 502 -- never a 500 leaking
+  // a parse error.
+  const json502 = () => new Response(JSON.stringify({ error: 'Changelog upstream unavailable', entries: [], count: 0 }), {
+    status: 502, headers: { 'Content-Type': 'application/json', ...corsHeaders({ headers: { get: () => '' } }) }
+  });
   try {
     const entries = [];
     const seen = new Set();
+    const ghHeaders = { 'User-Agent': 'AcreetionOS-Changelog/1.0', 'Accept': 'application/vnd.github+json' };
+    if (env && env.GH_TOKEN) ghHeaders['Authorization'] = 'Bearer ' + env.GH_TOKEN;
 
-    async function fetchGitLabUserProjects(username) {
-      const userRes = await fetch('https://gitlab.acreetionos.org/api/v4/users?username=' + encodeURIComponent(username), {
-        headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!userRes.ok) return [];
-      const users = await userRes.json();
-      const user = Array.isArray(users) ? users[0] : null;
-      if (!user || !user.id) return [];
-
-      const projectsRes = await fetch('https://gitlab.acreetionos.org/api/v4/users/' + user.id + '/projects?per_page=20&order_by=last_activity_at&sort=desc', {
-        headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!projectsRes.ok) return [];
-      return await projectsRes.json();
+    async function fetchGitHubJson(url) {
+      const res = await fetch(url, { headers: ghHeaders, signal: AbortSignal.timeout(10000) }).catch(() => null);
+      if (!res || !res.ok) return null;
+      const data = await res.json().catch(() => null);
+      return Array.isArray(data) ? data : null;
     }
 
-    async function fetchGitLabCommits(project) {
-      const commitsRes = await fetch('https://gitlab.acreetionos.org/api/v4/projects/' + project.id + '/repository/commits?per_page=10', {
-        headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!commitsRes.ok) return [];
-      return await commitsRes.json();
-    }
-
-    const gitlabUsers = ['cobra3282000', 'natalie'];
-    const projectGroups = await Promise.all(gitlabUsers.map(fetchGitLabUserProjects));
-
-    for (let ui = 0; ui < projectGroups.length; ui++) {
-      const username = gitlabUsers[ui];
-      const projects = (projectGroups[ui] || []).slice(0, 10);
-      const commitGroups = await Promise.all(projects.map(fetchGitLabCommits));
-
-      for (let pi = 0; pi < commitGroups.length; pi++) {
-        const project = projects[pi];
-        for (const c of commitGroups[pi]) {
-          const sha = (c.id || '').slice(0, 12);
+    const sources = [
+      { kind: 'orgs', slug: GH_ORG },
+      { kind: 'users', slug: 'spivanatalie64' },
+    ];
+    for (const source of sources) {
+      const repos = await fetchGitHubJson('https://api.github.com/' + source.kind + '/' + source.slug + '/repos?per_page=30&sort=pushed');
+      if (!repos) continue;
+      const topRepos = repos.slice(0, 8);
+      const commitGroups = await Promise.all(topRepos.map(repo =>
+        fetchGitHubJson('https://api.github.com/repos/' + repo.full_name + '/commits?per_page=10')
+      ));
+      for (let pi = 0; pi < topRepos.length; pi++) {
+        const repo = topRepos[pi];
+        for (const c of (commitGroups[pi] || [])) {
+          const sha = (c.sha || '').slice(0, 12);
           if (!sha || seen.has(sha)) continue;
           seen.add(sha);
-          const msg = (c.title || c.message || '').split('\n')[0].trim();
+          const commit = c.commit || {};
+          const msg = (commit.message || '').split('\n')[0].trim();
           if (!msg || msg.startsWith('Merge')) continue;
+          const when = (commit.author && commit.author.date) || (commit.committer && commit.committer.date) || '';
           entries.push({
             sha,
-            repo: (project.path_with_namespace || project.name || '').replace(username + '/', ''),
+            repo: repo.name || '',
             message: msg,
-            date: (c.created_at || c.committed_date || '').slice(0, 10),
-            author: c.author_name || '',
-            url: c.web_url || '',
+            date: when.slice(0, 10),
+            author: (commit.author && commit.author.name) || '',
+            url: c.html_url || '',
             category: categorizeCommit(msg),
-            source: 'GitLab',
+            source: 'GitHub',
           });
         }
       }
     }
+
+    if (entries.length === 0) return json502();
 
     entries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     const top = entries.slice(0, 50);
@@ -1455,9 +1463,7 @@ async function handleChangelog(env) {
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600', ...corsHeaders({ headers: { get: () => '' } }) }
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: e.message, entries: [], count: 0 }), {
-      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders({ headers: { get: () => '' } }) }
-    });
+    return json502();
   }
 }
 
