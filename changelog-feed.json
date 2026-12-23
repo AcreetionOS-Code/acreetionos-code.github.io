@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "sha": "fe39e9a27668",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/fe39e9a2766862b82ca94f648eddd437453483ba",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "edaf277d38fe",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -87,16 +97,6 @@
    "date": "2026-12-23",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/f574f44f5cb27ec43a0ecb80ba0ff932ca8a5f81",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "d16f730b8ec8",
-   "repo": "acreetionos-code.github.io",
-   "message": "api/changelog: add repo-committed changelog-feed.json fallback (raw/jsdelivr) when GitHub API yields no entries in Worker (rate-limited egress), try API unauthenticated before GH_TOKEN",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/d16f730b8ec89461779ea4f81bc0559f564b412c",
    "category": "system",
    "source": "GitHub"
   },
@@ -1192,5 +1192,5 @@
   }
  ],
  "count": 119,
- "updated": "2026-12-23T14:03:11.920575+00:00"
+ "updated": "2026-12-23T23:13:33.945632+00:00"
 }
