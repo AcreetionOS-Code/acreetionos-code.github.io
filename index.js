@@ -223,7 +223,7 @@ function securityHeaders(nonce) {
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Cross-Origin-Opener-Policy': 'same-origin',
     'Cross-Origin-Embedder-Policy': 'require-corp',
-    'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://ajax.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com"
+    'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://ajax.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com"
   };
 }
 
@@ -1076,53 +1076,7 @@ async function handleNewsletterSubscribers(env) {
 
 const GH_ORG = 'AcreetionOS-Code';
 
-// Primary source for /api/community/stats: the hourly projects-feed
-// poller (workspace/projects-framework/poller.py) computes the real
-// totals server-side from the GitHub and GitLab REST APIs across all
-// four sources -- the AcreetionOS-Code org, spivanatalie64,
-// cobra3282000, and the GitLab acreetionos-code group -- and publishes
-// them, in this endpoint's response shape, at the feed URL below.
-// The previous behaviour (this Worker calling api.github.com live and
-// unauthenticated on every request) is rate-limited by GitHub from
-// shared Worker egress IPs almost all of the time, so the endpoint
-// served all-zero totals with empty repos/members arrays as its
-// normal state. The live computation is kept as a fallback, used only
-// when the feed is unreachable or malformed.
-const COMMUNITY_STATS_FEED_URL = 'https://testing.acreetionos.org/community-stats.json';
-
 async function handleCommunityStats(env) {
-  try {
-    const feedRes = await fetch(COMMUNITY_STATS_FEED_URL, {
-      headers: { 'User-Agent': 'AcreetionOS-Stats/1.0' },
-      signal: AbortSignal.timeout(8000),
-    }).catch(() => null);
-    if (feedRes && feedRes.ok) {
-      const feed = await feedRes.json();
-      if (feed && feed.totals && feed.totals.repos > 0 && Array.isArray(feed.repos) && Array.isArray(feed.members)) {
-        return new Response(JSON.stringify({
-          repos: feed.repos,
-          members: feed.members,
-          totals: {
-            repos: feed.totals.repos || 0,
-            stars: feed.totals.stars || 0,
-            forks: feed.totals.forks || 0,
-            open_issues: feed.totals.open_issues || 0,
-            members: feed.totals.members || 0,
-            recent_commits: feed.totals.recent_commits || 0,
-          },
-          latest_release: feed.latest_release || null,
-          builds: feed.builds || {},
-          updated: feed.updated || new Date().toISOString(),
-        }), {
-          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', ...corsHeaders({ headers: { get: () => '' } }) }
-        });
-      }
-    }
-  } catch (e) {}
-  return handleCommunityStatsLive(env);
-}
-
-async function handleCommunityStatsLive(env) {
   try {
     const [reposRes, membersRes] = await Promise.all([
       fetch('https://api.github.com/orgs/' + GH_ORG + '/repos?per_page=50&sort=pushed', {
@@ -2825,6 +2779,330 @@ async function checkRegisteredMirrors(env) {
 }
 
 
+function decodeEntitiesAr(text) {
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '(c)', reg: '(r)', trade: 'TM', hellip: '...', mdash: '--', ndash: '-', lsquo: "'", rsquo: "'", ldquo: '"', rdquo: '"', laquo: '<<', raquo: '>>', times: 'x', deg: 'deg', hearts: '\u2665', rarr: '\u2192', larr: '\u2190', bull: '-', middot: '-', check: '\u2713', star: '*' };
+  return String(text).replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, (all, entity) => {
+    if (entity[0] === '#') {
+      const v = entity[1].toLowerCase() === 'x' ? parseInt(entity.slice(2), 16) : parseInt(entity.slice(1), 10);
+      return Number.isFinite(v) ? String.fromCodePoint(v) : all;
+    }
+    const k = entity.toLowerCase();
+    return Object.prototype.hasOwnProperty.call(named, k) ? named[k] : all;
+  });
+}
+
+function stripTagsAr(s) {
+  return decodeEntitiesAr(String(s).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function absUrlAr(href, pageUrl) {
+  if (!href) return '';
+  try { return new URL(decodeEntitiesAr(String(href).trim()), pageUrl).toString(); } catch (e) { return href; }
+}
+
+function stripJunkContainersAr(html) {
+  // Remove navigation / chrome containers that are <div>/<section> rather
+  // than semantic <nav>/<header>/<footer> (this site's floating pill nav is
+  // <div class="pill-top"> plus a duplicate <div class="pill-mobile-panel">).
+  // Removal is depth-balanced for the container's own tag name.
+  let out = String(html);
+  const junkRe = /pill|sidebar|cookie|navigation|main-menu|site-header|site-footer|(^|[\s_-])nav([\s_-]|$)/i;
+  let changed = true;
+  let guard = 0;
+  while (changed && guard++ < 20) {
+    changed = false;
+    const openRe = /<(div|section)\b[^>]*>/gi;
+    let m;
+    while ((m = openRe.exec(out)) !== null) {
+      const attrs = m[0];
+      const attrVals = [];
+      const avRe = /(?:class|id)\s*=\s*"([^"]*)"|(?:class|id)\s*=\s*'([^']*)'/gi;
+      let av;
+      while ((av = avRe.exec(attrs)) !== null) attrVals.push(av[1] || av[2] || '');
+      if (!attrVals.some(v => junkRe.test(v))) continue;
+      const tag = m[1].toLowerCase();
+      const tagRe = new RegExp('<\\/?' + tag + '\\b[^>]*>', 'gi');
+      tagRe.lastIndex = m.index;
+      let depth = 0, end = -1, tm;
+      while ((tm = tagRe.exec(out)) !== null) {
+        const isClose = tm[0].startsWith('</');
+        const selfClose = /\/>$/.test(tm[0]);
+        if (isClose) { depth--; if (depth === 0) { end = tagRe.lastIndex; break; } }
+        else if (!selfClose) depth++;
+      }
+      if (end === -1) break;
+      out = out.slice(0, m.index) + ' ' + out.slice(end);
+      changed = true;
+      break;
+    }
+  }
+  return out;
+}
+
+function htmlToMarkdown(html, pageUrl) {
+  let src = String(html || '');
+  const titleMatch = src.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = titleMatch ? stripTagsAr(titleMatch[1]) : '';
+
+  // Isolate content: use <body> when present (nav/header/footer/aside are
+  // stripped below). Preferring <main> was tried first and truncated pages
+  // like the homepage, whose sections continue after </main>.
+  let body = src;
+  const bodyMatch = src.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  if (bodyMatch) body = bodyMatch[1];
+
+  body = stripJunkContainersAr(body);
+  body = body
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|canvas|nav|header|footer|aside|form|iframe|template|button|select|textarea|input)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(script|style|noscript|svg|canvas|nav|header|footer|aside|form|iframe|template|button|select|textarea)\b[^>]*\/?>/gi, ' ')
+    .replace(/<input\b[^>]*\/?>/gi, ' ');
+
+  // Preserve <pre> blocks via placeholders.
+  const preBlocks = [];
+  body = body.replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi, (m, inner) => {
+    preBlocks.push(stripTagsAr(inner));
+    return '\n\n\u0001PRE' + (preBlocks.length - 1) + '\u0001\n\n';
+  });
+
+  // Images (before links: an <a> may wrap an <img>).
+  body = body.replace(/<img\b[^>]*>/gi, (tag) => {
+    const altM = tag.match(/alt\s*=\s*"([^"]*)"/i) || tag.match(/alt\s*=\s*'([^']*)'/i);
+    const srcM = tag.match(/src\s*=\s*"([^"]*)"/i) || tag.match(/src\s*=\s*'([^']*)'/i);
+    if (!srcM) return '';
+    if (srcM[1].includes('/cdn-cgi/')) return '';
+    return '![' + (altM ? decodeEntitiesAr(altM[1]) : '') + '](' + absUrlAr(srcM[1], pageUrl) + ')';
+  });
+
+  // Links.
+  body = body.replace(/<a\b[^>]*href\s*=\s*"([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (m, href, inner) => {
+    const text = stripTagsAr(inner) || decodeEntitiesAr(href);
+    const url = absUrlAr(href, pageUrl);
+    if (!url || url.startsWith('javascript:')) return text;
+    if (url.includes('/cdn-cgi/')) return '';
+    // An image-only link already became markdown above; keep it bare.
+    if (text.startsWith('![')) return text;
+    return '[' + text + '](' + url + ')';
+  });
+  body = body.replace(/<a\b[^>]*href\s*=\s*'([^']*)'[^>]*>([\s\S]*?)<\/a>/gi, (m, href, inner) => {
+    const text = stripTagsAr(inner) || decodeEntitiesAr(href);
+    const url = absUrlAr(href, pageUrl);
+    if (!url || url.startsWith('javascript:')) return text;
+    if (url.includes('/cdn-cgi/')) return '';
+    if (text.startsWith('![')) return text;
+    return '[' + text + '](' + url + ')';
+  });
+
+  // Inline emphasis and code.
+  body = body
+    .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, inner) => { const x = stripTagsAr(inner); return x ? '**' + x + '**' : ''; })
+    .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, inner) => { const x = stripTagsAr(inner); return x ? '*' + x + '*' : ''; })
+    .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (m, inner) => { const x = stripTagsAr(inner); return x ? '`' + x + '`' : ''; });
+
+  // Tables: rows of pipe-joined cells, header separator after first row.
+  body = body.replace(/<table\b[^>]*>([\s\S]*?)<\/table>/gi, (m, inner) => {
+    const rows = [];
+    const rowRe = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
+    let rm;
+    while ((rm = rowRe.exec(inner)) !== null) {
+      const cells = [];
+      const cellRe = /<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi;
+      let cm;
+      while ((cm = cellRe.exec(rm[1])) !== null) cells.push(stripTagsAr(cm[1]));
+      if (cells.length) rows.push('| ' + cells.join(' | ') + ' |');
+    }
+    if (!rows.length) return ' ' + stripTagsAr(inner) + ' ';
+    const cols = (rows[0].match(/\|/g) || []).length - 1;
+    const sep = '| ' + Array(Math.max(cols, 1)).fill('---').join(' | ') + ' |';
+    return '\n\n' + rows[0] + '\n' + sep + (rows.length > 1 ? '\n' + rows.slice(1).join('\n') : '') + '\n\n';
+  });
+
+  // Lists: convert each list block, numbering ordered items.
+  body = body.replace(/<(ul|ol)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, kind, inner) => {
+    let n = 0;
+    const items = inner.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (lm, item) => {
+      n++;
+      const prefix = kind.toLowerCase() === 'ol' ? n + '. ' : '- ';
+      return '\n' + prefix + stripTagsAr(item.replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, '$1')) + '\n';
+    });
+    return '\n' + items + '\n';
+  });
+
+  // Headings, blockquotes, rules, breaks, paragraphs and block boundaries.
+  body = body
+    .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (m, lvl, inner) => '\n\n' + '#'.repeat(Number(lvl)) + ' ' + stripTagsAr(inner) + '\n\n')
+    .replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (m, inner) => '\n\n' + stripTagsAr(inner).split('\n').map(l => '> ' + l).join('\n') + '\n\n')
+    .replace(/<hr\b[^>]*\/?>/gi, '\n\n---\n\n')
+    .replace(/<br\b[^>]*\/?>/gi, '\n')
+    .replace(/<\/?(p|div|section|article|main|figure|figcaption|dl|dt|dd|fieldset|details|summary)\b[^>]*>/gi, '\n\n')
+    .replace(/<[^>]+>/g, ' ');
+
+  let md = decodeEntitiesAr(body);
+  md = md.replace(/\u0001PRE(\d+)\u0001/g, (m, i) => '```\n' + preBlocks[Number(i)] + '\n```');
+  md = md
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ +\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  if (title) md = '# ' + title + '\n\n' + md;
+  return md + '\n';
+}
+
+function acceptsMarkdownAr(accept) {
+  if (!accept) return false;
+  const parts = String(accept).split(',').map(s => s.trim().toLowerCase());
+  let mdQ = -1, htmlQ = -1;
+  for (const p of parts) {
+    const seg = p.split(';').map(s => s.trim());
+    let q = 1;
+    for (const s of seg.slice(1)) if (s.startsWith('q=')) q = parseFloat(s.slice(2)) || 0;
+    if (seg[0] === 'text/markdown') mdQ = Math.max(mdQ, q);
+    if (seg[0] === 'text/html') htmlQ = Math.max(htmlQ, q);
+  }
+  if (mdQ < 0) return false;
+  if (htmlQ < 0) return true;
+  return mdQ > htmlQ;
+}
+
+
+// ─── Agent Readiness (Level 1 + Level 2) ────────────────────────────────
+// Serves non-API pages on acreetionos.org from the GitHub Pages source of
+// truth (raw.githubusercontent.com -- fetching acreetionos.org itself from
+// inside the Worker would loop back through this route, and the
+// *.github.io host 301-redirects to the custom domain). Adds:
+//   * Markdown content negotiation (Accept: text/markdown -> Markdown,
+//     Content-Signal header, Vary: Accept)
+//   * Link headers (api-catalog + describedby) and Vary: Accept on HTML
+//   * Correct Content-Type for /.well-known/api-catalog
+//     (application/linkset+json) and for /auth.md + /agent-readiness.md
+//     (text/markdown), which GitHub Pages / raw would serve otherwise.
+// /api/* traffic never reaches this handler.
+const AR_RAW_BASE = 'https://raw.githubusercontent.com/AcreetionOS-Code/acreetionos-code.github.io/main';
+const AR_LINK_HEADER = '</.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"';
+const AR_CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
+const AR_EXT_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.pdf': 'application/pdf',
+  '.meta4': 'application/metalink4+xml; charset=utf-8',
+};
+
+async function handleAgentReadinessAr(request, url) {
+  let repoPath = url.pathname;
+  if (repoPath === '/' || repoPath.endsWith('/')) repoPath += 'index.html';
+  const rawUrl = AR_RAW_BASE + repoPath;
+  let rawRes;
+  try {
+    rawRes = await fetch(rawUrl, { headers: { 'User-Agent': 'acreetionos-worker agent-readiness' } });
+  } catch (e) {
+    return new Response('Origin unavailable', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  const isHead = request.method === 'HEAD';
+
+  if (!rawRes.ok) {
+    // Mirror GitHub Pages behaviour: serve the site 404 page with a 404.
+    try {
+      const nf = await fetch(AR_RAW_BASE + '/404.html', { headers: { 'User-Agent': 'acreetionos-worker agent-readiness' } });
+      if (nf.ok) {
+        const html404 = await nf.text();
+        return new Response(isHead ? null : html404, {
+          status: 404,
+          headers: { 'Content-Type': 'text/html; charset=utf-8', 'Vary': 'Accept', 'Link': AR_LINK_HEADER },
+        });
+      }
+    } catch (e) {}
+    return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+
+  // API catalog: force the linkset content type.
+  if (url.pathname === '/.well-known/api-catalog') {
+    const body = await rawRes.text();
+    return new Response(isHead ? null : body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/linkset+json',
+        'Vary': 'Accept',
+        'Cache-Control': 'public, max-age=300',
+        'Link': AR_LINK_HEADER,
+      },
+    });
+  }
+
+  // Markdown documents served as files: force text/markdown.
+  if (url.pathname === '/auth.md' || url.pathname === '/agent-readiness.md') {
+    const body = await rawRes.text();
+    return new Response(isHead ? null : body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/markdown; charset=utf-8',
+        'Vary': 'Accept',
+        'Cache-Control': 'public, max-age=300',
+        'Content-Signal': AR_CONTENT_SIGNAL,
+        'Link': AR_LINK_HEADER,
+      },
+    });
+  }
+
+  // HTML pages: markdown negotiation, otherwise HTML + Link header.
+  if (repoPath.endsWith('.html')) {
+    const html = await rawRes.text();
+    if (!isHead && acceptsMarkdownAr(request.headers.get('Accept') || '')) {
+      const md = htmlToMarkdown(html, 'https://acreetionos.org' + url.pathname + url.search);
+      if (md && md.trim().length >= 200) {
+        return new Response(md, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Vary': 'Accept',
+            'Content-Signal': AR_CONTENT_SIGNAL,
+            'Link': AR_LINK_HEADER,
+            'Cache-Control': 'public, max-age=300',
+          },
+        });
+      }
+      // Conversion too thin: fall through to the HTML response below.
+    }
+    return new Response(isHead ? null : html, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Vary': 'Accept',
+        'Link': AR_LINK_HEADER,
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  }
+
+  // Everything else (assets, feeds, text files): pass through with a
+  // content type derived from the extension, like GitHub Pages would set.
+  const ext = (repoPath.match(/\.[A-Za-z0-9]+$/) || [''])[0].toLowerCase();
+  const type = AR_EXT_TYPES[ext] || rawRes.headers.get('Content-Type') || 'application/octet-stream';
+  const headers = {
+    'Content-Type': type,
+    'Cache-Control': url.pathname === '/sw.js' ? 'no-cache' : 'public, max-age=3600',
+  };
+  const len = rawRes.headers.get('Content-Length');
+  if (len) headers['Content-Length'] = len;
+  return new Response(isHead ? null : rawRes.body, { status: 200, headers });
+}
+
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -2899,50 +3177,20 @@ export default {
       }
     }
 
+    // Agent readiness: non-API page traffic on acreetionos.org (this block
+    // is inert until the acreetionos.org/* route is enabled; /api/* and all
+    // other hosts fall through to the existing handlers below).
+    if (url.hostname === 'acreetionos.org' && !url.pathname.startsWith('/api/') && (request.method === 'GET' || request.method === 'HEAD')
+        && !['/changelog-feed.json', '/lib/tag.js', '/community-stats.json'].includes(url.pathname)) {
+      return handleAgentReadinessAr(request, url);
+    }
+
     // NOTE: the /flash.html worker route was removed on 2026-08-25 (Cloudflare
     // zone routes). The worker proxy served the page as text/plain, which
     // blocked Google from indexing the download page. GitHub Pages serves
     // flash.html with the correct text/html content-type like every other page.
 
     // Page view counter — GET returns count, POST increments
-    // First-party feed + tag routes (2026-11-30, pill-build production
-    // merge). The merged pages fetch these paths same-origin.
-    // /community-stats.json and /changelog-feed.json are generated hourly
-    // by the projects-feed poller and published on the testing origin;
-    // proxy them so production always serves the fresh copy (the copies
-    // committed to the repo are a fallback if these routes are removed).
-    // /lib/tag.js is the first-party Google Tag Manager route that
-    // consent-init.js falls back to when an ad blocker kills the direct
-    // googletagmanager.com load (same behaviour as the testing nginx
-    // proxy). Zone routes for these three paths point at this Worker.
-    if (url.hostname === 'acreetionos.org' && request.method === 'GET' && url.pathname === '/lib/tag.js') {
-      const gtm = await fetch('https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B', {
-        headers: { 'User-Agent': 'AcreetionOS-TagProxy/1.0' },
-        signal: AbortSignal.timeout(10000),
-      }).catch(() => null);
-      if (gtm && gtm.ok) {
-        return new Response(gtm.body, {
-          headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
-        });
-      }
-      return new Response('// tag unavailable\n', { status: 502, headers: { 'Content-Type': 'application/javascript' } });
-    }
-    if (url.hostname === 'acreetionos.org' && request.method === 'GET' &&
-        (url.pathname === '/community-stats.json' || url.pathname === '/changelog-feed.json')) {
-      const feed = await fetch('https://testing.acreetionos.org' + url.pathname, {
-        headers: { 'User-Agent': 'AcreetionOS-FeedProxy/1.0' },
-        signal: AbortSignal.timeout(8000),
-      }).catch(() => null);
-      if (feed && feed.ok) {
-        return new Response(feed.body, {
-          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
-        });
-      }
-      return new Response(JSON.stringify({ error: 'feed unavailable' }), {
-        status: 502, headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
     if (url.pathname === '/api/news') {
       return handleNews(env);
     }
@@ -2974,8 +3222,7 @@ export default {
         { name: 'RWTH Aachen (Germany)', base: 'https://ftp.halifax.rwth-aachen.de/acreetionos/' },
         { name: 'ACC (Sweden)', base: 'https://mirror.accum.se/mirror/acreetionos.org/' },
         { name: 'NLUUG (Netherlands)', base: 'https://ftp.nluug.nl/pub/os/Linux/distr/AcreetionOS/iso_images/' },
-        { name: 'Masaryk University (Czech Republic)', base: 'https://ftp.fi.muni.cz/pub/linux/acreetion/' },
-        { name: 'Lysator (Sweden)', base: 'https://ftp.lysator.liu.se/pub/acreetionos/iso_images/' },
+        { name: 'AWS (US East)', base: 'https://acreetionos-398861427116-us-east-1-an.s3.us-east-1.amazonaws.com/' },
         { name: 'Origin (US)', base: 'https://iso.acreetionos.org/acreetion/' },
       ];
       const probe = async (m) => {
@@ -3393,7 +3640,7 @@ export default {
 
     // Chat endpoint
     if (request.method !== 'POST' || url.pathname !== '/api/chat') {
-      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://cloudflareinsights.com https://static.cloudflareinsights.com; base-uri 'self'; form-action 'self' https://www.qwant.com";
+      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org; base-uri 'self'; form-action 'self' https://www.qwant.com";
       return new Response('AcreetionOS Worker — POST /api/chat | POST /api/translate-document | POST /api/news/ai', {
         status: 200,
         headers: { 'Content-Type': 'text/plain', 'Content-Security-Policy': csp, ...corsHeaders(request) }
