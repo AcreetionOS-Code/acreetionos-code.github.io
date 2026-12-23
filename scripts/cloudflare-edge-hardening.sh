@@ -69,6 +69,10 @@ print(json.dumps(d.get("result"), indent=None)[:300])
 '; }
 
 echo "== 1/4 Security response headers (Transform Rules) =="
+# Permissions-Policy only carries camera/microphone/geolocation now.
+# browsing-topics and interest-cohort were dropped: Chrome parses them as
+# unrecognized features and logs a console error for each (ref #735).
+# Keep this value in sync with _headers:6 — one line, one source of truth.
 CSP="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'"
 BODY=$(cat <<EOF
 {"rules":[{"description":"$TAG security headers","enabled":true,
@@ -77,7 +81,7 @@ BODY=$(cat <<EOF
    "Strict-Transport-Security":{"operation":"set","value":"max-age=31536000; includeSubDomains; preload"},
    "Content-Security-Policy":{"operation":"set","value":$(python3 -c "import json,sys;print(json.dumps(sys.argv[1]))" "$CSP")},
    "Cross-Origin-Opener-Policy":{"operation":"set","value":"same-origin-allow-popups"},
-   "Permissions-Policy":{"operation":"set","value":"camera=(), microphone=(), geolocation=(), browsing-topics=(), interest-cohort=()"},
+   "Permissions-Policy":{"operation":"set","value":"camera=(), microphone=(), geolocation=()"},
    "Referrer-Policy":{"operation":"set","value":"strict-origin-when-cross-origin"}}},
  "ratelimit":null}]}
 EOF
