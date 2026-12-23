@@ -1403,9 +1403,7 @@ async function handleChangelog(env, request) {
   // timeout) skips that source/repo. If no entries can be built at
   // all, the endpoint returns a clean JSON 502 -- never a 500 leaking
   // a parse error.
-  const DEBUG = !!(request && new URL(request.url).searchParams.get('debug'));
-  const diag = [];
-  const json502 = () => new Response(JSON.stringify({ error: 'Changelog upstream unavailable', entries: [], count: 0, ...(DEBUG ? { diag } : {}) }), {
+  const json502 = () => new Response(JSON.stringify({ error: 'Changelog upstream unavailable', entries: [], count: 0 }), {
     status: 502, headers: { 'Content-Type': 'application/json', ...corsHeaders({ headers: { get: () => '' } }) }
   });
   try {
@@ -1416,8 +1414,7 @@ async function handleChangelog(env, request) {
 
     async function fetchGitHubJson(url, useAuth) {
       const headers = useAuth ? ghHeaders : { 'User-Agent': ghHeaders['User-Agent'], 'Accept': ghHeaders['Accept'] };
-      const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) }).catch((e) => { if (DEBUG) diag.push(url.slice(0, 90) + ' THREW ' + String(e && e.message || e).slice(0, 80)); return null; });
-      if (DEBUG) diag.push(url.slice(0, 90) + ' -> ' + (res ? res.status : 'null'));
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) }).catch(() => null);
       if (!res || !res.ok) return null;
       const data = await res.json().catch(() => null);
       return Array.isArray(data) ? data : null;
@@ -1437,8 +1434,7 @@ async function handleChangelog(env, request) {
         'https://cdn.jsdelivr.net/gh/' + GH_ORG + '/acreetionos-code.github.io@main/changelog-feed.json',
       ];
       for (const feedUrl of urls) {
-        const res = await fetch(feedUrl, { headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' }, signal: AbortSignal.timeout(10000) }).catch((e) => { if (DEBUG) diag.push(feedUrl.slice(0, 90) + ' THREW ' + String(e && e.message || e).slice(0, 80)); return null; });
-        if (DEBUG) diag.push(feedUrl.slice(0, 90) + ' -> ' + (res ? res.status : 'null'));
+        const res = await fetch(feedUrl, { headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' }, signal: AbortSignal.timeout(10000) }).catch(() => null);
         if (!res || !res.ok) continue;
         const data = await res.json().catch(() => null);
         if (data && Array.isArray(data.entries) && data.entries.length > 0) return data;
