@@ -36,10 +36,17 @@ Signals: `search=yes, ai-input=yes, ai-train=yes`.
 - `GET https://acreetionos.org/api/counter` -- page view counter (JSON)
 - `GET https://acreetionos.org/api/hosting/count` -- ISO hosting mirror count (JSON)
 - `GET https://acreetionos.org/api/hosting/providers` -- ISO hosting providers (JSON)
+- `GET https://acreetionos.org/api/changelog` -- project changelog from GitHub commits (JSON)
 
-Excluded: `/api/changelog` is NOT listed in the API catalog because it
-currently returns HTTP 500 (a server-side JSON parse error). It will be
-added to the catalog when it is fixed.
+`/api/changelog` was excluded while it returned HTTP 500: its handler
+read commits from gitlab.acreetionos.org, shut down on 2026-12-07, which
+now serves an HTML page that failed JSON parsing. Fixed 2026-12-22: the
+handler now builds entries live from the public GitHub API
+(AcreetionOS-Code org and spivanatalie64 account), falls back to the
+repo-committed `changelog-feed.json` (last generated 2026-12-20) when
+the API yields nothing, and returns a clean JSON 502 -- never a 500
+parse error -- if every upstream fails. It is listed in the catalog
+again.
 
 ## Level 3 -- Agent protocols
 
