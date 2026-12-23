@@ -35,6 +35,7 @@ User-agent: Bingbot
 User-agent: DuckDuckBot
 User-agent: YandexBot
 User-agent: Baiduspider
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /api/changelog
 Allow: /api/community/stats
 Allow: /api/news
@@ -56,6 +57,7 @@ Disallow: /tests/
 Allow: /
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /api/changelog
 Allow: /api/community/stats
 Allow: /api/news
