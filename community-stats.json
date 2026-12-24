@@ -1648,6 +1648,15 @@
    "language": "JavaScript"
   },
   {
+   "name": "cinnamon-desklet-harddrive-monitor",
+   "description": "",
+   "url": "https://github.com/cobra3282000/cinnamon-desklet-harddrive-monitor",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
    "name": "cinnamon-settings-configs",
    "description": "Mirror of the AcreetionOS GitLab repository.",
    "url": "https://github.com/spivanatalie64/cinnamon-settings-configs",
@@ -1977,7 +1986,7 @@
    "url": "https://github.com/spivanatalie64/fluorite",
    "stars": 1,
    "forks": 0,
-   "issues": 13,
+   "issues": 0,
    "language": "C++"
   },
   {
@@ -3781,10 +3790,10 @@
   }
  ],
  "totals": {
-  "repos": 418,
+  "repos": 419,
   "stars": 7,
   "forks": 16,
-  "open_issues": 460,
+  "open_issues": 447,
   "members": 3
  },
  "per_source": {
@@ -3796,10 +3805,10 @@
   "github-user:spivanatalie64": {
    "repos": 273,
    "stars": 3,
-   "issues": 356
+   "issues": 343
   },
   "github-user:cobra3282000": {
-   "repos": 35,
+   "repos": 36,
    "stars": 2,
    "issues": 6
   }
@@ -3821,5 +3830,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-23T23:13:33.945632+00:00"
+ "updated": "2026-12-24T06:23:21.284901+00:00"
 }
