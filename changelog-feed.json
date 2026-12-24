@@ -1,12 +1,42 @@
 {
  "entries": [
   {
+   "sha": "224edef4ab54",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-24",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/224edef4ab54d6de80951e7193a047dab169635e",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "736dd15061f8",
    "repo": "acreetionos-code.github.io",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-24-0400",
    "date": "2026-12-24",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/736dd15061f89e4ef4d16d2a3b034a7cce9fc9e8",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ce6f67f5eddd",
+   "repo": "aiden",
+   "message": "gitmount: autosave",
+   "date": "2026-12-24",
+   "author": "Natalie",
+   "url": "https://github.com/spivanatalie64/aiden/commit/ce6f67f5edddf0019be950fb4ab1d8fe9e4ec3f1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "32b8717d7b1e",
+   "repo": "aiden",
+   "message": "gitmount: autosave",
+   "date": "2026-12-24",
+   "author": "Natalie",
+   "url": "https://github.com/spivanatalie64/aiden/commit/32b8717d7b1ec46fe9cb735e7b47e5495a6c06df",
    "category": "system",
    "source": "GitHub"
   },
@@ -107,16 +137,6 @@
    "date": "2026-12-23",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/368411a5593bf6b62d9c3f391c28cd82bf6b1871",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "5864038a1cc2",
-   "repo": "acreetionos-code.github.io",
-   "message": "api-catalog: add /api/changelog (fixed and verified live, HTTP 200)",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/5864038a1cc22442d116fe9f44fb0052e80914da",
    "category": "system",
    "source": "GitHub"
   },
@@ -411,26 +431,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "ad42ae54972d",
-   "repo": "muse-ide",
-   "message": "features: rewrite the Muse IDE servers in C and Rust",
-   "date": "2026-12-19",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/muse-ide/commit/ad42ae54972dfc6b9e10c4cac3976d34a314860f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "d5bad10832e5",
-   "repo": "muse-ide",
-   "message": "Initial commit: README",
-   "date": "2026-12-19",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/muse-ide/commit/d5bad10832e5648765e5060826f9bc3c455fbbb3",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "a08321cda857",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-18-0005",
@@ -518,6 +518,106 @@
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/2abdd9043d3378e6cd322d72d3de519ffeaff5d2",
    "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "7af8b3172dec",
+   "repo": "acreetionos-plasma",
+   "message": "build: make calamares.sh executable, drop bad -d8 flag, ship live pacman.conf",
+   "date": "2026-12-13",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/7af8b3172dec9ea9bbe8d3f9d87b508ba1f7b9be",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "b3e9aaf422b8",
+   "repo": "acreetionos-plasma",
+   "message": "build: set explicit Plasma session for SDDM autologin",
+   "date": "2026-12-13",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/b3e9aaf422b83ba6fce3e8a157db6c1d08ba2e3b",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ebdbb256766f",
+   "repo": "acreetionos-plasma",
+   "message": "build: autologin live session as root",
+   "date": "2026-12-13",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/ebdbb256766fe0a9e506a2948857a2e0fc3ed8b2",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ccb4885c69fb",
+   "repo": "acreetionos-plasma",
+   "message": "build: sync packages.conf with calamares-config repo",
+   "date": "2026-12-12",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/ccb4885c69fba6f6480090c58aa83cadfd93d46e",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4efeaec94ab1",
+   "repo": "acreetionos-plasma",
+   "message": "build: disable CheckSpace for bundled package install in chroot",
+   "date": "2026-12-12",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/4efeaec94ab1e797fcd8a26d51be2eb997f80e52",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "15ee6d643350",
+   "repo": "acreetionos-plasma",
+   "message": "build: allow unsigned bundled package install; ship pacman hooks dir",
+   "date": "2026-12-12",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/15ee6d643350b6aca2df607140379706598b7afd",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "bdde5f1f6230",
+   "repo": "acreetionos-plasma",
+   "message": "build: install acreetionos-calamares-config via bundled pacman -U",
+   "date": "2026-12-12",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/bdde5f1f6230eba95aba71c87c6ade1323326e62",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "32697f6a13b8",
+   "repo": "acreetionos-plasma",
+   "message": "build: install acreetionos-calamares-config in live env and target system",
+   "date": "2026-12-12",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/32697f6a13b8325dd5e24c27a19da2994b35d0d4",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "909d570d46fc",
+   "repo": "acreetionos-plasma",
+   "message": "build: install calamares-config + Plasma to target system",
+   "date": "2026-12-12",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/909d570d46fc3231aba1b64285ba6888d6b48907",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4cbad75e29cf",
+   "repo": "acreetionos-plasma",
+   "message": "build: add AcreetionOS Calamares config (KDE Plasma port)",
+   "date": "2026-12-12",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/4cbad75e29cf461b776bc518c66ad29eb4b0c27f",
+   "category": "edition",
    "source": "GitHub"
   },
   {
@@ -1071,6 +1171,6 @@
    "source": "GitHub"
   }
  ],
- "count": 107,
- "updated": "2026-12-24T06:23:21.284901+00:00"
+ "count": 117,
+ "updated": "2026-12-24T18:56:09.205626+00:00"
 }
