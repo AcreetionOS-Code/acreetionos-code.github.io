@@ -14,9 +14,9 @@ Arch Linux does not provide a public API for security notifications, so we recom
 
 If you discover a security vulnerability in AcreetionOS-specific code (not upstream Arch Linux packages):
 
-1. **Do not** open a public GitHub issue
-2. Contact us via Discord or open a GitHub issue with "SECURITY" in the title
-3. We aim to respond within 72 hours
+1. **Do not** open a public GitHub issue, and do not post it in Discord before it is fixed
+2. Email <natalie@acreetionos.org>, or use GitHub's private vulnerability reporting on the affected repo (Security → Report a vulnerability)
+3. We aim to respond within 72 hours — the full policy (scope, safe harbor, disclosure window) is at <https://acreetionos.org/security.html>
 
 ## Our Approach
 
