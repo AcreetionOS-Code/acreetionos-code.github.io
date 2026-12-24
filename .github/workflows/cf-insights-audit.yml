@@ -11,6 +11,10 @@ name: Cloudflare Zone Audit (read-only)
 # the bot_management setting are real values, not guesses.
 
 on:
+  # workflow_dispatch is not dispatchable until the file exists on the default
+  # branch; a push trigger runs fine from a feature branch.
+  push:
+    branches: [automation/cf-insights-audit]
   workflow_dispatch:
 
 permissions:
