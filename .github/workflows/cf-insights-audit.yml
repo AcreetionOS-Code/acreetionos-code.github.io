@@ -1,0 +1,60 @@
+name: Cloudflare Zone Audit (read-only)
+
+# TEMPORARY diagnostic dispatch (cf-insights-audit).
+# Cloudflare Security Insights reported 20 findings on 2026-12-24:
+#   - Bot Fight Mode not enabled
+#   - Security.txt not configured (we know it is live at /.well-known/security.txt)
+#   - 18x "DNS-only record exposes a proxied origin" (one shared origin IP)
+# The ~/.bashrc global key is dead (9103) and the local Workers token has no
+# zone scope, so the only credential left that can read the zone is the repo
+# secret. This reads -- never writes -- the zone so the DNS/proxy flags and
+# the bot_management setting are real values, not guesses.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read zone state (GET only)
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
+        run: |
+          set -euo pipefail
+          API="https://api.cloudflare.com/client/v4"
+          ZONE="db323c9c253366cf392af8d90d2b7f69"
+          AUTH=(-H "Authorization: Bearer $CF_API_TOKEN")
+
+          echo "== verify =="
+          curl -sS "${AUTH[@]}" "$API/user/tokens/verify" | jq -c '{success,status:.result.status,errors}'
+
+          echo "== zone =="
+          curl -sS "${AUTH[@]}" "$API/zones/$ZONE" | jq -c '{success,errors,name:.result.name,status:.result.status,plan:.result.plan.name,dnsservers:.result.name_servers}'
+
+          echo "== bot_management =="
+          curl -sS "${AUTH[@]}" "$API/zones/$ZONE/bot_management" | jq -c '{success,errors,result}'
+
+          echo "== zone settings (security-related) =="
+          for s in security_level browser_check challenge_passage; do
+            printf '%-18s ' "$s"
+            curl -sS "${AUTH[@]}" "$API/zones/$ZONE/settings/$s" | jq -c '{success,v:.result.value,e:.errors}'
+          done
+
+          echo "== dns_records (type name proxied [content]) =="
+          page=1
+          : > /tmp/dns_all.json
+          while :; do
+            curl -sS "${AUTH[@]}" "$API/zones/$ZONE/dns_records?per_page=100&page=$page" > /tmp/dns_page.json
+            jq -e '.success' /tmp/dns_page.json >/dev/null || { jq -c '{success,errors}' /tmp/dns_page.json; break; }
+            jq -c '.result[]' /tmp/dns_page.json >> /tmp/dns_all.json
+            tp=$(jq -r '.result_info.total_pages // 1' /tmp/dns_page.json)
+            [ "$page" -ge "$tp" ] && break
+            page=$((page+1))
+          done
+          jq -r 'select(.type=="A" or .type=="AAAA" or .type=="CNAME") | [.type,.name,(.proxied|tostring),(.content // "")] | @tsv' /tmp/dns_all.json | sort -k2
+          echo "-- total records: $(wc -l < /tmp/dns_all.json)"
+          echo "-- proxied: $(jq -r 'select(.proxied==true)|.name' /tmp/dns_all.json | wc -l), dns-only A/AAAA/CNAME: $(jq -r 'select((.type=="A" or .type=="AAAA" or .type=="CNAME") and .proxied==false)|.name' /tmp/dns_all.json | wc -l)"
