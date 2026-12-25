@@ -26,6 +26,13 @@ CSP_TOKENS = [
     "https://cloudflareinsights.com",
     "https://static.cloudflareinsights.com",
     "https://analytics.ahrefs.com",
+    # Clarity origins sit in the site CSP ahead of #674 shipping (added by
+    # the #723 CSP sync); Clarity is not loaded anywhere, but the
+    # no-analytics build must not allow it either -- the allowlist is the
+    # second lock, so strip those origins here too.
+    "https://www.clarity.ms",
+    "https://*.clarity.ms",
+    "https://c.bing.com",
 ]
 
 CONSENT_TAG_RE = re.compile(
@@ -36,7 +43,10 @@ AHREFS_TAG_RE = re.compile(
     r'<script[^>]*src="https://analytics\.ahrefs\.com/analytics\.js[^"]*"[^>]*>\s*</script>')
 NOSCRIPT_RE = re.compile(
     r'<noscript>\s*<iframe[^>]*src="https://www\.googletagmanager\.com/ns\.html[^"]*"[^>]*>\s*</iframe>\s*</noscript>')
-CLARITY_RE = re.compile(r'clarity\.js|clarity\.ms|zfm163rh20', re.IGNORECASE)
+# Only an actual Clarity loader or project id is a failure; the bare
+# clarity.ms origins are CSP allowlist entries (checked by OFFENDER_RE if
+# they ever appear as a tag src) and are stripped by CSP_TOKENS above.
+CLARITY_RE = re.compile(r'clarity\.js|zfm163rh20', re.IGNORECASE)
 # Self-check: only tag src/href attributes count as analytics CODE.
 # Prose mentions (e.g. disclosure text in analytics.html) are expected.
 OFFENDER_RE = re.compile(
