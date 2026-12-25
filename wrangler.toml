@@ -24,7 +24,9 @@ RETURN_ADDRESS = "developers@acreetionos.org"
 
 # Secrets are deployed by .github/workflows/deploy-worker.yml (names must
 # match what index.js reads). Verify with `wrangler secret list`:
-#   OPENROUTER_API_KEY / BRAIN_JUICE — OpenRouter API key (AI chat + newsletter)
+#   OPENROUTER_API_KEY / BRAIN_JUICE — NOT READ anymore (AI chain is Workers AI
+#       only since 2026-12-25). Left deployed so existing secrets are untouched;
+#       the deploy-worker workflow refreshing it is harmless.
 #   CLOUDFLARE_API_TOKEN  — Cloudflare API token (R2 ISO hosting + provider store)
 #   CLOUDFLARE_ACCOUNT_ID — Cloudflare Account ID (required for all R2 calls)
 #   SECRET_SAUCE  — Admin key for hosting/newsletter admin endpoints
@@ -32,8 +34,8 @@ RETURN_ADDRESS = "developers@acreetionos.org"
 #   SCAN_MASTER   — VirusTotal API key for ISO malware scanning
 #   GUEST_LIST    — JSON array of allowed CORS origins
 #   WATCH_LIST    — JSON array of threat intel keywords
-#   GROQ_API_KEY  — (optional) Groq free tier fallback
-#   GH_TOKEN      — (optional) GitHub Models free tier fallback
+#   GROQ_API_KEY  — NOT READ anymore (Workers AI only). Unused.
+#   GH_TOKEN      — (optional) GitHub API access for the changelog (not the AI chain)
 #   RECAPTCHA_API_KEY         — the reCAPTCHA SITE key (public by design).
 #       REQUIRED. It is no longer hardcoded in index.js or recaptcha.js: the
 #       browser reads it from GET /api/config/public, which serves it from this

@@ -4,7 +4,7 @@
 // Website: https://acreetionos.org
 // This worker provides:
 //   GET  /api/news    — aggregates AcreetionOS news from GitHub, GitLab, and RSS, generates articles with AI
-//   POST /api/chat    — server-side AI chat (supports OpenRouter and opencode-go models)
+//   POST /api/chat    — server-side AI chat (Workers AI free tier)
 //   GET  /api/counter — returns current active user count
 //   POST /api/counter — increments and returns new count
 //
@@ -29,18 +29,9 @@ import {
   sharedLimit, sharedReplay, enqueueMail,
 } from './storage.js';
 
-const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 // opencode-go API — set OPENCODE_GO_API_KEY and OPENCODE_GO_BASE_URL in worker secrets
 // OPENCODE_GO_BASE_URL defaults to https://opencode-go.ai/api/v1 if not set
 const OPENCODE_GO_BASE_URL = 'https://api.opencode.ai';
-// Training opt-out headers — tells providers this is user data, NOT for training.
-// OpenRouter itself doesn't train on API traffic, but downstream providers may.
-// These headers are advisory; the safest guarantee is using privacy-respecting models.
-const TRAINING_OPTOUT_HEADERS = {
-  'X-Training-Opt-Out': 'true',
-  'X-Data-Classification': 'confidential',
-  'X-Content-Type-Options': 'nosniff',
-};
 // Prepend a no-training instruction to messages — tells the MODEL directly not to train.
 // This is injected at the Worker level so no client can bypass it, even with bad actors.
 const NO_TRAIN_MSG = {
@@ -52,25 +43,6 @@ function injectNoTrain(messages) {
   // Prepend our no-train instruction as the first system message
   return [NO_TRAIN_MSG, ...messages];
 }
-// Explicitly whitelisted free models only — no wildcards, no injection.
-// Uses openrouter/free as default which auto-routes to the best free model available.
-const FREE_MODELS = new Set([
-  'openrouter/free',
-  'google/gemma-4-26b-a4b-it:free',
-  'google/gemma-4-31b-it:free',
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'meta-llama/llama-3.2-3b-instruct:free',
-  'qwen/qwen3-coder:free',
-  'qwen/qwen3-next-80b-a3b-instruct:free',
-  'nousresearch/hermes-3-llama-3.1-405b:free',
-  'openai/gpt-oss-20b:free',
-  'nvidia/nemotron-3-super-120b-a12b:free',
-  'nvidia/nemotron-3-nano-30b-a3b:free',
-  'nvidia/nemotron-3-ultra-550b-a55b:free',
-  'cognitivecomputations/dolphin-mistral-24b-venice-edition:free',
-]);
-const DEFAULT_MODEL = 'openrouter/free';
-
 // System context so the free-router model can actually answer about AcreetionOS.
 const ACRETION_SYSTEM = [
   'You are the AcreetionOS assistant.',
@@ -168,9 +140,9 @@ function getClientIP(request) {
 
 // Tier 1 (38u): read-only AI endpoints get a shared, persistent per-IP budget
 // instead of a captcha. Fails OPEN when the store is unconfigured — these
-// endpoints mutate nothing, and per the epic they are cost problems (OpenRouter
-// free quota), not security boundaries. The in-worker map still runs first so
-// obvious floods die without a store round trip.
+// endpoints mutate nothing, and per the epic they are cost problems (Workers AI
+// free-tier neuron budget), not security boundaries. The in-worker map still
+// runs first so obvious floods die without a store round trip.
 async function aiBudgetAllow(env, route, request, messages) {
   const ip = getClientIP(request);
   if (localRateLimit(`aib:${route}:${ip}`, 12, 10 * LIMIT_WINDOW_MS_DEFAULT)) return false;
@@ -3443,7 +3415,7 @@ export default {
             status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(request) }
           });
         }
-        // Same free provider chain as /api/chat (Workers AI → Groq → GitHub Models → OpenRouter)
+        // Same free provider chain as /api/chat (Workers AI)
         // Higher cap than /api/chat: the daily newsletter generation requests up to 4096 tokens.
         const result = await generateGuide(
           env,
@@ -3718,9 +3690,8 @@ export default {
       const isAdmin = env.SECRET_SAUCE && await timingSafeCompare(adminKey, env.SECRET_SAUCE);
 
       // Server-side keys stay in env (Cloudflare Worker secrets), never on the client.
-      // Free provider chain: Workers AI → Groq → GitHub Models → OpenRouter free router.
+      // Free provider chain: Workers AI only.
       // Note: secrets are deployed with obfuscated names (see deploy-worker.yml):
-      //   BRAIN_JUICE = OPENROUTER_API_KEY
       //   SPICY_SAUCE = CLOUDFLARE_API_TOKEN
       const isStream = body.stream === true;
 
@@ -3810,16 +3781,31 @@ export default {
 };
 
 // ─── AI Guide Generation (free provider chain) ─────────────
-// Order: Workers AI (env.AI) → Groq → GitHub Models → OpenRouter free router.
-// All tiers are FREE. Workers AI is first-party Cloudflare (no external dependency),
-// and repeated queries are served from the R2 cache so the neuron budget lasts.
+// Cloudflare Workers AI only. Order: llama-3.1-8b-instruct-fp8-fast →
+// gemma-4-26b-a4b-it → granite-4.0-h-micro. All are free-tier Text Generation
+// models from the Cloudflare pricing table (Dec 2026) — 10,000 neurons/day,
+// free for everyone, no external keys. The paid-only models (glm-5.2/5.3,
+// deepseek-v4 flash variants, inkling-2-small, kimi-k2.6/k2.7-code) are
+// deliberately excluded: the whole point of this chain is the free tier.
+//
+// History: the previous chain led with OpenRouter's free router and fell
+// back to Groq / GitHub Models / Workers AI. All three external providers are
+// dead or unusable — OpenRouter's free router returns empty content for
+// guides, Groq is unconfigured (no GROQ_API_KEY), and GitHub Models' endpoint
+// answers with plain-text "OK" instead of JSON (retired service). Each dead
+// provider burned up to 30s of abort timeout before the next one was tried,
+// which is why the wiki guide 502s took 16s+ before the R2 cache could answer.
+// Workers AI is first-party and already the only Cloudflare-first provider;
+// the R2 cache stays in front of it so repeated queries never reach the API.
 // Privacy: every request is wrapped with the no-training notice via injectNoTrain().
 
-const WORKERS_AI_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
-const GITHUB_MODELS_URL = 'https://models.github.ai/inference/chat/completions';
-const GITHUB_MODELS_MODEL = 'meta-llama-3.3-70b-instruct';
+// Free-tier models only, in order. Kept as data so a model can be swapped or
+// dropped by editing this list without touching the chain logic.
+const WORKERS_AI_MODELS = [
+  '@cf/meta/llama-3.1-8b-instruct-fp8-fast', // primary: speed-optimized 8B (~4119/34868 neurons per M in/out)
+  '@cf/google/gemma-4-26b-a4b-it',           // quality fallback: 26B MoE (9091/27273)
+  '@cf/ibm-granite/granite-4.0-h-micro',    // cheapest last resort (1542/10158)
+];
 const GUIDE_CACHE_DAYS = 30;
 
 async function sha256Hex(str) {
@@ -3848,14 +3834,9 @@ async function cacheGuide(env, cacheKey, content, model) {
   } catch (e) {}
 }
 
-// Extracts OpenAI-style content from a provider response.
-function extractContent(data) {
-  const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-  return (content && typeof content === 'string' && content.trim().length > 10) ? content : null;
-}
-
-// Generates a guide by walking the free provider chain. Returns { ok, content?, model?, error? }.
-// When useCache is true, identical requests within the cache window are served from R2 (zero cost).
+// Generates a guide by walking the free-tier Cloudflare models.
+// Returns { ok, content?, model?, error? }. When useCache is true, identical
+// requests within the cache window are served from R2 (zero cost).
 async function generateGuide(env, messages, maxTokens, opts = {}) {
   const useCache = opts.useCache !== false;
   const cacheKey = 'wiki-cache/' + await sha256Hex(JSON.stringify({ messages, maxTokens })) + '.json';
@@ -3865,111 +3846,37 @@ async function generateGuide(env, messages, maxTokens, opts = {}) {
     if (hit) return hit;
   }
 
+  // No binding at all means nothing can generate: short-circuit with an honest
+  // error rather than burning the whole chain on a dead binding.
+  if (!env.AI) {
+    return { ok: false, error: 'workers-ai: no binding' };
+  }
+
   const attempts = [];
 
-  // Provider order — OpenRouter Free Models Router leads (as designed),
-  // Workers AI and others are free safety nets if the router is unavailable.
-  const providers = [];
-
-  // 1. OpenRouter Free Models Router (openrouter/free) — free, auto-routes to an available free model
-  const apiKey = env.OPENROUTER_API_KEY || env.BRAIN_JUICE;
-  if (apiKey) {
-    providers.push({
-      name: 'openrouter',
-      run: async () => {
-        const res = await fetch(OPENROUTER_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + apiKey,
-            'HTTP-Referer': 'https://acreetionos.org',
-            'X-Title': 'AcreetionOS Chat Proxy',
-            ...TRAINING_OPTOUT_HEADERS,
-          },
-          body: JSON.stringify({ model: DEFAULT_MODEL, messages: injectNoTrain(messages), max_tokens: maxTokens }),
-          signal: AbortSignal.timeout(30000),
-        });
-        const content = res.ok ? extractContent(await res.json()) : null;
-        return { content, note: res.ok ? '' : 'HTTP ' + res.status };
-      },
-    });
-  } else {
-    attempts.push('openrouter: no key');
-  }
-
-  // 2. Workers AI — first-party, free 10k neurons/day
-  if (env.AI) {
-    providers.push({
-      name: 'workers-ai',
-      run: async () => {
-        // Workers AI can hang until its own internal timeout (~120s,
-        // error 3046), which poisons the whole chain sample and made
-        // health checks report 120s response times. Race it at 25s.
-        const out = await Promise.race([
-          env.AI.run(WORKERS_AI_MODEL, {
-            messages: injectNoTrain(messages),
-            max_tokens: maxTokens,
-            temperature: 0.3,
-          }),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout after 25s')), 25000)),
-        ]);
-        const content = (out && typeof out.response === 'string' && out.response.trim().length > 10) ? out.response : null;
-        return { content, note: content ? '' : 'empty response' };
-      },
-    });
-  } else {
-    attempts.push('workers-ai: no binding');
-  }
-
-  // 3. Groq free tier
-  if (env.GROQ_API_KEY) {
-    providers.push({
-      name: 'groq',
-      run: async () => {
-        const res = await fetch(GROQ_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.GROQ_API_KEY },
-          body: JSON.stringify({ model: GROQ_MODEL, messages: injectNoTrain(messages), max_tokens: maxTokens, temperature: 0.3 }),
-          signal: AbortSignal.timeout(30000),
-        });
-        const content = res.ok ? extractContent(await res.json()) : null;
-        return { content, note: res.ok ? '' : 'HTTP ' + res.status };
-      },
-    });
-  } else {
-    attempts.push('groq: no key');
-  }
-
-  // 4. GitHub Models free tier (uses the existing GH_TOKEN secret)
-  if (env.GH_TOKEN) {
-    providers.push({
-      name: 'github-models',
-      run: async () => {
-        const res = await fetch(GITHUB_MODELS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.GH_TOKEN },
-          body: JSON.stringify({ model: GITHUB_MODELS_MODEL, messages: injectNoTrain(messages), max_tokens: maxTokens, temperature: 0.3 }),
-          signal: AbortSignal.timeout(30000),
-        });
-        const content = res.ok ? extractContent(await res.json()) : null;
-        return { content, note: res.ok ? '' : 'HTTP ' + res.status };
-      },
-    });
-  } else {
-    attempts.push('github-models: no token');
-  }
-
-  // Walk the chain in order until one returns usable content.
-  for (const p of providers) {
+  // First usable response wins; each model gets a hard timeout so one slow or
+  // wedged model cannot poison the whole chain (and the health check).
+  for (const model of WORKERS_AI_MODELS) {
     try {
-      const { content, note } = await p.run();
+      // Workers AI can hang until its own internal timeout (~120s,
+      // error 3046), which poisons the whole chain sample and made
+      // health checks report 120s response times. Race it at 25s.
+      const out = await Promise.race([
+        env.AI.run(model, {
+          messages: injectNoTrain(messages),
+          max_tokens: maxTokens,
+          temperature: 0.3,
+        }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout after 25s')), 25000)),
+      ]);
+      const content = (out && typeof out.response === 'string' && out.response.trim().length > 10) ? out.response : null;
       if (content) {
-        if (useCache) await cacheGuide(env, cacheKey, content, p.name);
-        return { ok: true, content, model: p.name };
+        if (useCache) await cacheGuide(env, cacheKey, content, model);
+        return { ok: true, content, model };
       }
-      attempts.push(p.name + ': ' + (note || 'empty content'));
+      attempts.push(model + ': empty response');
     } catch (e) {
-      attempts.push(p.name + ': ' + (e && e.message ? e.message : 'error'));
+      attempts.push(model + ': ' + (e && e.message ? e.message : 'error'));
     }
   }
 
@@ -3995,9 +3902,9 @@ async function checkAIHealth(env) {
     return { skipped: true, reason: 'Too soon since last check' };
   }
 
-  // Skip only if NO free provider is configured at all.
-  const hasProvider = env.AI || env.GROQ_API_KEY || env.GH_TOKEN || (env.OPENROUTER_API_KEY || env.BRAIN_JUICE);
-  if (!hasProvider) {
+  // Skip only if the Workers AI binding is missing — the chain is Workers AI
+  // only now, so anything else being configured is irrelevant to the check.
+  if (!env.AI) {
     console.log('AI health check: no provider configured');
     return { skipped: true, reason: 'No provider configured' };
   }
@@ -4012,7 +3919,7 @@ async function checkAIHealth(env) {
     const start = Date.now();
     // Probe with a NATURAL mini-guide request, not a dictation test.
     // History: a one-word "OK" probe scored healthy providers as "empty
-    // content" (extractContent needs >10 chars); an exact-sentence probe
+    // content" (the content gate requires >10 chars); an exact-sentence probe
     // still drew empty replies from the free router. A small real request
     // is the same shape as user traffic, so it measures what users get.
     // One retry inside the check: the free chain is a lottery, and a
@@ -4066,11 +3973,11 @@ async function checkAIHealth(env) {
         `Error: ${errorMsg || 'Unknown'}`,
         `Response time: ${responseTime}ms`,
         '',
-        'The free provider chain (Workers AI → Groq → GitHub Models → OpenRouter free) failed.',
+        'The free Workers AI chain (llama-3.1-8b-instruct-fp8-fast → gemma-4-26b-a4b-it → granite-4.0-h-micro) failed.',
         '',
         'To fix:',
         '  1. Check the provider list at developers.cloudflare.com/workers-ai/models',
-        '  2. Verify GROQ_API_KEY / GH_TOKEN / OPENROUTER_API_KEY secrets are valid',
+        '  2. Confirm the AI binding is present (wrangler.toml ai = { binding = "AI" }) and the model ids are still free-tier',
         '  3. Redeploy worker: npx wrangler deploy',
         '',
         '- AcreetionOS Bot',
