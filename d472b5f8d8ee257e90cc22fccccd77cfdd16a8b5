@@ -1,0 +1,11 @@
+Why: the 2026-12-25 AI health check fired because every provider in the chain was broken at once. OpenRouter's free router returns empty content for guides; @cf/meta/llama-3.1-8b-instruct-fp8 was deprecated by Cloudflare on 2026-11-20 (hard error 5028); Groq has no key configured (GROQ_API_KEY is optional in deploy-worker.yml and was never set); and GitHub Models' endpoint answers with plain-text "OK" instead of JSON (retired service). Each dead provider burned up to 30s of abort timeout before the next was tried, so the wiki guide endpoint returned 502 after ~16s — the R2 cache could answer instantly, but only once a guide was cached.
+
+This change keeps the architecture intact and just swaps in live models:
+- Cloudflare Workers AI free-tier models only (10,000 neurons/day, free for everyone, no external keys): llama-3.1-8b-instruct-fp8-fast (primary) → gemma-4-26b-a4b-it (fallback, 26B MoE) → granite-4.0-h-micro (cheapest last resort).
+- Paid-only Cloudflare models (glm-5.2/5.3, deepseek-v4 flash variants, inkling-2-small, kimi-k2.6/k2.7-code) are deliberately excluded — the point is the free tier.
+- Removed the dead constants (OPENROUTER_URL, TRAINING_OPTOUT_HEADERS, FREE_MODELS whitelist, DEFAULT_MODEL) and the fetch-based providers that used them.
+- Health-check alert text and fix steps now name the new chain and the binding check.
+- User-facing copy (wiki, newsletter, FAQ, AI assistant privacy notice) updated to say Cloudflare Workers AI instead of the dead chain.
+- GH_TOKEN stays (changelog still uses it); GROQ_API_KEY and OPENROUTER_API_KEY are no longer read but left deployed untouched.
+
+Verified: node --check on index.js passes; real /api/chat code path via a mocked AI binding returns 200 with @cf/meta/llama-3.1-8b-instruct-fp8-fast as the model; with a failing mock all three free-tier models are tried in order and the chain 502s honestly with the per-model errors. R2 cache, rate limiting and admin budget logic unchanged. NOT deployed — PR awaits Natalie's review.
