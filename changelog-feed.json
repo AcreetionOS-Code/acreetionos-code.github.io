@@ -1,6 +1,56 @@
 {
  "entries": [
   {
+   "sha": "8e123101a08d",
+   "repo": "acreetionos-cinnamon",
+   "message": "placesManager.js: Pass a callback when ejecting or unmounting",
+   "date": "2026-12-24",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/8e123101a08df2dffbc07ecc3503d09f8836f46f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "686342799ae0",
+   "repo": "acreetionos-muffin",
+   "message": "meta-wayland-layer-shell.c: Focus on-demand surfaces when they map",
+   "date": "2026-12-24",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/686342799ae0a04491a5e50092e2bd47684c4bdf",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "287b895a1a5a",
+   "repo": "acreetionos-muffin",
+   "message": "meta-wayland-layer-shell.c: Use the namespace as the window class",
+   "date": "2026-12-24",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/287b895a1a5a4f0efe10d7f405d682d430f45947",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "bc8b5d137f46",
+   "repo": "acreetionos-code.github.io",
+   "message": "security.html: replace the meta-refresh stub with a real vulnerability disclosure policy (#746)",
+   "date": "2026-12-24",
+   "author": "natalie",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/bc8b5d137f46b646bf11c32ede301cac7a4b2bb9",
+   "category": "security",
+   "source": "GitHub"
+  },
+  {
+   "sha": "0e517b6e0d02",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-24",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/0e517b6e0d02a9e79605e10d6c13d663b7e46e5a",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "224edef4ab54",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -61,6 +111,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "47adc78b1c0a",
+   "repo": "acreetionos-muffin",
+   "message": "debian/control: Depend on xwayland",
+   "date": "2026-12-23",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "aa52b11d5bd5",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -107,36 +167,6 @@
    "date": "2026-12-23",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/6d64cf5f0336ef117dc76312715c47bd41d6c57c",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c8d9dd787f02",
-   "repo": "acreetionos-code.github.io",
-   "message": "feat(feed): regenerate changelog-feed.json + community-stats.json every 6h via Actions",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c8d9dd787f02d8f81fe7a344921943aacf4d1327",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ba0504575f3a",
-   "repo": "acreetionos-code.github.io",
-   "message": "feat(feed): add GitHub Actions changelog feed regenerator mirroring Worker handleChangelog",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ba0504575f3a6302aff02ce2fc0715debf51d68c",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "368411a5593b",
-   "repo": "acreetionos-code.github.io",
-   "message": "agent-readiness: /api/changelog fixed (GitHub API + feed fallback, clean 502), listed in catalog again",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/368411a5593bf6b62d9c3f391c28cd82bf6b1871",
    "category": "system",
    "source": "GitHub"
   },
@@ -197,6 +227,16 @@
    "date": "2026-12-23",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "625dc8337336",
+   "repo": "acreetionos-muffin",
+   "message": "meta-window-wayland.c: Clear the surface pointer on unmanage",
+   "date": "2026-12-22",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/625dc8337336a017e4339dcf160c33d2cd3bbb0e",
    "category": "system",
    "source": "GitHub"
   },
@@ -311,6 +351,26 @@
    "source": "GitHub"
   },
   {
+   "sha": "9a2e40803cd5",
+   "repo": "acreetionos-muffin",
+   "message": "meta-monitor-manager-xrandr.c: Don't miss hotplugs during a config change",
+   "date": "2026-12-21",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/9a2e40803cd55c3190af0a6ead632fa8859caf6d",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "2df58d4febfc",
+   "repo": "acreetionos-muffin",
+   "message": "meta-wayland-input-popup-surface.c: Reposition popup on every commit",
+   "date": "2026-12-21",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/2df58d4febfc6d12498d2698030c5c67abb063a2",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "ee550ab52da2",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-21-0005",
@@ -411,6 +471,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "9da20f268f4b",
+   "repo": "acreetionos-cinnamon",
+   "message": "cs_default.py: Don't 'apply' existing values when loading the view",
+   "date": "2026-12-19",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/9da20f268f4b72c822e7bbaf2317d065443d0bd6",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "4432043d66f1",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-19-0005",
@@ -427,6 +497,16 @@
    "date": "2026-12-19",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/068e35a33b07e44bc12d6fc0cfa0b7ac49b7d0b1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "0941abcaf6e4",
+   "repo": "acreetionos-muffin",
+   "message": "x11: Restore monitor size check (#932)",
+   "date": "2026-12-18",
+   "author": "Jeffrey Knockel",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/0941abcaf6e44fa7418608fce6cdfa0cdc529528",
    "category": "system",
    "source": "GitHub"
   },
@@ -481,6 +561,46 @@
    "source": "GitHub"
   },
   {
+   "sha": "fea4cc29dd28",
+   "repo": "acreetionos-cinnamon",
+   "message": "backgrounds: Don't drop slideshow rotations when connectors are renamed",
+   "date": "2026-12-16",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/fea4cc29dd283efbb124e4dd4b5b68c3d3b6fb3b",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d0864b177714",
+   "repo": "acreetionos-cinnamon",
+   "message": "cinnamon-looking-glass: Add window backend column to window list.",
+   "date": "2026-12-16",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/d0864b1777143734c9b4559c3227a1a97f429226",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a4421eed08b9",
+   "repo": "acreetionos-cinnamon",
+   "message": "workspace-switcher: Disconnect all signals when the applet is removed",
+   "date": "2026-12-16",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/a4421eed08b95834fc7a34b7101aabe1695e14e8",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "b97f3732c3fd",
+   "repo": "acreetionos-muffin",
+   "message": "window: Don't unstick a window when a transient changes workspace",
+   "date": "2026-12-16",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/b97f3732c3fd35646c79e1520b310f0759b93526",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "fa9996308027",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-16-0005",
@@ -517,6 +637,46 @@
    "date": "2026-12-15",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/2abdd9043d3378e6cd322d72d3de519ffeaff5d2",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a15ae2e46620",
+   "repo": "acreetionos-cinnamon",
+   "message": "6.8.7",
+   "date": "2026-12-14",
+   "author": "Clement Lefebvre",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/a15ae2e466208e57ff4f4d8f9ab6a84c9a9cbbad",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "479957e9a7a2",
+   "repo": "acreetionos-muffin",
+   "message": "6.8.9",
+   "date": "2026-12-14",
+   "author": "Clement Lefebvre",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/479957e9a7a2e6e13eb3a90fe75b4731d181acf2",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ab124865c61a",
+   "repo": "acreetionos-muffin",
+   "message": "main.c: Release logind session control before exiting",
+   "date": "2026-12-14",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/ab124865c61a6985d3f6a960034cae38f4bd6332",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4889124ed728",
+   "repo": "acreetionos-cinnamon",
+   "message": "endSessionDialog: Initialize the session manager proxy asynchronously",
+   "date": "2026-12-13",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/4889124ed7280713c2616e846dce695e330d1681",
    "category": "system",
    "source": "GitHub"
   },
@@ -657,6 +817,36 @@
    "date": "2026-12-11",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-blog/commit/b8a3a713096c3a079bc56b5d986e4143cecec9d2",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "27cb3f564d9b",
+   "repo": "acreetionos-cinnamon",
+   "message": "cinnamon-screenshot: Flatten alpha before saving as JPEG",
+   "date": "2026-12-11",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/27cb3f564d9b98f17ec00a06541f0a4469f04846",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "f1e4ff2f3417",
+   "repo": "acreetionos-cinnamon",
+   "message": "inhibit@cinnamon.org: Fix broken applet sync (#14222)",
+   "date": "2026-12-10",
+   "author": "Rick Calixte",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/f1e4ff2f34178613ad9e0aa12aef675c0c2637d6",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "9c633d3e73f6",
+   "repo": "acreetionos-cinnamon",
+   "message": "util.js: Use Gdm.goto_login_session_sync() instead gdmflexiserver",
+   "date": "2026-12-10",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/9c633d3e73f66c451a2463491054b8409449e519",
    "category": "system",
    "source": "GitHub"
   },
@@ -891,196 +1081,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "0e72e65b09d8",
-   "repo": "AcreetionOS-Mate",
-   "message": "ci: add bidirectional mirror workflow",
-   "date": "2026-08-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/0e72e65b09d847da6193eca2cd8e522472d8e894",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "3ccc3a91d63f",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "chore: re-trigger GitLab mirror (deploy key fix)",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/3ccc3a91d63f524ac8e752a773fa7c56e717cd09",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ddcd866eba12",
-   "repo": "AcreetionOS-Mate",
-   "message": "creating mate version future",
-   "date": "2026-07-18",
-   "author": "Darren Clift",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/ddcd866eba128dfd09063243801aae24edd2cfd0",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "6868e22517f0",
-   "repo": "AcreetionOS-Mate",
-   "message": "Initial commit",
-   "date": "2026-07-18",
-   "author": "Darren",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/6868e22517f08624a02564491bf7458296b7904d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a07a8956ca2c",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "ci: add welcome message for first-time contributors",
-   "date": "2026-07-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/a07a8956ca2c6f0dfaf969ead9e010cb7fc13f7b",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "6be5bd63ec87",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "ci: add stale issue/PR auto-management workflow",
-   "date": "2026-07-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/6be5bd63ec8701b0eb1fe9527495114739b86123",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "5298fbb8e968",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "ci: add Dependabot config for weekly dependency updates",
-   "date": "2026-07-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/5298fbb8e968c29e22b612934bcd48a627aee1b7",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "dcb72e58997d",
-   "repo": "AcreetionOS-Mate",
-   "message": "Removed the unnecessary security and monitoring scripts to reduce failure points",
-   "date": "2026-07-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/dcb72e58997d308d82ceee13f1f0b2a0d2c8220f",
-   "category": "security",
-   "source": "GitHub"
-  },
-  {
-   "sha": "977209b57834",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "ci: add GitHub \u2192 GitLab mirror workflow",
-   "date": "2026-07-16",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/977209b57834d9daacab4b42381a8a406679b63d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "bc738742eba5",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "Rewrite README: remove Alacritty copy/paste content, write original README, point wiki to acreetionos.org/wiki.conf",
-   "date": "2026-07-05",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/bc738742eba55f6c082cfcc858089aa39826e169",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "35d42cd12902",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "Update copyright to Natalie Spiva",
-   "date": "2026-06-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/35d42cd129022589f3d935ade7c5da35251404ab",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "fbcfec1f02af",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "Update copyright to Natalie Spiva",
-   "date": "2026-06-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/fbcfec1f02afc94fd06e00437d02e6ff7e370ef0",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "745888f99534",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "Change to MIT License (AcreetionOS project)",
-   "date": "2026-06-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/745888f995344deedbb13a60d42904c0bad7a1c5",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "2f86362ca585",
-   "repo": "AcreetionOS-Mate",
-   "message": "fix(ci): correct repo casing in monitor-upstream.yml",
-   "date": "2026-06-20",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/2f86362ca585e8527532c8ab31fe581ed273be3d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "2d0a3dc12bad",
-   "repo": "AcreetionOS-Mate",
-   "message": "Remove Cloudflare dependencies from connectivity checks",
-   "date": "2026-06-20",
-   "author": "Copilot",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/2d0a3dc12bad6dcb79b1bc1d76a63bd614556be1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "450ff2b632e1",
-   "repo": "AcreetionOS-Mate",
-   "message": "fix: set up build system for MATE edition",
-   "date": "2026-05-19",
-   "author": "Natalie",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/450ff2b632e1688f100819e5babd47a5f664531e",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a7ff026d4052",
-   "repo": "AcreetionOS-Mate",
-   "message": "fix: clean up build configuration and package management",
-   "date": "2026-05-18",
-   "author": "Natalie",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/a7ff026d405221ffad11643db4990d5ab7a3c8aa",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "f56c0d80f0e2",
-   "repo": "AcreetionOS-Mate",
-   "message": "fix(ci): handle inline comments in package list validation",
-   "date": "2026-05-05",
-   "author": "Natalie Spiva sprungles",
-   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Mate/commit/f56c0d80f0e288640a3baa885502c7eb0e9510fc",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "29140fda5039",
-   "repo": "acreetionos-code-acreetionos-terminal",
-   "message": "Add GitLab CI pipeline",
-   "date": "2026-05-03",
-   "author": "Natalie Spiva sprungles",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/29140fda50397d36188557e1f3fe48c9711e5c42",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "ce8262c85b50",
    "repo": "aiden",
    "message": "fix: update Rust version to 1.85, fix formatting, upgrade CI actions",
@@ -1172,5 +1172,5 @@
   }
  ],
  "count": 117,
- "updated": "2026-12-24T18:56:09.205626+00:00"
+ "updated": "2026-12-25T06:25:54.245795+00:00"
 }

@@ -258,8 +258,17 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-blog",
    "stars": 0,
    "forks": 0,
-   "issues": 3,
+   "issues": 4,
    "language": "Astro"
+  },
+  {
+   "name": "acreetionos-cinnamon",
+   "description": "A Linux desktop featuring a traditional layout, built from modern technology and introducing brand new innovative features. ",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon",
+   "stars": 0,
+   "forks": 0,
+   "issues": 3,
+   "language": null
   },
   {
    "name": "AcreetionOS-Cinnamon-Wayland",
@@ -575,6 +584,15 @@
    "forks": 0,
    "issues": 1,
    "language": "C"
+  },
+  {
+   "name": "acreetionos-muffin",
+   "description": "The window management library for the Cinnamon desktop (libmuffin) and its sample WM binary (muffin)",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin",
+   "stars": 0,
+   "forks": 0,
+   "issues": 4,
+   "language": null
   },
   {
    "name": "AcreetionOS-Netinstall",
@@ -3790,17 +3808,17 @@
   }
  ],
  "totals": {
-  "repos": 419,
+  "repos": 421,
   "stars": 7,
   "forks": 16,
-  "open_issues": 458,
+  "open_issues": 466,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
-   "repos": 110,
+   "repos": 112,
    "stars": 2,
-   "issues": 100
+   "issues": 108
   },
   "github-user:spivanatalie64": {
    "repos": 273,
@@ -3830,5 +3848,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-24T18:56:09.205626+00:00"
+ "updated": "2026-12-25T06:25:54.245795+00:00"
 }
