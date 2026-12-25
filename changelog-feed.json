@@ -1,32 +1,22 @@
 {
  "entries": [
   {
-   "sha": "8e123101a08d",
-   "repo": "acreetionos-cinnamon",
-   "message": "placesManager.js: Pass a callback when ejecting or unmounting",
-   "date": "2026-12-24",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/8e123101a08df2dffbc07ecc3503d09f8836f46f",
+   "sha": "ec94fbd245ad",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-25",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ec94fbd245ad5b58f3e4e0bcece55798629374c0",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "686342799ae0",
-   "repo": "acreetionos-muffin",
-   "message": "meta-wayland-layer-shell.c: Focus on-demand surfaces when they map",
-   "date": "2026-12-24",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/686342799ae0a04491a5e50092e2bd47684c4bdf",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "287b895a1a5a",
-   "repo": "acreetionos-muffin",
-   "message": "meta-wayland-layer-shell.c: Use the namespace as the window class",
-   "date": "2026-12-24",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/287b895a1a5a4f0efe10d7f405d682d430f45947",
+   "sha": "4fd014dcb3f3",
+   "repo": "acreetionos_website",
+   "message": "Daily newsletter 2026-12-25",
+   "date": "2026-12-25",
+   "author": "AcreetionOS Bot",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/4fd014dcb3f304baa4285cccb0a01054849be830",
    "category": "system",
    "source": "GitHub"
   },
@@ -71,6 +61,46 @@
    "source": "GitHub"
   },
   {
+   "sha": "8e123101a08d",
+   "repo": "acreetionos-cinnamon",
+   "message": "placesManager.js: Pass a callback when ejecting or unmounting",
+   "date": "2026-12-24",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/8e123101a08df2dffbc07ecc3503d09f8836f46f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "686342799ae0",
+   "repo": "acreetionos-muffin",
+   "message": "meta-wayland-layer-shell.c: Focus on-demand surfaces when they map",
+   "date": "2026-12-24",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/686342799ae0a04491a5e50092e2bd47684c4bdf",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "287b895a1a5a",
+   "repo": "acreetionos-muffin",
+   "message": "meta-wayland-layer-shell.c: Use the namespace as the window class",
+   "date": "2026-12-24",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/287b895a1a5a4f0efe10d7f405d682d430f45947",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "beb43d5797bd",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
+   "date": "2026-12-24",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/beb43d5797bd71f89a882179ba79d149d995f7aa",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "ce6f67f5eddd",
    "repo": "aiden",
    "message": "gitmount: autosave",
@@ -98,26 +128,6 @@
    "author": "Natalie",
    "url": "https://github.com/spivanatalie64/aiden/commit/470b42f168a016ed31f74af50691b381215f0c53",
    "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "beb43d5797bd",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
-   "date": "2026-12-24",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/beb43d5797bd71f89a882179ba79d149d995f7aa",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "47adc78b1c0a",
-   "repo": "acreetionos-muffin",
-   "message": "debian/control: Depend on xwayland",
-   "date": "2026-12-23",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
-   "category": "system",
    "source": "GitHub"
   },
   {
@@ -161,12 +171,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "6d64cf5f0336",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(worker): serve committed /changelog-feed.json and /community-stats.json via agent-readiness passthrough (were excluded and fell through to default text response)",
+   "sha": "47adc78b1c0a",
+   "repo": "acreetionos-muffin",
+   "message": "debian/control: Depend on xwayland",
    "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/6d64cf5f0336ef117dc76312715c47bd41d6c57c",
+   "author": "Michael Webster",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "58a73c61674b",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
    "category": "system",
    "source": "GitHub"
   },
@@ -207,16 +227,6 @@
    "date": "2026-12-23",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/spivanatalie64/fluorite/commit/ddc6dd8493b5cf4b770b6ed98a830de80d61d062",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "58a73c61674b",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
    "category": "system",
    "source": "GitHub"
   },
@@ -627,16 +637,6 @@
    "date": "2026-12-16",
    "author": "AcreetionOS Bot",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/7f03ca213a23b55e05dcdc6dc49d99aea9a096e1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "2abdd9043d33",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-15-0006",
-   "date": "2026-12-15",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/2abdd9043d3378e6cd322d72d3de519ffeaff5d2",
    "category": "system",
    "source": "GitHub"
   },
@@ -1172,5 +1172,5 @@
   }
  ],
  "count": 117,
- "updated": "2026-12-25T06:25:54.245795+00:00"
+ "updated": "2026-12-25T18:49:53.603650+00:00"
 }
