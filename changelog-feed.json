@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "sha": "173fb2dd05ff",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-26",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/173fb2dd05ff6be0645384db2f36cb73393bacae",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "15460614265b",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -207,16 +217,6 @@
    "date": "2026-12-23",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/aa52b11d5bd59107d0faa55ee687516dad31ca29",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "fe39e9a27668",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/fe39e9a2766862b82ca94f648eddd437453483ba",
    "category": "system",
    "source": "GitHub"
   },
@@ -1102,5 +1102,5 @@
   }
  ],
  "count": 110,
- "updated": "2026-12-26T13:26:17.332720+00:00"
+ "updated": "2026-12-26T22:02:25.908380+00:00"
 }
