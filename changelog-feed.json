@@ -1,6 +1,26 @@
 {
  "entries": [
   {
+   "sha": "15460614265b",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-26",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/15460614265b9a8db5c15c890c0868ab981fa872",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "898034556149",
+   "repo": "acreetionos_website",
+   "message": "Daily newsletter 2026-12-26",
+   "date": "2026-12-26",
+   "author": "AcreetionOS Bot",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/898034556149a7407fa6dee8d85c73e4db6e9c5f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "a5c80a259bd4",
    "repo": "vision-relay-mcp",
    "message": "Single backend: OpenRouter vision model only (drop OCR/local backends)",
@@ -201,16 +221,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "edaf277d38fe",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/edaf277d38fe47b708f37ff2087072a64d24d1e9",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "47adc78b1c0a",
    "repo": "acreetionos-muffin",
    "message": "debian/control: Depend on xwayland",
@@ -221,22 +231,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "4b10b32929b9",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "58a73c61674b",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
    "date": "2026-12-23",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4b10b32929b9",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
    "category": "system",
    "source": "GitHub"
   },
@@ -291,22 +301,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "3d349fbb75b8",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-22-0029",
-   "date": "2026-12-22",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/3d349fbb75b828e1176a8b3687891c19a0c10f93",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "0c332c7b9d04",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-22-0006",
    "date": "2026-12-22",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/0c332c7b9d04364f285c1f19be39be4f8372e7b5",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "3d349fbb75b8",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-22-0029",
+   "date": "2026-12-22",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/3d349fbb75b828e1176a8b3687891c19a0c10f93",
    "category": "system",
    "source": "GitHub"
   },
@@ -331,22 +341,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "88c4f7f27cf0",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-21-0036",
-   "date": "2026-12-21",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/88c4f7f27cf0ec3092d94e4afc347322b79ce133",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "ee550ab52da2",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-21-0005",
    "date": "2026-12-21",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/ee550ab52da2d4403c39282316add3c6aee80d30",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "88c4f7f27cf0",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-21-0036",
+   "date": "2026-12-21",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/88c4f7f27cf0ec3092d94e4afc347322b79ce133",
    "category": "system",
    "source": "GitHub"
   },
@@ -401,22 +411,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "2e7bc928e241",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-20-0029",
-   "date": "2026-12-20",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/2e7bc928e2416d7882b779120c7323029e1827b3",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "eb38ff0fb492",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-20-0005",
    "date": "2026-12-20",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/eb38ff0fb49200f020237fd5e2a264e4cf6c981a",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "2e7bc928e241",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-20-0029",
+   "date": "2026-12-20",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/2e7bc928e2416d7882b779120c7323029e1827b3",
    "category": "system",
    "source": "GitHub"
   },
@@ -431,22 +441,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "068e35a33b07",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-19-0027",
-   "date": "2026-12-19",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/068e35a33b07e44bc12d6fc0cfa0b7ac49b7d0b1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "4432043d66f1",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-19-0005",
    "date": "2026-12-19",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/4432043d66f1409661857e976a931ad0ef367ea4",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "068e35a33b07",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-19-0027",
+   "date": "2026-12-19",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/068e35a33b07e44bc12d6fc0cfa0b7ac49b7d0b1",
    "category": "system",
    "source": "GitHub"
   },
@@ -461,6 +471,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "a08321cda857",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-18-0005",
+   "date": "2026-12-18",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/a08321cda85730fe53964a715aa287a50bb9e41a",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "73f2d1ef0789",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-18-0029",
@@ -471,12 +491,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "a08321cda857",
+   "sha": "e6aae04dec33",
    "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-18-0005",
-   "date": "2026-12-18",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-17-0004",
+   "date": "2026-12-17",
    "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/a08321cda85730fe53964a715aa287a50bb9e41a",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/e6aae04dec337b38663eb5c7fedb0541d878e43a",
    "category": "system",
    "source": "GitHub"
   },
@@ -497,16 +517,6 @@
    "date": "2026-12-17",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/a595a82581565a211b21370ff5656e807d8f8ee1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "e6aae04dec33",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-17-0004",
-   "date": "2026-12-17",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/e6aae04dec337b38663eb5c7fedb0541d878e43a",
    "category": "system",
    "source": "GitHub"
   },
@@ -557,16 +567,6 @@
    "date": "2026-12-16",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/707fb49f5a68f5ca88ba7e1679dcc5dcb42e9ed7",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "fa9996308027",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-16-0005",
-   "date": "2026-12-16",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/fa9996308027cce83e76a97cffb3d81e23236b4c",
    "category": "system",
    "source": "GitHub"
   },
@@ -1102,5 +1102,5 @@
   }
  ],
  "count": 110,
- "updated": "2026-12-26T06:12:52.105903+00:00"
+ "updated": "2026-12-26T13:26:17.332720+00:00"
 }
