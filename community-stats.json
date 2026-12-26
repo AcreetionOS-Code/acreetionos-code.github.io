@@ -258,7 +258,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-blog",
    "stars": 0,
    "forks": 0,
-   "issues": 4,
+   "issues": 6,
    "language": "Astro"
   },
   {
@@ -393,7 +393,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 63,
+   "issues": 66,
    "language": "HTML"
   },
   {
@@ -1675,6 +1675,15 @@
    "language": "JavaScript"
   },
   {
+   "name": "cinnamon-desklet-sensors",
+   "description": "",
+   "url": "https://github.com/cobra3282000/cinnamon-desklet-sensors",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
    "name": "cinnamon-settings-configs",
    "description": "Mirror of the AcreetionOS GitLab repository.",
    "url": "https://github.com/spivanatalie64/cinnamon-settings-configs",
@@ -2814,7 +2823,7 @@
    "url": "https://github.com/spivanatalie64/natalie-harness",
    "stars": 0,
    "forks": 0,
-   "issues": 4,
+   "issues": 5,
    "language": null
   },
   {
@@ -3583,6 +3592,15 @@
    "language": "Python"
   },
   {
+   "name": "vision-relay-mcp",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/vision-relay-mcp",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
    "name": "Wallpapers",
    "description": "AcreetionOS Wallpapers",
    "url": "https://github.com/AcreetionOS-Code/Wallpapers",
@@ -3808,25 +3826,25 @@
   }
  ],
  "totals": {
-  "repos": 421,
+  "repos": 423,
   "stars": 7,
   "forks": 16,
-  "open_issues": 468,
+  "open_issues": 474,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
    "repos": 112,
    "stars": 2,
-   "issues": 110
+   "issues": 115
   },
   "github-user:spivanatalie64": {
-   "repos": 273,
+   "repos": 274,
    "stars": 3,
-   "issues": 352
+   "issues": 353
   },
   "github-user:cobra3282000": {
-   "repos": 36,
+   "repos": 37,
    "stars": 2,
    "issues": 6
   }
@@ -3848,5 +3866,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-25T18:49:53.603650+00:00"
+ "updated": "2026-12-26T06:12:52.105903+00:00"
 }

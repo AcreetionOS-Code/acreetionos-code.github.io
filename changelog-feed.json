@@ -1,6 +1,56 @@
 {
  "entries": [
   {
+   "sha": "a5c80a259bd4",
+   "repo": "vision-relay-mcp",
+   "message": "Single backend: OpenRouter vision model only (drop OCR/local backends)",
+   "date": "2026-12-26",
+   "author": "Natalie",
+   "url": "https://github.com/spivanatalie64/vision-relay-mcp/commit/a5c80a259bd4260738cfbf3696ce2071b0bc6cbe",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "e7d62120e31e",
+   "repo": "vision-relay-mcp",
+   "message": "Scrub personal references: generic comments and drop the HTTP-Referer header",
+   "date": "2026-12-26",
+   "author": "Natalie",
+   "url": "https://github.com/spivanatalie64/vision-relay-mcp/commit/e7d62120e31ecd4c4fe4c5cacbdf1a4c023443d8",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "f2d5194be5c4",
+   "repo": "vision-relay-mcp",
+   "message": "Initial commit: vision-relay MCP server with OCR, local vision, and OpenRouter backends",
+   "date": "2026-12-26",
+   "author": "Natalie",
+   "url": "https://github.com/spivanatalie64/vision-relay-mcp/commit/f2d5194be5c482ae936648e81d247ce63984967f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "b3a44784c906",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-26-0030",
+   "date": "2026-12-26",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/b3a44784c906b2e27b60b2d00adf7ae122c7b9f8",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a60129d90b10",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-25",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/a60129d90b10c501b6f55edde4b9b09173aca329",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "ec94fbd245ad",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -161,22 +211,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "e6c28e106395",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(feed): rebase before push in regen workflow (first run push rejected: remote moved during run)",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/e6c28e106395bb8833967ea74f1b4c93b9b9181f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "47adc78b1c0a",
    "repo": "acreetionos-muffin",
    "message": "debian/control: Depend on xwayland",
    "date": "2026-12-23",
    "author": "Michael Webster",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4b10b32929b9",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
    "category": "system",
    "source": "GitHub"
   },
@@ -231,32 +281,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "4b10b32929b9",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "625dc8337336",
    "repo": "acreetionos-muffin",
    "message": "meta-window-wayland.c: Clear the surface pointer on unmanage",
    "date": "2026-12-22",
    "author": "Michael Webster",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/625dc8337336a017e4339dcf160c33d2cd3bbb0e",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "0c332c7b9d04",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-22-0006",
-   "date": "2026-12-22",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/0c332c7b9d04364f285c1f19be39be4f8372e7b5",
    "category": "system",
    "source": "GitHub"
   },
@@ -271,93 +301,13 @@
    "source": "GitHub"
   },
   {
-   "sha": "731a9495a7f2",
-   "repo": "acreetion-fdroid-repo",
-   "message": "App list: regenerate root page from the repo index (gen-applist.py)",
+   "sha": "0c332c7b9d04",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-22-0006",
    "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/731a9495a7f2c897a2c91581e4ea30018b2012a4",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/0c332c7b9d04364f285c1f19be39be4f8372e7b5",
    "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ba69f3ebd3be",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Index: Launcher 1.26-generic + Acreetion Store 1.2; 37 packages total",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/ba69f3ebd3beef00f7efd95dd2a9e1b33c381edb",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "44c459e99c83",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Launcher 1.26-generic (28, 6cc207d) + Acreetion Store 1.2 (102, 141b87b): APKs and metadata",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/44c459e99c83b198eaa8f3573bbfda08e46ea6dd",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "9a49af890683",
-   "repo": "acreetion-fdroid-repo",
-   "message": "App list: regenerate root page from the repo index (gen-applist.py)",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/9a49af89068390fb2deba50634770457d47324af",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "88e2f096aafa",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Index: Acreetion Mobile apps 1.0 (9 apps, org.acreetionos.mobile.*); 36 packages total",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/88e2f096aafa71954283f89de0361d131b021b61",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "13d4c7e64d54",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Acreetion Mobile apps 1.0 (9 apps): Cloud, Photos, Music, Chat, Call, Find, Support, Guide, Account (org.acreetionos.mobile.*) -- GeckoView service apps, suite-signed",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/13d4c7e64d540388394b33aa7d15d9b9653dbf32",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4406ea0b66d7",
-   "repo": "acreetion-fdroid-repo",
-   "message": "App list: regenerate root page from the repo index (gen-applist.py)",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/4406ea0b66d75236c91e18a8ec34dad5f87913a9",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a94a76f94b01",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Index: Acreetion Camera 1.6 (versionCode 7); 1.1 (code 2) and 1.0 (code 1) kept listed at their own versioned URLs",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/a94a76f94b01a9160dafbde6948a1a27ff36064b",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "40fbf08a0ca0",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Acreetion Camera 1.6 (versionCode 7): current Pixel Camera layout with Open Camera depth -- unified mode carousel below the shutter, bottom Photo settings sheet, card-style Camera settings, Acreetion purple accent; built from source 5451109, suite-signed",
-   "date": "2026-12-22",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/40fbf08a0ca0c485a2db63c5d631b317e071c930",
-   "category": "desktop",
    "source": "GitHub"
   },
   {
@@ -381,22 +331,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "ee550ab52da2",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-21-0005",
-   "date": "2026-12-21",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/ee550ab52da2d4403c39282316add3c6aee80d30",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "88c4f7f27cf0",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-21-0036",
    "date": "2026-12-21",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/88c4f7f27cf0ec3092d94e4afc347322b79ce133",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ee550ab52da2",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-21-0005",
+   "date": "2026-12-21",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/ee550ab52da2d4403c39282316add3c6aee80d30",
    "category": "system",
    "source": "GitHub"
   },
@@ -451,16 +401,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "eb38ff0fb492",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-20-0005",
-   "date": "2026-12-20",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/eb38ff0fb49200f020237fd5e2a264e4cf6c981a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "2e7bc928e241",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-20-0029",
@@ -471,12 +411,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "cc834be5ef37",
-   "repo": "acreetion-fdroid-repo",
-   "message": "PUBLISHING: document Git LFS for launcher APKs over 100 MB",
+   "sha": "eb38ff0fb492",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-20-0005",
    "date": "2026-12-20",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/cc834be5ef37101536c50a27bd07d36573157daa",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/eb38ff0fb49200f020237fd5e2a264e4cf6c981a",
    "category": "system",
    "source": "GitHub"
   },
@@ -491,22 +431,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "4432043d66f1",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-19-0005",
-   "date": "2026-12-19",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/4432043d66f1409661857e976a931ad0ef367ea4",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "068e35a33b07",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-19-0027",
    "date": "2026-12-19",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/068e35a33b07e44bc12d6fc0cfa0b7ac49b7d0b1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4432043d66f1",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-19-0005",
+   "date": "2026-12-19",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/4432043d66f1409661857e976a931ad0ef367ea4",
    "category": "system",
    "source": "GitHub"
   },
@@ -521,16 +461,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "a08321cda857",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-18-0005",
-   "date": "2026-12-18",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/a08321cda85730fe53964a715aa287a50bb9e41a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "73f2d1ef0789",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-18-0029",
@@ -541,12 +471,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "e6aae04dec33",
+   "sha": "a08321cda857",
    "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-17-0004",
-   "date": "2026-12-17",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-18-0005",
+   "date": "2026-12-18",
    "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/e6aae04dec337b38663eb5c7fedb0541d878e43a",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/a08321cda85730fe53964a715aa287a50bb9e41a",
    "category": "system",
    "source": "GitHub"
   },
@@ -567,6 +497,16 @@
    "date": "2026-12-17",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/a595a82581565a211b21370ff5656e807d8f8ee1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "e6aae04dec33",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-17-0004",
+   "date": "2026-12-17",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/e6aae04dec337b38663eb5c7fedb0541d878e43a",
    "category": "system",
    "source": "GitHub"
   },
@@ -611,16 +551,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "fa9996308027",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-16-0005",
-   "date": "2026-12-16",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/fa9996308027cce83e76a97cffb3d81e23236b4c",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "707fb49f5a68",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-16-0813",
@@ -631,12 +561,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "7f03ca213a23",
-   "repo": "acreetionos-website",
-   "message": "Daily newsletter 2026-12-16",
+   "sha": "fa9996308027",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-16-0005",
    "date": "2026-12-16",
-   "author": "AcreetionOS Bot",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/7f03ca213a23b55e05dcdc6dc49d99aea9a096e1",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/fa9996308027cce83e76a97cffb3d81e23236b4c",
    "category": "system",
    "source": "GitHub"
   },
@@ -1171,6 +1101,6 @@
    "source": "GitHub"
   }
  ],
- "count": 117,
- "updated": "2026-12-25T18:49:53.603650+00:00"
+ "count": 110,
+ "updated": "2026-12-26T06:12:52.105903+00:00"
 }
