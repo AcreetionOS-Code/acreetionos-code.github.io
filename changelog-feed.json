@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "sha": "4eeee0acc40c",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-27",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/4eeee0acc40c71901d1488ae20259b4d1df0150d",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "a6cc8150decc",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -141,16 +151,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "736dd15061f8",
-   "repo": "acreetionos-code.github.io",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-24-0400",
-   "date": "2026-12-24",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/736dd15061f89e4ef4d16d2a3b034a7cce9fc9e8",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "8e123101a08d",
    "repo": "acreetionos-cinnamon",
    "message": "placesManager.js: Pass a callback when ejecting or unmounting",
@@ -231,26 +231,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "58a73c61674b",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4b10b32929b9",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "4fa33f5a78fd",
    "repo": "fluorite",
    "message": "OBS packaging: extract and apply patch tarball with CRLF handling (#9)",
@@ -287,6 +267,26 @@
    "date": "2026-12-23",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/spivanatalie64/fluorite/commit/ddc6dd8493b5cf4b770b6ed98a830de80d61d062",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "58a73c61674b",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4b10b32929b9",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
    "category": "system",
    "source": "GitHub"
   },
@@ -1102,5 +1102,5 @@
   }
  ],
  "count": 110,
- "updated": "2026-12-26T22:03:20.941878+00:00"
+ "updated": "2026-12-27T05:59:36.425078+00:00"
 }
