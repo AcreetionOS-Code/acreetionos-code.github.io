@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "sha": "a6cc8150decc",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-26",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/a6cc8150decc8cd764849501eef9d6d30af9c06a",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "173fb2dd05ff",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -211,42 +221,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "aa52b11d5bd5",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/aa52b11d5bd59107d0faa55ee687516dad31ca29",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "47adc78b1c0a",
    "repo": "acreetionos-muffin",
    "message": "debian/control: Depend on xwayland",
    "date": "2026-12-23",
    "author": "Michael Webster",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "58a73c61674b",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4b10b32929b9",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
    "category": "system",
    "source": "GitHub"
   },
@@ -287,6 +267,26 @@
    "date": "2026-12-23",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/spivanatalie64/fluorite/commit/ddc6dd8493b5cf4b770b6ed98a830de80d61d062",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "58a73c61674b",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4b10b32929b9",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
    "category": "system",
    "source": "GitHub"
   },
@@ -1102,5 +1102,5 @@
   }
  ],
  "count": 110,
- "updated": "2026-12-26T22:02:25.908380+00:00"
+ "updated": "2026-12-27T05:59:17.913659+00:00"
 }
