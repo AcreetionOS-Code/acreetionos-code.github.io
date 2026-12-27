@@ -104,7 +104,7 @@ function wikitextToText(wikitext) {
   s = s.replace(/\[(https?:\/\/\S+)\]/g, "$1");
   s = s.replace(/^\s*={1,6}\s*(.*?)\s*={1,6}\s*$/gm, "$1");
   s = s.replace(/'''?/g, "");
-  s = s.replace(/<\/?[a-zA-Z][^>]*>/g, "");
+  s = s.replace(/[<>]/g, "");
   s = s.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n");
   return s.trim();
 }
