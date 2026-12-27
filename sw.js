@@ -76,31 +76,44 @@ self.addEventListener("fetch", function (t) {
         .then(function (s) {
           if (s && s.status === 200) {
             const h = s.clone();
-            caches.open(CACHE_NAME).then(function (a) { a.put(r, h); });
+            caches.open(CACHE_NAME).then(function (a) { a.put(r, h); }).catch(function () {});
           }
           return s;
         })
         .catch(function () {
           // Offline / network failure: serve cached copy and disclose it.
+          // Never resolve to undefined -- respondWith() rejects that, and
+          // Firefox shows the generic "ServiceWorker encountered an
+          // unexpected error" line instead of the real network failure.
           notifyServedFromCache(r);
-          return caches.match(r);
+          return caches.match(r).then(function (c) { return c || Response.error(); });
         })
     );
     return;
   }
 
   // Other static assets -> cache-first, then network (fill cache).
+  // Both the cache lookup and the network fetch can reject (quota/private
+  // mode, offline, origin 404); catching here keeps respondWith() from
+  // rejecting, which is what produced the "unexpected error" console line
+  // on ai-assistant.css (2026-12-27, #754).
   t.respondWith(
-    caches.match(r).then(function (s) {
-      if (s) return s;
-      return fetch(r).then(function (h) {
-        if (h && h.status === 200) {
-          const a = h.clone();
-          caches.open(CACHE_NAME).then(function (l) { l.put(r, a); });
-        }
-        return h;
-      });
-    })
+    caches.match(r)
+      .then(function (s) {
+        if (s) return s;
+        return fetch(r)
+          .then(function (h) {
+            if (h && h.status === 200) {
+              const a = h.clone();
+              caches.open(CACHE_NAME).then(function (l) { l.put(r, a); }).catch(function () {});
+            }
+            return h;
+          })
+          .catch(function () { return Response.error(); });
+      })
+      .catch(function () {
+        return fetch(r).catch(function () { return Response.error(); });
+      })
   );
 });
 
