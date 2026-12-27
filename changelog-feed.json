@@ -1,12 +1,72 @@
 {
  "entries": [
   {
+   "sha": "95c7771ef9da",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-27",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/95c7771ef9dacf515c76593904cc29492b17a433",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "e33574b3c503",
+   "repo": "acreetionos-code.github.io",
+   "message": "Potential fix for pull request finding 'CodeQL / Incomplete multi-character sanitization'",
+   "date": "2026-12-27",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/e33574b3c50397bfd98b9670045bd41b3cfa1370",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "912c45c0dee9",
+   "repo": "acreetionos-code.github.io",
+   "message": "fix(wiki): render sanitized Arch Wiki fallback and fix raw-source toggle",
+   "date": "2026-12-27",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/912c45c0dee9d591094039962fa37f072fd52c73",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "4eeee0acc40c",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
    "date": "2026-12-27",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/4eeee0acc40c71901d1488ae20259b4d1df0150d",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "470b5a63c9aa",
+   "repo": "acreetionious",
+   "message": "ytdlp: move PyInstaller temp off tmpfs, group-kill and bound extraction children",
+   "date": "2026-12-27",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionious/commit/470b5a63c9aa79b70e7e1229f9916fee4edf8a38",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "2d9038a1297f",
+   "repo": "go-scrub-cli",
+   "message": "feat: add go-scrub-cli binary wrapping the go-scrub library for JSON log scrubbing",
+   "date": "2026-12-27",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/go-scrub-cli/commit/2d9038a1297f766549840acca88c27d69f02e277",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "811627cf2442",
+   "repo": "go-scrub-cli",
+   "message": "initial commit",
+   "date": "2026-12-27",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/go-scrub-cli/commit/811627cf24429ebaa6583aa060e392870ad6845c",
    "category": "system",
    "source": "GitHub"
   },
@@ -41,16 +101,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "898034556149",
-   "repo": "acreetionos_website",
-   "message": "Daily newsletter 2026-12-26",
-   "date": "2026-12-26",
-   "author": "AcreetionOS Bot",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/898034556149a7407fa6dee8d85c73e4db6e9c5f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "a5c80a259bd4",
    "repo": "vision-relay-mcp",
    "message": "Single backend: OpenRouter vision model only (drop OCR/local backends)",
@@ -77,6 +127,16 @@
    "date": "2026-12-26",
    "author": "Natalie",
    "url": "https://github.com/spivanatalie64/vision-relay-mcp/commit/f2d5194be5c482ae936648e81d247ce63984967f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "898034556149",
+   "repo": "acreetionos_website",
+   "message": "Daily newsletter 2026-12-26",
+   "date": "2026-12-26",
+   "author": "AcreetionOS Bot",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/898034556149a7407fa6dee8d85c73e4db6e9c5f",
    "category": "system",
    "source": "GitHub"
   },
@@ -111,42 +171,22 @@
    "source": "GitHub"
   },
   {
+   "sha": "f50d257e26cc",
+   "repo": "acreetionos-blog",
+   "message": "ci: remove pull_request_target from welcome workflow",
+   "date": "2026-12-25",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-blog/commit/f50d257e26cc69ab6f600e76914d3bdf9a627d1b",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "4fd014dcb3f3",
    "repo": "acreetionos_website",
    "message": "Daily newsletter 2026-12-25",
    "date": "2026-12-25",
    "author": "AcreetionOS Bot",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/4fd014dcb3f304baa4285cccb0a01054849be830",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "bc8b5d137f46",
-   "repo": "acreetionos-code.github.io",
-   "message": "security.html: replace the meta-refresh stub with a real vulnerability disclosure policy (#746)",
-   "date": "2026-12-24",
-   "author": "natalie",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/bc8b5d137f46b646bf11c32ede301cac7a4b2bb9",
-   "category": "security",
-   "source": "GitHub"
-  },
-  {
-   "sha": "0e517b6e0d02",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-24",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/0e517b6e0d02a9e79605e10d6c13d663b7e46e5a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "224edef4ab54",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-24",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/224edef4ab54d6de80951e7193a047dab169635e",
    "category": "system",
    "source": "GitHub"
   },
@@ -181,12 +221,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "beb43d5797bd",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
+   "sha": "f1f0abcd6f74",
+   "repo": "fluorite",
+   "message": "build: drop stale vpython3 .gn patch; use GNU patch for fuzz fallback",
    "date": "2026-12-24",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/beb43d5797bd71f89a882179ba79d149d995f7aa",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/f1f0abcd6f74750d026b02cd38dbdac2fb4b182b",
+   "category": "security",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d69ebc23d89d",
+   "repo": "fluorite",
+   "message": "ci: update GitHub Actions to Node 24 runtimes",
+   "date": "2026-12-24",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/d69ebc23d89dc10a119257189306ba0dad30886a",
    "category": "system",
    "source": "GitHub"
   },
@@ -221,52 +271,22 @@
    "source": "GitHub"
   },
   {
+   "sha": "beb43d5797bd",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
+   "date": "2026-12-24",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/beb43d5797bd71f89a882179ba79d149d995f7aa",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "47adc78b1c0a",
    "repo": "acreetionos-muffin",
    "message": "debian/control: Depend on xwayland",
    "date": "2026-12-23",
    "author": "Michael Webster",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4fa33f5a78fd",
-   "repo": "fluorite",
-   "message": "OBS packaging: extract and apply patch tarball with CRLF handling (#9)",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/fluorite/commit/4fa33f5a78fd487a894d2d0bed2b1fd8e5f060e1",
-   "category": "security",
-   "source": "GitHub"
-  },
-  {
-   "sha": "52eb29a73c92",
-   "repo": "fluorite",
-   "message": "OBS recipe: align version with build/RELEASE 158.0.8127.125 (#8)",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/fluorite/commit/52eb29a73c924611a3140c12bd1552c5be7d1fa0",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "1eaa58d1eabf",
-   "repo": "fluorite",
-   "message": "build-fluorite: free runner disk before heavy jobs; fix fetch refspec (#7)",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/fluorite/commit/1eaa58d1eabf19a7cef5ffbcf8b736494fc81d86",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ddc6dd8493b5",
-   "repo": "fluorite",
-   "message": "PR workflows: GITHUB_TOKEN fallback, contents:write, cache v4 (#6)",
-   "date": "2026-12-23",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/fluorite/commit/ddc6dd8493b5cf4b770b6ed98a830de80d61d062",
    "category": "system",
    "source": "GitHub"
   },
@@ -611,106 +631,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "7af8b3172dec",
-   "repo": "acreetionos-plasma",
-   "message": "build: make calamares.sh executable, drop bad -d8 flag, ship live pacman.conf",
-   "date": "2026-12-13",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/7af8b3172dec9ea9bbe8d3f9d87b508ba1f7b9be",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "b3e9aaf422b8",
-   "repo": "acreetionos-plasma",
-   "message": "build: set explicit Plasma session for SDDM autologin",
-   "date": "2026-12-13",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/b3e9aaf422b83ba6fce3e8a157db6c1d08ba2e3b",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ebdbb256766f",
-   "repo": "acreetionos-plasma",
-   "message": "build: autologin live session as root",
-   "date": "2026-12-13",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/ebdbb256766fe0a9e506a2948857a2e0fc3ed8b2",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ccb4885c69fb",
-   "repo": "acreetionos-plasma",
-   "message": "build: sync packages.conf with calamares-config repo",
-   "date": "2026-12-12",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/ccb4885c69fba6f6480090c58aa83cadfd93d46e",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4efeaec94ab1",
-   "repo": "acreetionos-plasma",
-   "message": "build: disable CheckSpace for bundled package install in chroot",
-   "date": "2026-12-12",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/4efeaec94ab1e797fcd8a26d51be2eb997f80e52",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "15ee6d643350",
-   "repo": "acreetionos-plasma",
-   "message": "build: allow unsigned bundled package install; ship pacman hooks dir",
-   "date": "2026-12-12",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/15ee6d643350b6aca2df607140379706598b7afd",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "bdde5f1f6230",
-   "repo": "acreetionos-plasma",
-   "message": "build: install acreetionos-calamares-config via bundled pacman -U",
-   "date": "2026-12-12",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/bdde5f1f6230eba95aba71c87c6ade1323326e62",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "32697f6a13b8",
-   "repo": "acreetionos-plasma",
-   "message": "build: install acreetionos-calamares-config in live env and target system",
-   "date": "2026-12-12",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/32697f6a13b8325dd5e24c27a19da2994b35d0d4",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "909d570d46fc",
-   "repo": "acreetionos-plasma",
-   "message": "build: install calamares-config + Plasma to target system",
-   "date": "2026-12-12",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/909d570d46fc3231aba1b64285ba6888d6b48907",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4cbad75e29cf",
-   "repo": "acreetionos-plasma",
-   "message": "build: add AcreetionOS Calamares config (KDE Plasma port)",
-   "date": "2026-12-12",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-plasma/commit/4cbad75e29cf461b776bc518c66ad29eb4b0c27f",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
    "sha": "b08cc3eddd23",
    "repo": "acreetionos-blog",
    "message": "chore: remove Mirror to GitLab workflow (GitLab shut down 2026-12-07)",
@@ -797,6 +717,56 @@
    "date": "2026-12-03",
    "author": "cobra3282000",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/658e90def9cae281eeea41000a0a232d174ebb4c",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "8ca81e912487",
+   "repo": "acreetionious",
+   "message": "Deploy: Riseup VPN egress for Acreetionious (netns + OpenVPN anonymous LEAP cert + microsocks SOCKS endpoint; unit wires ACREETIONIOUS_PROXY + Wants acreetionious-vpn)",
+   "date": "2026-12-03",
+   "author": "Acreetionious build",
+   "url": "https://github.com/spivanatalie64/acreetionious/commit/8ca81e9124878d6b790feef8d0d7efaf93967128",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "834f520a5867",
+   "repo": "acreetionious",
+   "message": "VPN proxy support: ACREETIONIOUS_PROXY routes all upstream traffic (Innertube, downloads, thumbnails, fallback) through one fail-closed proxy transport; yt-dlp tier gets --proxy from the same env",
+   "date": "2026-12-03",
+   "author": "Acreetionious build",
+   "url": "https://github.com/spivanatalie64/acreetionious/commit/834f520a586710bce58a2804bd22550304248946",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1a78cf9a8038",
+   "repo": "acreetionious",
+   "message": "Unit memory fix + PO docs/installer/harness",
+   "date": "2026-12-02",
+   "author": "Acreetionious build",
+   "url": "https://github.com/spivanatalie64/acreetionious/commit/1a78cf9a803832134c84a93edc2f9fe1f80c0fec",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ba6ecdfd944c",
+   "repo": "acreetionious",
+   "message": "yt-dlp tier: bgutil PO Token provider (script mode, Deno) integration",
+   "date": "2026-12-02",
+   "author": "Acreetionious build",
+   "url": "https://github.com/spivanatalie64/acreetionious/commit/ba6ecdfd944c113eb36a9b8571674bf9646c1854",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "2553e7dae39f",
+   "repo": "acreetionious",
+   "message": "Playback hardening: yt-dlp backstop, opaque token proxy, same-origin thumbs, per-request logging",
+   "date": "2026-12-02",
+   "author": "Acreetionious build",
+   "url": "https://github.com/spivanatalie64/acreetionious/commit/2553e7dae39f98b0d76cfa86c0d6833180500c4b",
    "category": "system",
    "source": "GitHub"
   },
@@ -971,16 +941,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "126f6b3324de",
-   "repo": "acreetionos-blog",
-   "message": "deploy: build for blog.acreetionos.org (set SITE for GitHub Pages)",
-   "date": "2026-11-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-blog/commit/126f6b3324de18a737b33317043affd2de8753ba",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
    "sha": "f882c2a7ce1e",
    "repo": "ovmf-stable",
    "message": "Add LTS release reminder workflow + tracking file, mirror docs",
@@ -997,16 +957,6 @@
    "date": "2026-10-14",
    "author": "Natalie Spiva",
    "url": "https://github.com/spivanatalie64/ovmf-stable/commit/bdf4bf6266587afc96a5f3126674843354c11a48",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "00b8fb9fa772",
-   "repo": "update_script",
-   "message": "Initial commit",
-   "date": "2026-08-26",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/update_script/commit/00b8fb9fa772716d52df5dfb69686587e285fab5",
    "category": "system",
    "source": "GitHub"
   },
@@ -1101,6 +1051,6 @@
    "source": "GitHub"
   }
  ],
- "count": 110,
- "updated": "2026-12-27T05:59:36.425078+00:00"
+ "count": 105,
+ "updated": "2026-12-27T13:37:46.510331+00:00"
 }
