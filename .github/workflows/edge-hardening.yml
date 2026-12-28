@@ -1,30 +1,21 @@
 name: Cloudflare Edge Hardening
 on:
   workflow_dispatch:
-    inputs:
-      paths:
-        description: "Space-separated URLs to purge"
-        default: "https://acreetionos.org/sw.js"
 permissions:
   contents: read
 jobs:
-  purge:
+  probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Discover zone and purge
+      - name: Probe token scopes
         env:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_TOKEN_GH: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
-          PATHS: ${{ inputs.paths }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import json, os, urllib.request, urllib.error
-
-          files = os.environ["PATHS"].split()
-          payload = json.dumps({"files": files}).encode()
           base = "https://api.cloudflare.com/client/v4"
-
           def call(method, path, tok, data=None):
               req = urllib.request.Request(base + path, data=data, method=method,
                   headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
@@ -33,15 +24,14 @@ jobs:
               except urllib.error.HTTPError as e:
                   try: return json.loads(e.read().decode())
                   except Exception: return {"http": e.code}
-
           for name in ("CF_API_TOKEN", "CF_TOKEN_GH"):
               tok = os.environ.get(name, "")
-              print(f"== {name} len={len(tok)} ==")
-              z = call("GET", "/zones?name=acreetionos.org", tok)
-              zones = [(x.get("id"), x.get("name"), x.get("status")) for x in (z.get("result") or [])]
-              print("  zones:", zones, "errors:", z.get("errors"))
-              for zid, _, _ in zones:
-                  if not zid: continue
-                  r = call("POST", f"/zones/{zid}/purge_cache", tok, payload)
-                  print(f"  purge {zid}: success={r.get('success')} errors={r.get('errors')}")
+              print(f"== {name} ==")
+              r = call("GET", "/user/tokens", tok)
+              print("  /user/tokens:", r.get("success"), [e.get("message") for e in (r.get("errors") or [])][:2], "count:", len(r.get("result") or []))
+              r = call("GET", "/user/tokens/permission_groups", tok)
+              names = [p.get("name") for p in (r.get("result") or [])]
+              print("  perm_groups:", r.get("success"), [e.get("message") for e in (r.get("errors") or [])][:2], "total:", len(names))
+              hits = [n for n in names if n and ("Cache" in n or "Purge" in n)]
+              print("  cache groups:", hits[:8])
           PY
