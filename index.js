@@ -3781,12 +3781,12 @@ export default {
 };
 
 // ─── AI Guide Generation (free provider chain) ─────────────
-// Cloudflare Workers AI only. Order: llama-3.1-8b-instruct-fp8-fast →
-// gemma-4-26b-a4b-it → granite-4.0-h-micro. All are free-tier Text Generation
-// models from the Cloudflare pricing table (Dec 2026) — 10,000 neurons/day,
-// free for everyone, no external keys. The paid-only models (glm-5.2/5.3,
-// deepseek-v4 flash variants, inkling-2-small, kimi-k2.6/k2.7-code) are
-// deliberately excluded: the whole point of this chain is the free tier.
+// Cloudflare Workers AI only. Order: llama-3.3-70b-instruct-fp8-fast →
+// llama-4-scout-17b-16e-instruct → granite-4.0-h-micro. All are free-tier Text
+// Generation models (10,000 neurons/day, free for everyone, no external keys).
+// The paid-only models (glm-5.3, deepseek-v4.1 flash variants,
+// inkling-2-small) are deliberately excluded: the whole point of this chain is
+// the free tier.
 //
 // History: the previous chain led with OpenRouter's free router and fell
 // back to Groq / GitHub Models / Workers AI. All three external providers are
@@ -3801,11 +3801,31 @@ export default {
 
 // Free-tier models only, in order. Kept as data so a model can be swapped or
 // dropped by editing this list without touching the chain logic.
+//
+// Every entry was measured against the LIVE catalog + Workers AI REST API on
+// 2026-12-27 with the real newsletter prompt (9 paragraphs, max_tokens 4096):
+//   70b fp8-fast  — 17s, ~208 neurons, 3801 chars, finish=stop  → primary
+//   llama-4-scout — 19s,  ~81 neurons, 2325 chars, finish=stop  → faster/cheaper
+//   granite-micro — 23s,  ~11 neurons, 4483 chars, finish=stop  → last resort
+// Dropped after measuring, so nobody re-adds them on paper specs alone:
+//   llama-3.1-8b-instruct-fp8-fast — delisted from the catalog (only
+//     llama-guard-3-8b matches "llama-3.1" now); was the reason the chain was
+//     still dead after the first swap
+//   gemma-4-26b-a4b-it — reasoning model: 32s, empty content, finish_reason
+//     =length at 512 tokens (it spends the whole budget on reasoning)
+//   gpt-oss-120b — 38s, over the chain timeout; qwen3.8-27b — 54s, 737 neurons
 const WORKERS_AI_MODELS = [
-  '@cf/meta/llama-3.1-8b-instruct-fp8-fast', // primary: speed-optimized 8B (~4119/34868 neurons per M in/out)
-  '@cf/google/gemma-4-26b-a4b-it',           // quality fallback: 26B MoE (9091/27273)
-  '@cf/ibm-granite/granite-4.0-h-micro',    // cheapest last resort (1542/10158)
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',      // primary: 70B, best text of the free tier
+  '@cf/meta/llama-4-scout-17b-16e-instruct',       // fallback: 17B MoE, ~2.5x cheaper per run
+  '@cf/ibm-granite/granite-4.0-h-micro',           // last resort: tiny, ~11 neurons for a full newsletter
 ];
+
+// How long one model may run before the chain moves on. 25s clipped real
+// generated responses (the 4096-token newsletter measured 17-23s on every
+// model in the list above, so the old race had no margin at all). Still well
+// below the binding's own ~120s hang (error 3046) which this race exists to
+// bound.
+const WORKERS_AI_TIMEOUT_MS = 45000;
 const GUIDE_CACHE_DAYS = 30;
 
 async function sha256Hex(str) {
@@ -3834,6 +3854,22 @@ async function cacheGuide(env, cacheKey, content, model) {
   } catch (e) {}
 }
 
+// Workers AI answers in two shapes: the legacy {response:"..."} and the OpenAI
+// chat shape {choices:[{message:{content}}]}. The 70B model fills both, but
+// the REST API shows other models fill only one — read whichever has text
+// rather than failing a model over response shape.
+function aiContent(out) {
+  if (!out) return null;
+  const candidates = [
+    out.response,
+    out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content,
+  ];
+  for (const c of candidates) {
+    if (typeof c === 'string' && c.trim().length > 10) return c;
+  }
+  return null;
+}
+
 // Generates a guide by walking the free-tier Cloudflare models.
 // Returns { ok, content?, model?, error? }. When useCache is true, identical
 // requests within the cache window are served from R2 (zero cost).
@@ -3860,16 +3896,20 @@ async function generateGuide(env, messages, maxTokens, opts = {}) {
     try {
       // Workers AI can hang until its own internal timeout (~120s,
       // error 3046), which poisons the whole chain sample and made
-      // health checks report 120s response times. Race it at 25s.
+      // health checks report 120s response times. Race it at
+      // WORKERS_AI_TIMEOUT_MS.
       const out = await Promise.race([
         env.AI.run(model, {
           messages: injectNoTrain(messages),
           max_tokens: maxTokens,
           temperature: 0.3,
         }),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout after 25s')), 25000)),
+        new Promise((_, reject) => setTimeout(
+          () => reject(new Error('timeout after ' + (WORKERS_AI_TIMEOUT_MS / 1000) + 's')),
+          WORKERS_AI_TIMEOUT_MS
+        )),
       ]);
-      const content = (out && typeof out.response === 'string' && out.response.trim().length > 10) ? out.response : null;
+      const content = aiContent(out);
       if (content) {
         if (useCache) await cacheGuide(env, cacheKey, content, model);
         return { ok: true, content, model };
@@ -3973,7 +4013,9 @@ async function checkAIHealth(env) {
         `Error: ${errorMsg || 'Unknown'}`,
         `Response time: ${responseTime}ms`,
         '',
-        'The free Workers AI chain (llama-3.1-8b-instruct-fp8-fast → gemma-4-26b-a4b-it → granite-4.0-h-micro) failed.',
+        // Derived from WORKERS_AI_MODELS so this alert cannot go stale the next
+        // time a model is retired (it named a delisted model for weeks).
+        `The free Workers AI chain (${WORKERS_AI_MODELS.map(m => m.split('/').pop()).join(' → ')}) failed.`,
         '',
         'To fix:',
         '  1. Check the provider list at developers.cloudflare.com/workers-ai/models',
