@@ -32,5 +32,8 @@ jobs:
       - name: Install Firefox for Playwright
         run: npx playwright install --with-deps firefox
 
+      - name: Run unit tests (worker fallback + sw fetch handlers)
+        run: npm run test:unit
+
       - name: Run tests
         run: npm test

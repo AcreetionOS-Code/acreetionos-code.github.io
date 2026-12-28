@@ -2997,6 +2997,13 @@ function acceptsMarkdownAr(accept) {
 //     (text/markdown), which GitHub Pages / raw would serve otherwise.
 // /api/* traffic never reaches this handler.
 const AR_RAW_BASE = 'https://raw.githubusercontent.com/AcreetionOS-Code/acreetionos-code.github.io/main';
+// Raw GitHub returned a false 404 to Workers egress for files that are
+// definitely in main (live 2026-12-27: /ai-assistant.css and
+// /roboto-latin-700-normal.woff2 404'd through this route while
+// raw.githubusercontent.com itself answered 200). jsDelivr mirrors the same
+// repo@main over Cloudflare, so retry only when raw fails — raw stays the
+// source of truth, and a genuinely missing path still 404s after both tries.
+const AR_FALLBACK_BASE = 'https://cdn.jsdelivr.net/gh/AcreetionOS-Code/acreetionos-code.github.io@main';
 const AR_LINK_HEADER = '</.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"';
 const AR_CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
 const AR_EXT_TYPES = {
@@ -3021,13 +3028,30 @@ const AR_EXT_TYPES = {
   '.meta4': 'application/metalink4+xml; charset=utf-8',
 };
 
+async function fetchAgentReadinessAr(repoPath) {
+  const headers = { 'User-Agent': 'acreetionos-worker agent-readiness' };
+  let lastFailure = null;
+  for (const base of [AR_RAW_BASE, AR_FALLBACK_BASE]) {
+    try {
+      const res = await fetch(base + repoPath, { headers });
+      if (res.ok) return res;
+      lastFailure = res;
+    } catch (e) {
+      if (!lastFailure) lastFailure = e;
+    }
+  }
+  // A non-ok Response is still useful (the caller serves the 404 page from
+  // its status); a thrown error means neither origin was reachable.
+  if (lastFailure instanceof Response) return lastFailure;
+  throw lastFailure || new Error('origin unavailable');
+}
+
 async function handleAgentReadinessAr(request, url) {
   let repoPath = url.pathname;
   if (repoPath === '/' || repoPath.endsWith('/')) repoPath += 'index.html';
-  const rawUrl = AR_RAW_BASE + repoPath;
   let rawRes;
   try {
-    rawRes = await fetch(rawUrl, { headers: { 'User-Agent': 'acreetionos-worker agent-readiness' } });
+    rawRes = await fetchAgentReadinessAr(repoPath);
   } catch (e) {
     return new Response('Origin unavailable', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }
@@ -3036,7 +3060,7 @@ async function handleAgentReadinessAr(request, url) {
   if (!rawRes.ok) {
     // Mirror GitHub Pages behaviour: serve the site 404 page with a 404.
     try {
-      const nf = await fetch(AR_RAW_BASE + '/404.html', { headers: { 'User-Agent': 'acreetionos-worker agent-readiness' } });
+      const nf = await fetchAgentReadinessAr('/404.html');
       if (nf.ok) {
         const html404 = await nf.text();
         return new Response(isHead ? null : html404, {
