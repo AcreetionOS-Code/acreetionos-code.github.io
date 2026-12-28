@@ -258,7 +258,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-blog",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
+   "issues": 1,
    "language": "Astro"
   },
   {
@@ -393,7 +393,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 66,
+   "issues": 67,
    "language": "HTML"
   },
   {
@@ -942,7 +942,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos_website",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
+   "issues": 1,
    "language": "HTML"
   },
   {
@@ -3856,7 +3856,7 @@
   "repos": 426,
   "stars": 7,
   "forks": 16,
-  "open_issues": 489,
+  "open_issues": 488,
   "members": 3
  },
  "per_source": {
@@ -3868,7 +3868,7 @@
   "github-user:spivanatalie64": {
    "repos": 276,
    "stars": 3,
-   "issues": 372
+   "issues": 371
   },
   "github-user:cobra3282000": {
    "repos": 37,
@@ -3893,5 +3893,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-28T06:56:32.948293+00:00"
+ "updated": "2026-12-28T22:42:17.377664+00:00"
 }
