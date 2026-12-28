@@ -186,7 +186,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos",
    "stars": 0,
    "forks": 0,
-   "issues": 16,
+   "issues": 15,
    "language": "Python"
   },
   {
@@ -258,7 +258,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-blog",
    "stars": 0,
    "forks": 0,
-   "issues": 4,
+   "issues": 2,
    "language": "Astro"
   },
   {
@@ -393,7 +393,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 69,
+   "issues": 66,
    "language": "HTML"
   },
   {
@@ -942,7 +942,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos_website",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
    "language": "HTML"
   },
   {
@@ -1032,7 +1032,7 @@
    "url": "https://github.com/spivanatalie64/aiden",
    "stars": 0,
    "forks": 0,
-   "issues": 3,
+   "issues": 6,
    "language": "HTML"
   },
   {
@@ -2022,7 +2022,7 @@
    "url": "https://github.com/spivanatalie64/fluoritide",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
+   "issues": 6,
    "language": "C++"
   },
   {
@@ -2153,11 +2153,20 @@
   },
   {
    "name": "hydrogenos",
+   "description": "HydrogenOS -- independent copy based on AcreetionOS (AcreetionOS-Code/acreetionos); see README for credit. Counterpart of spivanatalie64/hydrogenos.",
+   "url": "https://github.com/AcreetionOS-Code/hydrogenos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "hydrogenos",
    "description": "HydrogenOS -- independent copy based on AcreetionOS (AcreetionOS-Code/acreetionos); see README for credit.",
    "url": "https://github.com/spivanatalie64/hydrogenos",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
    "language": "Python"
   },
   {
@@ -3034,6 +3043,15 @@
    "language": "C"
   },
   {
+   "name": "page2pdf",
+   "description": "CLI that downloads an HTML page and writes a clean PDF of its content",
+   "url": "https://github.com/spivanatalie64/page2pdf",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": null
+  },
+  {
    "name": "pamac",
    "description": "Graphical Package Manager for Manjaro Linux with Alpm, AUR, Appstream, Flatpak and Snap support",
    "url": "https://github.com/spivanatalie64/pamac",
@@ -3835,22 +3853,22 @@
   }
  ],
  "totals": {
-  "repos": 424,
+  "repos": 426,
   "stars": 7,
   "forks": 16,
-  "open_issues": 482,
+  "open_issues": 489,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
-   "repos": 112,
+   "repos": 113,
    "stars": 2,
-   "issues": 117
+   "issues": 111
   },
   "github-user:spivanatalie64": {
-   "repos": 275,
+   "repos": 276,
    "stars": 3,
-   "issues": 359
+   "issues": 372
   },
   "github-user:cobra3282000": {
    "repos": 37,
@@ -3875,5 +3893,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-27T22:27:58.651826+00:00"
+ "updated": "2026-12-28T06:56:32.948293+00:00"
 }
