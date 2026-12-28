@@ -159,7 +159,7 @@
    "url": "https://github.com/spivanatalie64/acreetionious",
    "stars": 0,
    "forks": 0,
-   "issues": 9,
+   "issues": 10,
    "language": "Go"
   },
   {
@@ -186,7 +186,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos",
    "stars": 0,
    "forks": 0,
-   "issues": 13,
+   "issues": 16,
    "language": "Python"
   },
   {
@@ -258,8 +258,17 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-blog",
    "stars": 0,
    "forks": 0,
-   "issues": 3,
+   "issues": 4,
    "language": "Astro"
+  },
+  {
+   "name": "acreetionos-cinnamon",
+   "description": "A Linux desktop featuring a traditional layout, built from modern technology and introducing brand new innovative features. ",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon",
+   "stars": 0,
+   "forks": 0,
+   "issues": 3,
+   "language": null
   },
   {
    "name": "AcreetionOS-Cinnamon-Wayland",
@@ -330,7 +339,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-code",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 1,
    "language": null
   },
   {
@@ -384,7 +393,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 61,
+   "issues": 69,
    "language": "HTML"
   },
   {
@@ -577,6 +586,15 @@
    "language": "C"
   },
   {
+   "name": "acreetionos-muffin",
+   "description": "The window management library for the Cinnamon desktop (libmuffin) and its sample WM binary (muffin)",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin",
+   "stars": 0,
+   "forks": 0,
+   "issues": 4,
+   "language": null
+  },
+  {
    "name": "AcreetionOS-Netinstall",
    "description": "AcreetionOS-netinstall",
    "url": "https://github.com/cobra3282000/AcreetionOS-Netinstall",
@@ -636,7 +654,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-plasma",
    "stars": 0,
    "forks": 0,
-   "issues": 7,
+   "issues": 11,
    "language": "Shell"
   },
   {
@@ -1014,7 +1032,7 @@
    "url": "https://github.com/spivanatalie64/aiden",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 3,
    "language": "HTML"
   },
   {
@@ -1657,6 +1675,15 @@
    "language": "JavaScript"
   },
   {
+   "name": "cinnamon-desklet-sensors",
+   "description": "",
+   "url": "https://github.com/cobra3282000/cinnamon-desklet-sensors",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
    "name": "cinnamon-settings-configs",
    "description": "Mirror of the AcreetionOS GitLab repository.",
    "url": "https://github.com/spivanatalie64/cinnamon-settings-configs",
@@ -1986,7 +2013,7 @@
    "url": "https://github.com/spivanatalie64/fluorite",
    "stars": 1,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
    "language": "C++"
   },
   {
@@ -2087,6 +2114,15 @@
    "forks": 0,
    "issues": 8,
    "language": "C"
+  },
+  {
+   "name": "go-scrub-cli",
+   "description": "CLI wrapper for the go-scrub library (scrub sensitive fields from JSON before logging)",
+   "url": "https://github.com/spivanatalie64/go-scrub-cli",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "Go"
   },
   {
    "name": "google-chrome-aur",
@@ -2796,7 +2832,7 @@
    "url": "https://github.com/spivanatalie64/natalie-harness",
    "stars": 0,
    "forks": 0,
-   "issues": 4,
+   "issues": 5,
    "language": null
   },
   {
@@ -3565,6 +3601,15 @@
    "language": "Python"
   },
   {
+   "name": "vision-relay-mcp",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/vision-relay-mcp",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "Python"
+  },
+  {
    "name": "Wallpapers",
    "description": "AcreetionOS Wallpapers",
    "url": "https://github.com/AcreetionOS-Code/Wallpapers",
@@ -3790,25 +3835,25 @@
   }
  ],
  "totals": {
-  "repos": 419,
+  "repos": 424,
   "stars": 7,
   "forks": 16,
-  "open_issues": 447,
+  "open_issues": 482,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
-   "repos": 110,
+   "repos": 112,
    "stars": 2,
-   "issues": 98
+   "issues": 117
   },
   "github-user:spivanatalie64": {
-   "repos": 273,
+   "repos": 275,
    "stars": 3,
-   "issues": 343
+   "issues": 359
   },
   "github-user:cobra3282000": {
-   "repos": 36,
+   "repos": 37,
    "stars": 2,
    "issues": 6
   }
@@ -3830,5 +3875,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-24T06:23:21.284901+00:00"
+ "updated": "2026-12-27T22:27:58.651826+00:00"
 }

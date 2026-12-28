@@ -75,7 +75,18 @@ h1{font-family:var(--font-mono);font-size:1.5rem;color:var(--acreetion-text-brig
 .loading{text-align:center;padding:2rem;color:var(--acreetion-green);font-family:var(--font-mono);font-size:.9rem}
 .loading .spin{display:inline-block;width:24px;height:24px;border:2px solid var(--acreetion-box-border);border-top-color:var(--acreetion-green);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:.5rem}
 @keyframes spin{to{transform:rotate(360deg)}}
-#progress-area{margin-bottom:.5rem}#progress-steps{font-size:.85rem;line-height:2;color:var(--acreetion-text);margin-bottom:.5rem}#preview-area{font-size:.78rem;line-height:1.5;color:#888;margin-top:.5rem}#show-raw-btn{transition:all .15s}#show-raw-btn:hover{border-color:var(--acreetion-green)!important;color:var(--acreetion-green)!important}.page-footer{text-align:center;padding:2rem;margin-top:3rem;border-top:1px solid var(--acreetion-box-border);color:#999;font-size:.85rem}
+#progress-area{margin-bottom:.5rem}#progress-steps{font-size:.85rem;line-height:2;color:var(--acreetion-text);margin-bottom:.5rem}#preview-area{font-size:.78rem;line-height:1.5;color:#888;margin-top:.5rem}#show-raw-btn{transition:all .15s}#show-raw-btn:hover{border-color:var(--acreetion-green)!important;color:var(--acreetion-green)!important}
+.ai-content .wiki-fallback-notice{color:#f39c12;margin-bottom:1rem}
+.ai-content .wiki-fallback img{max-width:100%;height:auto;border-radius:6px}
+.ai-content .wiki-fallback h2,.ai-content .wiki-fallback h3,.ai-content .wiki-fallback h4{color:var(--acreetion-text-bright);font-family:var(--font-sans);border-bottom:none;padding-bottom:0;margin:1.25rem 0 .5rem;font-size:1.05rem}
+.ai-content .wiki-fallback ul,.ai-content .wiki-fallback ol{padding-left:1.5rem;margin-bottom:.75rem}
+.ai-content .wiki-fallback li{margin-bottom:.3rem}
+.ai-content .wiki-fallback table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:.75rem 0;font-size:.85rem}
+.ai-content .wiki-fallback th,.ai-content .wiki-fallback td{border:1px solid var(--acreetion-box-border);padding:.4rem .6rem;text-align:left;vertical-align:top}
+.ai-content .wiki-fallback pre{background:var(--acreetion-panel-bg);border:1px solid var(--acreetion-box-border);padding:1rem;border-radius:8px;overflow-x:auto;margin:.75rem 0;font-size:.85rem}
+#raw-source{margin-top:1.25rem}
+#raw-source-text{white-space:pre-wrap;word-break:break-word;background:var(--acreetion-panel-bg);border:1px solid var(--acreetion-box-border);padding:1rem;border-radius:8px;overflow:auto;max-height:300px;margin-top:0;font-family:var(--font-mono);font-size:.78rem;color:var(--acreetion-text)}
+.page-footer{text-align:center;padding:2rem;margin-top:3rem;border-top:1px solid var(--acreetion-box-border);color:#999;font-size:.85rem}
 .page-footer a{color:var(--acreetion-green);text-decoration:underline;text-underline-offset:3px}
 .page-footer a:hover{text-decoration:underline}
 
@@ -280,6 +291,9 @@ h1{font-family:var(--font-mono);font-size:1.5rem;color:var(--acreetion-text-brig
     </h2>
     <div id="modal-body" class="ai-content">
     </div>
+    <div id="raw-source" hidden>
+      <pre id="raw-source-text"></pre>
+    </div>
     <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--acreetion-box-border);display:flex;gap:.5rem;flex-wrap:wrap">
       <a id="modal-link" href="#" target="_blank" rel="noopener" style="display:inline-block;padding:.6rem 1.2rem;background:var(--acreetion-green);color:#000;border-radius:8px;font-weight:700;text-decoration:none;font-size:.85rem">
         View on Arch Wiki &rarr;
@@ -323,7 +337,7 @@ h1{font-family:var(--font-mono);font-size:1.5rem;color:var(--acreetion-text-brig
 </div>
 
 
-<script src="wiki-page.js?v=20260830" defer>
+<script src="wiki-page.js?v=20261227" defer>
 </script>
 <script src="footer.js?v=20260825" defer>
 </script>
