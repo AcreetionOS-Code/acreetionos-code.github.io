@@ -21,6 +21,15 @@ function notifyServedFromCache(request) {
   } catch (e) {}
 }
 
+// Network-only requests (API and non-GET) still fail when the network fails,
+// but respondWith() must resolve to Response.error() instead of rejecting --
+// a rejected respondWith() prints Firefox's generic "ServiceWorker
+// intercepted the request and encountered an unexpected error" line for what
+// is really just an ordinary offline error (#757).
+function networkOnly(request) {
+  return fetch(request).catch(function () { return Response.error(); });
+}
+
 self.addEventListener("install", function (t) {
   t.waitUntil(
     caches.open(CACHE_NAME).then(function (e) {
@@ -53,19 +62,19 @@ self.addEventListener("fetch", function (t) {
 
   // API POST -> always network.
   if (r.method === "POST" && e.pathname.startsWith("/api/")) {
-    t.respondWith(fetch(r.clone()));
+    t.respondWith(networkOnly(r.clone()));
     return;
   }
 
   // Non-GET -> always network.
   if (r.method !== "GET") {
-    t.respondWith(fetch(r));
+    t.respondWith(networkOnly(r));
     return;
   }
 
   // API GET -> always network (live data: news, stats, counter, etc.).
   if (e.pathname.startsWith("/api/")) {
-    t.respondWith(fetch(r));
+    t.respondWith(networkOnly(r));
     return;
   }
 

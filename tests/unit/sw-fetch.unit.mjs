@@ -42,10 +42,10 @@ function loadSw({ match, put, fetchImpl }) {
   return { handlers, messages };
 }
 
-function dispatch(handlers, url) {
+function dispatch(handlers, url, { method = 'GET' } = {}) {
   const request = {
     url: 'https://acreetionos.org' + url,
-    method: 'GET',
+    method,
     clientId: 'client-1',
     clone() { return request; },
   };
@@ -131,4 +131,57 @@ test('network-first html: offline with cached copy serves it and discloses it', 
   // vm-realm object vs host-realm object: compare fields, not prototypes.
   assert.equal(messages.length, 1);
   assert.equal(messages[0].type, 'SERVED_FROM_CACHE');
+});
+
+test('api GET: offline network failure resolves to Response.error()', async () => {
+  const { handlers } = loadSw({
+    fetchImpl: async () => { throw new Error('offline'); },
+  });
+
+  const res = await dispatch(handlers, '/api/counter');
+
+  assert.equal(res.type, 'error');
+  assert.equal(res.status, 0);
+});
+
+test('api GET: success passes the response through', async () => {
+  const { handlers } = loadSw({
+    fetchImpl: async () => okResponse('{"count":1}'),
+  });
+
+  const res = await dispatch(handlers, '/api/counter');
+
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), '{"count":1}');
+});
+
+test('api POST: offline network failure resolves to Response.error()', async () => {
+  let cloned = false;
+  const { handlers } = loadSw({
+    fetchImpl: async () => { throw new Error('offline'); },
+  });
+  // Track that the POST branch clones the request before handing it over.
+  const request = {
+    url: 'https://acreetionos.org/api/chat',
+    method: 'POST',
+    clientId: 'client-1',
+    clone() { cloned = true; return request; },
+  };
+  const res = await new Promise((resolve) => {
+    handlers.fetch({ request, respondWith(p) { resolve(p); } });
+  });
+
+  assert.equal(res.type, 'error');
+  assert.equal(cloned, true);
+});
+
+test('non-GET outside /api/: offline network failure resolves to Response.error()', async () => {
+  const { handlers } = loadSw({
+    fetchImpl: async () => { throw new Error('offline'); },
+  });
+
+  const res = await dispatch(handlers, '/contact', { method: 'PUT' });
+
+  assert.equal(res.type, 'error');
+  assert.equal(res.status, 0);
 });
