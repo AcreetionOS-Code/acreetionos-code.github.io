@@ -1,37 +1,38 @@
 name: Cloudflare Edge Hardening
+
+# GitHub Pages ignores `_headers`, so the live security headers (CSP etc.)
+# are set by scripts/cloudflare-edge-hardening.sh as Transform Rules at the
+# Cloudflare edge. Run this whenever the script changes, or manually after
+# editing header values.
+#
+# This job FAILED on all three runs on 2026-08-25. The script's Python blocks
+# used to read CF_EMAIL/CF_API_KEY unconditionally, but this workflow only
+# provides CF_API_TOKEN — so they raised KeyError and aborted. That is fixed;
+# both blocks now resolve auth the same way the bash path does. The script also
+# gained a Single Redirects step (the `_redirects` rules GitHub Pages ignores).
+#
+# `secrets.CLOUDFLARE_TOKEN_GITHUB` must be a token with these Zone scopes in
+# Edit, or the run fails again at the first API call:
+#   Zone Rulesets  (the PUTs below)
+#   Zone Settings  (purge_cache)
+# Confirm with:  wrangler whoami   /   check the token in the dashboard.
+
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/cloudflare-edge-hardening.sh'
+
 permissions:
   contents: read
+
 jobs:
-  probe:
+  harden:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe token scopes
+      - uses: actions/checkout@v4
+      - name: Apply edge rules
         env:
-          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_TOKEN_GH: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json, os, urllib.request, urllib.error
-          base = "https://api.cloudflare.com/client/v4"
-          def call(method, path, tok, data=None):
-              req = urllib.request.Request(base + path, data=data, method=method,
-                  headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
-              try:
-                  return json.load(urllib.request.urlopen(req, timeout=20))
-              except urllib.error.HTTPError as e:
-                  try: return json.loads(e.read().decode())
-                  except Exception: return {"http": e.code}
-          for name in ("CF_API_TOKEN", "CF_TOKEN_GH"):
-              tok = os.environ.get(name, "")
-              print(f"== {name} ==")
-              r = call("GET", "/user/tokens", tok)
-              print("  /user/tokens:", r.get("success"), [e.get("message") for e in (r.get("errors") or [])][:2], "count:", len(r.get("result") or []))
-              r = call("GET", "/user/tokens/permission_groups", tok)
-              names = [p.get("name") for p in (r.get("result") or [])]
-              print("  perm_groups:", r.get("success"), [e.get("message") for e in (r.get("errors") or [])][:2], "total:", len(names))
-              hits = [n for n in names if n and ("Cache" in n or "Purge" in n)]
-              print("  cache groups:", hits[:8])
-          PY
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
+        run: bash scripts/cloudflare-edge-hardening.sh
