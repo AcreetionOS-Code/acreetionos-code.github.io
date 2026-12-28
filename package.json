@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "test": "playwright test",
+    "test:unit": "node --test tests/unit/*.unit.mjs",
     "test:firefox": "playwright test --project=firefox",
     "test:ui": "playwright test --ui",
     "install:browsers": "playwright install firefox"

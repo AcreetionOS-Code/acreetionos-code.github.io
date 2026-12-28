@@ -76,7 +76,10 @@ self.addEventListener("fetch", function (t) {
         .then(function (s) {
           if (s && s.status === 200) {
             const h = s.clone();
-            caches.open(CACHE_NAME).then(function (a) { a.put(r, h); }).catch(function () {});
+            // Return the put promise so this .catch actually swallows a
+            // quota/private-mode rejection; without the return the rejection
+            // escapes as an unhandled promise rejection.
+            caches.open(CACHE_NAME).then(function (a) { return a.put(r, h); }).catch(function () {});
           }
           return s;
         })
@@ -85,8 +88,13 @@ self.addEventListener("fetch", function (t) {
           // Never resolve to undefined -- respondWith() rejects that, and
           // Firefox shows the generic "ServiceWorker encountered an
           // unexpected error" line instead of the real network failure.
-          notifyServedFromCache(r);
-          return caches.match(r).then(function (c) { return c || Response.error(); });
+          // Only disclose when there really is a cached copy; with no cache
+          // the page gets Response.error() (browser offline screen) and
+          // must not claim it is looking at a cached copy.
+          return caches.match(r).then(function (c) {
+            if (c) notifyServedFromCache(r);
+            return c || Response.error();
+          });
         })
     );
     return;
@@ -105,7 +113,8 @@ self.addEventListener("fetch", function (t) {
           .then(function (h) {
             if (h && h.status === 200) {
               const a = h.clone();
-              caches.open(CACHE_NAME).then(function (l) { l.put(r, a); }).catch(function () {});
+              // Same return-as-above: put rejections must not go unhandled.
+              caches.open(CACHE_NAME).then(function (l) { return l.put(r, a); }).catch(function () {});
             }
             return h;
           })
