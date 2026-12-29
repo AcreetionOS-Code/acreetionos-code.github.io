@@ -957,7 +957,10 @@ async function subscribeWithDoubleOptIn(request, env, list) {
       ? 'Confirm your AcreetionOS newsletter subscription'
       : 'Confirm your AcreetionOS hosting updates subscription';
     const queued = await enqueueMail(env, {
-      id: `${list}-confirm-${token}`,
+      // db-api caps mail-queue ids at 64 chars (#760). The token alone is 48
+      // hex, so "newsletter-confirm-"+token was 67 and the shim answered 400
+      // "id required" — keep the prefix short ("nl"=11, "hosting"=16, ≤64).
+      id: `${list === 'newsletter' ? 'nl' : 'hosting'}-confirm-${token}`,
       kind: 'confirm',
       toEmail: email,
       payload: { list, token, subject, body: confirmEmailBody(subject, confirmUrl, unsubscribeUrl) },

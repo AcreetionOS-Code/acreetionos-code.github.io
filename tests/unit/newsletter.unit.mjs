@@ -142,3 +142,51 @@ test('confirmed-only listing filters on confirmed_at instead of dropping every R
   const all = await listSubscribers(ENV, { list: 'newsletter' });
   assert.equal(all.length, 2);
 });
+
+test('subscribe enqueues a confirmation the db shim accepts (id <= 64 chars)', async (t) => {
+  // db-api.py: mail_queue_enqueue fails with 400 "id required" when id is not
+  // a string <= 64 chars. "newsletter-confirm-" + 48-hex token was 67, so the
+  // sqlite backend answered 400 and subscribe 500'd (#760).
+  const DB = 'https://db.test';
+  const mail = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    const method = (init.method || 'GET').toUpperCase();
+    const body = init.body ? JSON.parse(init.body) : null;
+    // Compare origin, not a string prefix — CodeQL flags URL substring checks.
+    if (url.origin !== DB) return new Response('unexpected url', { status: 500 });
+    if (url.pathname === '/subscribers' && method === 'GET') {
+      return Response.json({ subscribers: [] });
+    }
+    if (url.pathname === '/subscribers' && method === 'PUT') {
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/mail-queue' && method === 'POST') {
+      if (typeof body.id !== 'string' || body.id.length > 64) {
+        return Response.json({ error: 'id required' }, { status: 400 });
+      }
+      mail.push(body);
+      return Response.json({ ok: true, queued: true });
+    }
+    return new Response('not found', { status: 404 });
+  };
+  t.after(() => { globalThis.fetch = original; });
+
+  const res = await worker.fetch(
+    new Request('https://acreetionos.org/api/newsletter/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'new@example.com' }),
+    }),
+    { DB_BACKEND: 'sqlite', DB_API_BASE: DB, DB_API_TOKEN: 'db-token' },
+    { waitUntil() {} },
+  );
+  const json = await res.json();
+  assert.equal(res.status, 200, JSON.stringify(json));
+  assert.equal(json.pending, true);
+  assert.equal(mail.length, 1);
+  assert.ok(mail[0].id.length <= 64, `id too long: ${mail[0].id.length}`);
+  assert.equal(mail[0].kind, 'confirm');
+  assert.equal(mail[0].to_email, 'new@example.com');
+});
