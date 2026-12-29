@@ -1,6 +1,26 @@
 {
  "entries": [
   {
+   "sha": "ef1ddce73bf0",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-29",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ef1ddce73bf0c90475ec983e4611a20b9059b5bd",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "cec24505e416",
+   "repo": "acreetionos-code.github.io",
+   "message": "fix(worker): keep mail-queue id <= 64 chars for the db shim (refs #760)",
+   "date": "2026-12-29",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/cec24505e416a9c667a59e7a9d3724ca75e30741",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "83a5120dcaff",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -67,26 +87,6 @@
    "date": "2026-12-28",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ee1ccf34d79df41fd8459682f3a8c4ea974c2ac1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c17e3b3a75e0",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-28",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c17e3b3a75e0b0bdde5fc57946021727d65e0815",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4aa9c4bc6d82",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(sw): resolve respondWith() to Response.error() on failed API and non-GET fetches (refs #757)",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/4aa9c4bc6d82d5c40cc397b9bec877293ed98e00",
    "category": "system",
    "source": "GitHub"
   },
@@ -1052,5 +1052,5 @@
   }
  ],
  "count": 105,
- "updated": "2026-12-29T07:24:26.020714+00:00"
+ "updated": "2026-12-29T20:09:34.599299+00:00"
 }
