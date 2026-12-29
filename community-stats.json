@@ -393,7 +393,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 67,
+   "issues": 66,
    "language": "HTML"
   },
   {
@@ -3856,14 +3856,14 @@
   "repos": 426,
   "stars": 7,
   "forks": 16,
-  "open_issues": 488,
+  "open_issues": 487,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
    "repos": 113,
    "stars": 2,
-   "issues": 111
+   "issues": 110
   },
   "github-user:spivanatalie64": {
    "repos": 276,
@@ -3893,5 +3893,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-28T22:42:17.377664+00:00"
+ "updated": "2026-12-29T07:24:03.544128+00:00"
 }

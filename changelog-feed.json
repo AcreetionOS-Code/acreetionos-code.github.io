@@ -1,6 +1,96 @@
 {
  "entries": [
   {
+   "sha": "150301e0141b",
+   "repo": "acreetionos-code.github.io",
+   "message": "fix(worker): unsubscribe URL parsing, R2 list shape, confirmed filter; add R2\u2192sqlite migration (refs #760)",
+   "date": "2026-12-29",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/150301e0141b1c1e235e4de468b0ad157557f7c2",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "e1f242ef94a4",
+   "repo": "acreetionos-code.github.io",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-29-0121",
+   "date": "2026-12-29",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/e1f242ef94a46516ca5b28733b05132cdcbe607c",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "b41f4f28a29c",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-29-0034",
+   "date": "2026-12-29",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/b41f4f28a29c40a7677a34759f4362b751c49e4d",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ddc9a05a1414",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-29-0005",
+   "date": "2026-12-29",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/ddc9a05a14148874c993863c33c7645f09e0cd59",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1c95b6c40a93",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-28",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/1c95b6c40a936d08cd95fff7afbb91edc53ba56b",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ee1ccf34d79d",
+   "repo": "acreetionos-code.github.io",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-28-1501",
+   "date": "2026-12-28",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ee1ccf34d79df41fd8459682f3a8c4ea974c2ac1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "c17e3b3a75e0",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-28",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c17e3b3a75e0b0bdde5fc57946021727d65e0815",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4aa9c4bc6d82",
+   "repo": "acreetionos-code.github.io",
+   "message": "fix(sw): resolve respondWith() to Response.error() on failed API and non-GET fetches (refs #757)",
+   "date": "2026-12-28",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/4aa9c4bc6d82d5c40cc397b9bec877293ed98e00",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "97fdf879957b",
+   "repo": "acreetionos-code.github.io",
+   "message": "fix(sw): catch cache.put rejections, disclose cache only on hit; commit mocked unit tests for #754",
+   "date": "2026-12-28",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/97fdf879957b7a8d7a91df6c490b8083cb3516af",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "34eb4bd78404",
    "repo": "acreetionos",
    "message": "Removing bloat from this repository",
@@ -61,56 +151,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "ee1ccf34d79d",
-   "repo": "acreetionos-code.github.io",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-28-1501",
-   "date": "2026-12-28",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ee1ccf34d79df41fd8459682f3a8c4ea974c2ac1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c17e3b3a75e0",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-28",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c17e3b3a75e0b0bdde5fc57946021727d65e0815",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4aa9c4bc6d82",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(sw): resolve respondWith() to Response.error() on failed API and non-GET fetches (refs #757)",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/4aa9c4bc6d82d5c40cc397b9bec877293ed98e00",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "97fdf879957b",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(sw): catch cache.put rejections, disclose cache only on hit; commit mocked unit tests for #754",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/97fdf879957b7a8d7a91df6c490b8083cb3516af",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "22071118d3c4",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(worker): swap in live Workers AI models \u2014 3.1-8b-fp8-fast is delisted too",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/22071118d3c40ee4eff24e5cf6629492015ce04f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "80500ffb5cb0",
    "repo": "acreetionos-blog",
    "message": "Auto-generate blog post",
@@ -161,6 +201,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "8efc874d45eb",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-28-0032",
+   "date": "2026-12-28",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/8efc874d45eb1a4997da9d99477a5e48d2e1fd8e",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "fff6abff085f",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-28-0716",
@@ -201,12 +251,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "d20c6ee745c7",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-27",
+   "sha": "b3a44784c906",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-26-0030",
+   "date": "2026-12-26",
    "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/d20c6ee745c7c39529c3bf1ddd9263ee5de9c965",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/b3a44784c906b2e27b60b2d00adf7ae122c7b9f8",
    "category": "system",
    "source": "GitHub"
   },
@@ -281,6 +331,26 @@
    "source": "GitHub"
   },
   {
+   "sha": "f1f0abcd6f74",
+   "repo": "fluorite",
+   "message": "build: drop stale vpython3 .gn patch; use GNU patch for fuzz fallback",
+   "date": "2026-12-24",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/f1f0abcd6f74750d026b02cd38dbdac2fb4b182b",
+   "category": "security",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d69ebc23d89d",
+   "repo": "fluorite",
+   "message": "ci: update GitHub Actions to Node 24 runtimes",
+   "date": "2026-12-24",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/fluorite/commit/d69ebc23d89dc10a119257189306ba0dad30886a",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "beb43d5797bd",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
@@ -291,42 +361,22 @@
    "source": "GitHub"
   },
   {
-   "sha": "ce6f67f5eddd",
-   "repo": "aiden",
-   "message": "gitmount: autosave",
-   "date": "2026-12-24",
-   "author": "Natalie",
-   "url": "https://github.com/spivanatalie64/aiden/commit/ce6f67f5edddf0019be950fb4ab1d8fe9e4ec3f1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "32b8717d7b1e",
-   "repo": "aiden",
-   "message": "gitmount: autosave",
-   "date": "2026-12-24",
-   "author": "Natalie",
-   "url": "https://github.com/spivanatalie64/aiden/commit/32b8717d7b1ec46fe9cb735e7b47e5495a6c06df",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "470b42f168a0",
-   "repo": "aiden",
-   "message": "Add usiso server prototype and packaging (Dec 16 workdir)",
-   "date": "2026-12-24",
-   "author": "Natalie",
-   "url": "https://github.com/spivanatalie64/aiden/commit/470b42f168a016ed31f74af50691b381215f0c53",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
    "sha": "47adc78b1c0a",
    "repo": "acreetionos-muffin",
    "message": "debian/control: Depend on xwayland",
    "date": "2026-12-23",
    "author": "Michael Webster",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4b10b32929b9",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
+   "date": "2026-12-23",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
    "category": "system",
    "source": "GitHub"
   },
@@ -351,12 +401,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "0c332c7b9d04",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-22-0006",
+   "sha": "3d349fbb75b8",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-22-0029",
    "date": "2026-12-22",
    "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/0c332c7b9d04364f285c1f19be39be4f8372e7b5",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/3d349fbb75b828e1176a8b3687891c19a0c10f93",
    "category": "system",
    "source": "GitHub"
   },
@@ -381,6 +431,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "88c4f7f27cf0",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-21-0036",
+   "date": "2026-12-21",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/88c4f7f27cf0ec3092d94e4afc347322b79ce133",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "05e4e94e14d6",
    "repo": "acreetionos-wayland",
    "message": "Add RoundedCorners@klangman Cinnamon extension, enabled by default",
@@ -388,6 +448,16 @@
    "author": "cobra3282000",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/05e4e94e14d61cee958e27362725b9f1de7a22e4",
    "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "2e7bc928e241",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-20-0029",
+   "date": "2026-12-20",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/2e7bc928e2416d7882b779120c7323029e1827b3",
+   "category": "system",
    "source": "GitHub"
   },
   {
@@ -401,12 +471,42 @@
    "source": "GitHub"
   },
   {
+   "sha": "068e35a33b07",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-19-0027",
+   "date": "2026-12-19",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/068e35a33b07e44bc12d6fc0cfa0b7ac49b7d0b1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "0941abcaf6e4",
    "repo": "acreetionos-muffin",
    "message": "x11: Restore monitor size check (#932)",
    "date": "2026-12-18",
    "author": "Jeffrey Knockel",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/0941abcaf6e44fa7418608fce6cdfa0cdc529528",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "73f2d1ef0789",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-18-0029",
+   "date": "2026-12-18",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/73f2d1ef0789cd0fc54741097e082a1567b6e048",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "c6bfda3cbed1",
+   "repo": "acreetionos-website",
+   "message": "ci: drop bidirectional-mirror workflow",
+   "date": "2026-12-17",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/c6bfda3cbed1d9a6810d363f7f7b8c2ba28cd691",
    "category": "system",
    "source": "GitHub"
   },
@@ -671,26 +771,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "73e9c8b69a6c",
-   "repo": "acreetionos-xfce",
-   "message": "fix: guard cd in build.sh (SC2164)",
-   "date": "2026-08-26",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/73e9c8b69a6cccce91d80d0388429a77508e41cd",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a6191428ef2d",
-   "repo": "acreetionos-xfce",
-   "message": "feat: add shared Calamares installer, AcreetionOS theming, and ISO-mirror publishing",
-   "date": "2026-08-26",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/a6191428ef2d121d1f07da7e78cd43bd01629e3f",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
    "sha": "225195f1dd2b",
    "repo": "hydrogenos",
    "message": "ci: add bidirectional mirror workflow",
@@ -777,86 +857,6 @@
    "date": "2026-08-15",
    "author": "Natalie Spiva",
    "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/79892747b5818c6ad85b45508f065beb1005442c",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "5fb4a23354c9",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/5fb4a23354c99be855677e3f896d02236d847509",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "261337e1da1b",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/261337e1da1b0ec90db3f32741b8b8a5398b8bd1",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "be1c8c5d15ca",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/be1c8c5d15ca88c6edb0326bba1ec6fcdba438fa",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "5a17a398bba2",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/5a17a398bba297a7f1b6a0d967cea51b7f85a439",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ec2ddfda93f7",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/ec2ddfda93f768038c3d73266b23f501f6ba6b7b",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "76d6e8f60c4d",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/76d6e8f60c4d2b4698758c242448a1fd48a5b877",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a22a1aa80de4",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/a22a1aa80de488dcc0c446d355c22a1598febea2",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "95b2b2948db4",
-   "repo": "acreetionos-xfce",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-xfce/commit/95b2b2948db463c869b9fee7042910b589bb2f9c",
    "category": "edition",
    "source": "GitHub"
   },
@@ -981,26 +981,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "ce8262c85b50",
-   "repo": "aiden",
-   "message": "fix: update Rust version to 1.85, fix formatting, upgrade CI actions",
-   "date": "2026-03-31",
-   "author": "Copilot",
-   "url": "https://github.com/spivanatalie64/aiden/commit/ce8262c85b50e0998ded8019a4289bc8b1429fcd",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ad22e0c9e856",
-   "repo": "aiden",
-   "message": "feat: initial commit - AIDEN AI Documentation Assistant",
-   "date": "2026-03-22",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/aiden/commit/ad22e0c9e8569bf058b9f6046e658e4213dff86c",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "072ab3846c4f",
    "repo": "ovmf-stable",
    "message": "Revert \"SecurityPkg: CodeQL Fixes.\"",
@@ -1071,6 +1051,6 @@
    "source": "GitHub"
   }
  ],
- "count": 107,
- "updated": "2026-12-28T22:42:17.377664+00:00"
+ "count": 105,
+ "updated": "2026-12-29T07:24:03.544128+00:00"
 }
