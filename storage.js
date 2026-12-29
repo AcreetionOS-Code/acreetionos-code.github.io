@@ -56,19 +56,30 @@ async function deleteR2(env, bucket, key) {
 
 async function listR2(env, bucket, prefix) {
   if (!env.CLOUDFLARE_API_TOKEN || !env.CLOUDFLARE_ACCOUNT_ID) return [];
-  const url = `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/r2/buckets/${bucket}/objects?prefix=${prefix}`;
-  const res = await fetch(url, { headers: { 'Authorization': `Bearer ${env.CLOUDFLARE_API_TOKEN}` } });
-  if (!res.ok) return [];
-  const data = await res.json();
-  // NOTE: R2 caps a list at 1000 objects and signals more with `truncated`.
-  // This historically ignored both, so a provider list could be silently
-  // partial while looking complete. Callers that need completeness should use
-  // the sqlite backend, which paginates properly.
-  if (data?.result?.truncated) {
-    console.warn('[storage] R2 list truncated at 1000 objects for prefix', prefix,
-      '- falling back may be needed');
-  }
-  return data?.result?.objects || [];
+  // The R2 list endpoint answers `result: [ { key, ... } ]`, with paging in
+  // `result_info.cursor` / `result_info.is_truncated`. This used to read
+  // `result.objects`, which is undefined — so every R2 listing (subscribers,
+  // providers, token lookups) silently came back empty (#760). Read the array
+  // and follow the cursor so a list is complete instead of capped at one page.
+  const out = [];
+  let cursor = null;
+  do {
+    const q = new URLSearchParams({ prefix, per_page: '1000' });
+    if (cursor) q.set('cursor', cursor);
+    const url = `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/r2/buckets/${bucket}/objects?${q.toString()}`;
+    const res = await fetch(url, { headers: { 'Authorization': `Bearer ${env.CLOUDFLARE_API_TOKEN}` } });
+    if (!res.ok) return out;
+    const data = await res.json();
+    // Tolerate the old { objects } shape too: cheap, and if Cloudflare ever
+    // serves either form the listing keeps working.
+    const page = Array.isArray(data?.result)
+      ? data.result
+      : (data?.result?.objects || []);
+    out.push(...page);
+    const info = data?.result_info || {};
+    cursor = info.is_truncated && info.cursor ? info.cursor : null;
+  } while (cursor);
+  return out;
 }
 
 // ── SQLite backend (acreetionos-db) ─────────────────────────────────
@@ -212,9 +223,11 @@ async function listSubscribers(env, { list, confirmedOnly = false } = {}) {
   for (const obj of objects) {
     const rec = await getR2(env, BUCKET, obj.key);
     if (!rec) continue;
-    // R2 rows have no confirmation state at all, so asking for confirmed rows
-    // returns nothing rather than pretending unconfirmed rows are fine.
-    if (confirmedOnly) continue;
+    // R2 rows DO carry confirmation state now: subscribe writes confirmed_at:
+    // null and confirmSubscriber stamps it. The old `if (confirmedOnly)
+    // continue` threw away every confirmed row, which is why the R2 backend's
+    // confirmed list was always empty (#760). Filter on the field instead.
+    if (confirmedOnly && !rec.confirmed_at) continue;
     out.push(rec);
   }
   return out;

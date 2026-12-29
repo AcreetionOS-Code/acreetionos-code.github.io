@@ -880,8 +880,11 @@ async function handleHostingSubscribe(request, env) {
 }
 
 async function handleHostingUnsubscribe(request, env) {
-  const email = request.url.searchParams?.get?.('email') || '';
-  const token = request.url.searchParams?.get?.('token') || '';
+  // Same string-not-URL bug as handleNewsletterUnsubscribe (#760): every
+  // hosting unsubscribe link ever mailed answered 400.
+  const params = new URL(request.url).searchParams;
+  const email = params.get('email') || '';
+  const token = params.get('token') || '';
   if (!email || !token) return new Response(JSON.stringify({ error: 'email and token required' }), { status: 400, headers: corsHeaders({ headers: { get: () => '' } }) });
   const record = await getSubscriber(env, 'hosting', email);
   if (!record) return new Response(JSON.stringify({ error: 'Subscriber not found' }), { status: 404, headers: corsHeaders({ headers: { get: () => '' } }) });
@@ -1008,8 +1011,12 @@ async function subscribeConfirm(env, list, landing, token) {
 }
 
 async function handleNewsletterUnsubscribe(request, env) {
-  const email = request.url.searchParams?.get?.('email') || '';
-  const token = request.url.searchParams?.get?.('token') || '';
+  // request.url is a string, not a URL object — `.searchParams` was always
+  // undefined, so every unsubscribe link ever mailed came back 400 (#760).
+  // Parse it for real.
+  const params = new URL(request.url).searchParams;
+  const email = params.get('email') || '';
+  const token = params.get('token') || '';
   if (!email || !token) return new Response(JSON.stringify({ error: 'email and token required' }), { status: 400, headers: corsHeaders({ headers: { get: () => '' } }) });
   const record = await getSubscriber(env, 'newsletter', email);
   if (!record) return new Response(JSON.stringify({ error: 'Subscriber not found' }), { status: 404, headers: corsHeaders({ headers: { get: () => '' } }) });
