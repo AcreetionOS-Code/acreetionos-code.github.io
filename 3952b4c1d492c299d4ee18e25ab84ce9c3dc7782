@@ -1,0 +1,1 @@
+Why: after DB_BACKEND=sqlite was restored for #760, POST /api/newsletter/subscribe returned 500 with 'db api 400 /mail-queue {error: id required}' — the worker's enqueue id (newsletter-confirm- + 48 hex = 67 chars) tripped db-api's 64-char id cap. Short prefix keeps it at 59/64. Verified against the real shim by dispatching deploy and subscribing.
