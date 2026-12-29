@@ -1,6 +1,26 @@
 {
  "entries": [
   {
+   "sha": "cec24505e416",
+   "repo": "acreetionos-code.github.io",
+   "message": "fix(worker): keep mail-queue id <= 64 chars for the db shim (refs #760)",
+   "date": "2026-12-29",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/cec24505e416a9c667a59e7a9d3724ca75e30741",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "83a5120dcaff",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-29",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/83a5120dcaff01359b8895f5ea0cb87fc72a5335",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "150301e0141b",
    "repo": "acreetionos-code.github.io",
    "message": "fix(worker): unsubscribe URL parsing, R2 list shape, confirmed filter; add R2\u2192sqlite migration (refs #760)",
@@ -67,26 +87,6 @@
    "date": "2026-12-28",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c17e3b3a75e0b0bdde5fc57946021727d65e0815",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4aa9c4bc6d82",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(sw): resolve respondWith() to Response.error() on failed API and non-GET fetches (refs #757)",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/4aa9c4bc6d82d5c40cc397b9bec877293ed98e00",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "97fdf879957b",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(sw): catch cache.put rejections, disclose cache only on hit; commit mocked unit tests for #754",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/97fdf879957b7a8d7a91df6c490b8083cb3516af",
    "category": "system",
    "source": "GitHub"
   },
@@ -1052,5 +1052,5 @@
   }
  ],
  "count": 105,
- "updated": "2026-12-29T07:24:03.544128+00:00"
+ "updated": "2026-12-29T20:09:04.888848+00:00"
 }
