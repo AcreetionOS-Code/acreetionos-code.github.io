@@ -1,6 +1,46 @@
 {
  "entries": [
   {
+   "sha": "b866db16e860",
+   "repo": "acreetionos-code.github.io",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-30-0400",
+   "date": "2026-12-30",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/b866db16e86069f4232c02f1af59fc6bb4b4f207",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "35ea9059e47c",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-30-0029",
+   "date": "2026-12-30",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/35ea9059e47c5bf10ff9bef2cfdc57f566746d38",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "975be602e3f9",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-30-0005",
+   "date": "2026-12-30",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/975be602e3f9fc109c13b579875e7ede936fb506",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ef1ddce73bf0",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-29",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ef1ddce73bf0c90475ec983e4611a20b9059b5bd",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "cec24505e416",
    "repo": "acreetionos-code.github.io",
    "message": "fix(worker): keep mail-queue id <= 64 chars for the db shim (refs #760)",
@@ -41,6 +81,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "bb8fab341ea4",
+   "repo": "acreetion-login-manager",
+   "message": "Initial commit",
+   "date": "2026-12-29",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/AcreetionOS-Code/acreetion-login-manager/commit/bb8fab341ea4aa71362d6406e321c79c2b76ec6a",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "b41f4f28a29c",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-29-0034",
@@ -77,16 +127,6 @@
    "date": "2026-12-28",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ee1ccf34d79df41fd8459682f3a8c4ea974c2ac1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c17e3b3a75e0",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-28",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c17e3b3a75e0b0bdde5fc57946021727d65e0815",
    "category": "system",
    "source": "GitHub"
   },
@@ -241,16 +281,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "faaf0c36d2a3",
-   "repo": "page2pdf",
-   "message": "Initial commit",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/page2pdf/commit/faaf0c36d2a332eeace19d25b6b34a715817285e",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "b3a44784c906",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-26-0030",
@@ -331,6 +361,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "beb43d5797bd",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
+   "date": "2026-12-24",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/beb43d5797bd71f89a882179ba79d149d995f7aa",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "f1f0abcd6f74",
    "repo": "fluorite",
    "message": "build: drop stale vpython3 .gn patch; use GNU patch for fuzz fallback",
@@ -351,16 +391,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "beb43d5797bd",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
-   "date": "2026-12-24",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/beb43d5797bd71f89a882179ba79d149d995f7aa",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "47adc78b1c0a",
    "repo": "acreetionos-muffin",
    "message": "debian/control: Depend on xwayland",
@@ -377,16 +407,6 @@
    "date": "2026-12-23",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/4b10b32929b96e3e57d105b14715df52794390fd",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "58a73c61674b",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-23-0007",
-   "date": "2026-12-23",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/58a73c61674be8e440ebd8e0ff5d47d87103eafc",
    "category": "system",
    "source": "GitHub"
   },
@@ -441,16 +461,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "05e4e94e14d6",
-   "repo": "acreetionos-wayland",
-   "message": "Add RoundedCorners@klangman Cinnamon extension, enabled by default",
-   "date": "2026-12-20",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/05e4e94e14d61cee958e27362725b9f1de7a22e4",
-   "category": "desktop",
-   "source": "GitHub"
-  },
-  {
    "sha": "2e7bc928e241",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-20-0029",
@@ -497,16 +507,6 @@
    "date": "2026-12-18",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/73f2d1ef0789cd0fc54741097e082a1567b6e048",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c6bfda3cbed1",
-   "repo": "acreetionos-website",
-   "message": "ci: drop bidirectional-mirror workflow",
-   "date": "2026-12-17",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/c6bfda3cbed1d9a6810d363f7f7b8c2ba28cd691",
    "category": "system",
    "source": "GitHub"
   },
@@ -631,6 +631,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "673e158c54ab",
+   "repo": "fwupd",
+   "message": "libfwupdplugin: Skip repeated separators in fu_kernel_parse_cmdline()",
+   "date": "2026-12-11",
+   "author": "trestoncuzzort",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/673e158c54ab1f49eb79bf5e7102441e19a6a153",
+   "category": "kernel",
+   "source": "GitHub"
+  },
+  {
    "sha": "f1e4ff2f3417",
    "repo": "acreetionos-cinnamon",
    "message": "inhibit@cinnamon.org: Fix broken applet sync (#14222)",
@@ -651,43 +661,73 @@
    "source": "GitHub"
   },
   {
-   "sha": "658e90def9ca",
-   "repo": "acreetionos-wayland",
-   "message": "updating",
-   "date": "2026-12-03",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/658e90def9cae281eeea41000a0a232d174ebb4c",
+   "sha": "0d723778367b",
+   "repo": "fwupd",
+   "message": "qubes: Download the Heads update over Tor with --whonix",
+   "date": "2026-12-10",
+   "author": "faycalbaklouti",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/0d723778367b71dae69c403fe9d361017a2eb54f",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "5f22b4940efa",
-   "repo": "acreetionos-wayland",
-   "message": "Remove IgnorePkg from pacman.conf",
-   "date": "2026-11-28",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/5f22b4940eface927a6b0927709f4030e1650b18",
+   "sha": "8e3c16072c2b",
+   "repo": "fwupd",
+   "message": "uefi-boot: Do not mount the system ESP in the self tests",
+   "date": "2026-12-10",
+   "author": "Richard Hughes",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/8e3c16072c2b602e8fc94e6ff0537172c628fa53",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "6c7c8f65c399",
-   "repo": "acreetionos-wayland",
-   "message": "Add wifi-connection to package list",
-   "date": "2026-11-28",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/6c7c8f65c39955349026708b22f756daf18edd72",
-   "category": "package",
+   "sha": "ce6049132a0d",
+   "repo": "fwupd",
+   "message": "trivial: Translated using Weblate (Italian)",
+   "date": "2026-12-10",
+   "author": "Hosted Weblate",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/ce6049132a0dbae1a56bab5dd1df0390605afd0f",
+   "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "5c5cfd733dcc",
-   "repo": "acreetionos-wayland",
-   "message": "Remove bundled wifi-connection binaries and blacklist package",
-   "date": "2026-11-28",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/5c5cfd733dcc8fa9ac465dcebb2a8471d3f7e55f",
-   "category": "package",
+   "sha": "7670ebee215b",
+   "repo": "fwupd",
+   "message": "trivial: Translated using Weblate (Estonian)",
+   "date": "2026-12-10",
+   "author": "Hosted Weblate",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/7670ebee215b60735f7e6ef3f458e1a3fd907e2f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "0fab29c2cd85",
+   "repo": "fwupd",
+   "message": "trivial: Translated using Weblate (Turkish)",
+   "date": "2026-12-10",
+   "author": "Hosted Weblate",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/0fab29c2cd85dfcfd4ad9b57d40ec69c3ec9297a",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "7164f38a9d04",
+   "repo": "fwupd",
+   "message": "jabra-gnp: Actually run the emulated tests and use the correct URLs",
+   "date": "2026-12-10",
+   "author": "Richard Hughes",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/7164f38a9d045e0850ff1bf802b95bb7be913511",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "431535381cff",
+   "repo": "fwupd",
+   "message": "uefi-boot: Allow updating the Microsoft SVN to block old bootloaders",
+   "date": "2026-11-26",
+   "author": "Richard Hughes",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/431535381cff37e597c68c7ec369e44e75f9466d",
+   "category": "system",
    "source": "GitHub"
   },
   {
@@ -697,26 +737,6 @@
    "date": "2026-11-21",
    "author": "Natalie Spiva",
    "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/efcf02c29037aadba65a7d5bb48ec720f1d82295",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "3a9f7a7aded7",
-   "repo": "acreetionos-wayland",
-   "message": "fixed the icon's not clickable on bottom bar :)",
-   "date": "2026-11-20",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/3a9f7a7aded70f393fb70329e89538e291821892",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "cceec85a10fc",
-   "repo": "acreetionos-wayland",
-   "message": "udating to electron 44 fixes alot of deps issues",
-   "date": "2026-11-17",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/cceec85a10fcc670eec21027c1bf2467b00f8a0f",
    "category": "system",
    "source": "GitHub"
   },
@@ -751,23 +771,23 @@
    "source": "GitHub"
   },
   {
-   "sha": "9a0d27a3081f",
-   "repo": "acreetionos-openbox",
-   "message": "fix: guard cd in build.sh (SC2164)",
-   "date": "2026-08-26",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/9a0d27a3081f0fd73258b590efe7dc03c38de1b1",
-   "category": "edition",
+   "sha": "829cfd449206",
+   "repo": "fwupd",
+   "message": "trivial: docs: update EspLocation to reality",
+   "date": "2026-10-08",
+   "author": "Mario Limonciello",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/829cfd449206e075575f3b08bc085e4985348c6a",
+   "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "c2545d3557fd",
-   "repo": "acreetionos-openbox",
-   "message": "feat: add shared Calamares installer, AcreetionOS theming, and ISO-mirror publishing",
-   "date": "2026-08-26",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/c2545d3557fd4e292539d034d628572f0d7dfc4d",
-   "category": "edition",
+   "sha": "d015284eb296",
+   "repo": "fwupd",
+   "message": "context: Fall back to automatic ESP selection",
+   "date": "2026-10-08",
+   "author": "Mario Limonciello",
+   "url": "https://github.com/spivanatalie64/fwupd/commit/d015284eb29612ba4b2ce03e3412973629d94333",
+   "category": "system",
    "source": "GitHub"
   },
   {
@@ -781,86 +801,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "8db56f7d1f62",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/8db56f7d1f62f39effda9d3f198f679836ae8e56",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "d2827b383f11",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/d2827b383f11f873bdfa7b5c6a6840791c266c4f",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "91292ec73eba",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/91292ec73eba4709f0da84fd75033962463e0398",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "7a4af5af1e91",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/7a4af5af1e913c8acb95322033562c3a000ce3b8",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a0d1888dd5a9",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/a0d1888dd5a959dd6ee9cc640b02eb83c291834c",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "04cc65bb55bc",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/04cc65bb55bc1a157d10a029f27fa41a9a50a8a3",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "e6dd2383a287",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/e6dd2383a28713670b8a50ed508e04a2314bf728",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "79892747b581",
-   "repo": "acreetionos-openbox",
-   "message": "feat: complete self-contained community edition",
-   "date": "2026-08-15",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos-openbox/commit/79892747b5818c6ad85b45508f065beb1005442c",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
    "sha": "3ccc3a91d63f",
    "repo": "acreetionos-code-acreetionos-terminal",
    "message": "chore: re-trigger GitLab mirror (deploy key fix)",
@@ -868,6 +808,106 @@
    "author": "Natalie Spiva",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/3ccc3a91d63f524ac8e752a773fa7c56e717cd09",
    "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d2c30d1d401c",
+   "repo": "acreetionos",
+   "message": "chore: re-trigger GitLab mirror (deploy key fix)",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/d2c30d1d401c5efc7d7ec9627aeb149b1bb51539",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "7ee0e32ff470",
+   "repo": "acreetionos",
+   "message": "ci(lint): explicit shellcheck on top-level scripts",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/7ee0e32ff470bdb70da3b3446d7c368a818e6211",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "dc9f1d1a3e5a",
+   "repo": "acreetionos",
+   "message": "ci: fix lint + publish workflows",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/dc9f1d1a3e5a641d2e5f18d76d29fa5875822f79",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "21050f6c5d7b",
+   "repo": "acreetionos",
+   "message": "ci(github): validate-only \u2014 real ISO builds live in GitLab CI",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/21050f6c5d7b526caa49066aca6c5fda535be86f",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "fdbb5231910b",
+   "repo": "acreetionos",
+   "message": "ci(gitlab): 9-variant build matrix + per-edition publish",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/fdbb5231910badb3f0b290784ace16ddc73a47dd",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "06ac7ef387b7",
+   "repo": "acreetionos",
+   "message": "ci: fix ISO builds \u2014 use docker run --privileged instead of container job",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/06ac7ef387b760a6196a3b20294ddcf21bb4281c",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "7413b06a0bde",
+   "repo": "acreetionos",
+   "message": "fix(sway/hyprland): drop wlogout \u2014 not in build repos",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/7413b06a0bde1f2649db3f90507328ccdfb1bb33",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "14e872c98dbd",
+   "repo": "acreetionos",
+   "message": "fix(variants): valid package names + airootfs overlay restore",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/14e872c98dbd3f0274d136e5a0f320c829aee732",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4e3acebbb11e",
+   "repo": "acreetionos",
+   "message": "ci: publish all editions to dl.acreetionos.org",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/4e3acebbb11ea56941076b4afafc6bcf12788e75",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "31b173aaba43",
+   "repo": "acreetionos",
+   "message": "ci: build all 9 editions \u2014 cinnamon + 8 desktop variants",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos/commit/31b173aaba433b011a9cf49f74f42955619ddc2b",
+   "category": "desktop",
    "source": "GitHub"
   },
   {
@@ -901,12 +941,62 @@
    "source": "GitHub"
   },
   {
+   "sha": "082ce59bf430",
+   "repo": "acreetionos-server",
+   "message": "ci: add welcome message for first-time contributors",
+   "date": "2026-07-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/082ce59bf430a6e6f2bef1612d5d23989cdcc8b3",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "6acc873757b5",
+   "repo": "acreetionos-server",
+   "message": "ci: add ShellCheck linting for shell scripts",
+   "date": "2026-07-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/6acc873757b5a67c86aa478bd9919061653e70da",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "e49cc7bec63e",
+   "repo": "acreetionos-server",
+   "message": "ci: add stale issue/PR auto-management workflow",
+   "date": "2026-07-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/e49cc7bec63e9eb8d073d806daed897a25fef749",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "aa6952adeba8",
+   "repo": "acreetionos-server",
+   "message": "ci: add Dependabot config for weekly dependency updates",
+   "date": "2026-07-17",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/aa6952adeba858bbdfd94381cd61a7f4e666edc0",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "977209b57834",
    "repo": "acreetionos-code-acreetionos-terminal",
    "message": "ci: add GitHub \u2192 GitLab mirror workflow",
    "date": "2026-07-16",
    "author": "Natalie Spiva",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/977209b57834d9daacab4b42381a8a406679b63d",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "dbabe4b06650",
+   "repo": "acreetionos-server",
+   "message": "ci: add GitHub \u2192 GitLab mirror workflow",
+   "date": "2026-07-16",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/dbabe4b06650a982eb41d8f9d2e8e8fe23042d1a",
    "category": "system",
    "source": "GitHub"
   },
@@ -918,6 +1008,36 @@
    "author": "Natalie Spiva",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/bc738742eba55f6c082cfcc858089aa39826e169",
    "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "748c2545eea8",
+   "repo": "acreetionos-server",
+   "message": "Fix code blocks in README, remove dead AcreetionOS-Code link, add wiki.conf reference",
+   "date": "2026-07-05",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/748c2545eea8670ab158725e3a1cdf2bef007220",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4b6fe4c37c78",
+   "repo": "acreetionos-server",
+   "message": "Update README: remove dead AcreetionOS-Code mirror link, add wiki.conf reference",
+   "date": "2026-07-05",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/4b6fe4c37c785cc5d8f3fc252c91df60441b56cd",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "fe9d3fca1947",
+   "repo": "acreetionos-server",
+   "message": "Update server workflow: add R2, IA, SourceForge uploads + meta-package approach",
+   "date": "2026-07-05",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/fe9d3fca1947666d368541075e051a9639bf2a0a",
+   "category": "package",
    "source": "GitHub"
   },
   {
@@ -951,6 +1071,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "eaaf56cd4d6d",
+   "repo": "acreetionos-server",
+   "message": "Update copyright to Natalie Spiva",
+   "date": "2026-06-25",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/eaaf56cd4d6d7cbd2cb59dc7575143ac5d73cccc",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "a50f71d60bd5",
    "repo": "hydrogenos",
    "message": "add versioning template system for unofficial builds",
@@ -967,6 +1097,16 @@
    "date": "2026-06-20",
    "author": "Natalie Spiva",
    "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/95977d1cb4b8377a79e017539996059ca0a4cc00",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "215bb3ea6fcb",
+   "repo": "acreetionos-server",
+   "message": "feat: 100+ VPS provider profiles + 16 industry profiles + deployment wizard",
+   "date": "2026-06-20",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/215bb3ea6fcb60f95f57571321e910c0cefdd9f5",
    "category": "system",
    "source": "GitHub"
   },
@@ -1051,6 +1191,6 @@
    "source": "GitHub"
   }
  ],
- "count": 105,
- "updated": "2026-12-29T20:09:04.888848+00:00"
+ "count": 119,
+ "updated": "2026-12-30T06:49:11.027173+00:00"
 }

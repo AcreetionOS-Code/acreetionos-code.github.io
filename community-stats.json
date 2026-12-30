@@ -136,6 +136,15 @@
    "language": "Java"
   },
   {
+   "name": "acreetion-login-manager",
+   "description": "Acreetion Login Manager \u2014 a LightDM greeter for AcreetionOS in the dwm-acreetion palette (dark purple #0a0a0f/#7c3aed, JetBrainsMono Nerd Font)",
+   "url": "https://github.com/AcreetionOS-Code/acreetion-login-manager",
+   "stars": 0,
+   "forks": 0,
+   "issues": 6,
+   "language": null
+  },
+  {
    "name": "acreetion-surf",
    "description": "AcreetionOS Surf \u2014 WebKitGTK-based surf browser, v2.0.0",
    "url": "https://github.com/spivanatalie64/acreetion-surf",
@@ -186,7 +195,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos",
    "stars": 0,
    "forks": 0,
-   "issues": 15,
+   "issues": 16,
    "language": "Python"
   },
   {
@@ -717,7 +726,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-server",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
    "language": "JavaScript"
   },
   {
@@ -3853,22 +3862,22 @@
   }
  ],
  "totals": {
-  "repos": 426,
+  "repos": 427,
   "stars": 7,
   "forks": 16,
-  "open_issues": 487,
+  "open_issues": 496,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
-   "repos": 113,
+   "repos": 114,
    "stars": 2,
-   "issues": 110
+   "issues": 117
   },
   "github-user:spivanatalie64": {
    "repos": 276,
    "stars": 3,
-   "issues": 371
+   "issues": 373
   },
   "github-user:cobra3282000": {
    "repos": 37,
@@ -3893,5 +3902,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-29T20:09:04.888848+00:00"
+ "updated": "2026-12-30T06:49:11.027173+00:00"
 }
