@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "sha": "1eb1070a77ab",
+   "repo": "calamares-configs-desktops",
+   "message": "updating",
+   "date": "2026-12-30",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/calamares-configs-desktops/commit/1eb1070a77ab88dc28596eafa7e8924747256ebf",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "3393f3aa5228",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -341,26 +351,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "686342799ae0",
-   "repo": "acreetionos-muffin",
-   "message": "meta-wayland-layer-shell.c: Focus on-demand surfaces when they map",
-   "date": "2026-12-24",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/686342799ae0a04491a5e50092e2bd47684c4bdf",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "287b895a1a5a",
-   "repo": "acreetionos-muffin",
-   "message": "meta-wayland-layer-shell.c: Use the namespace as the window class",
-   "date": "2026-12-24",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/287b895a1a5a4f0efe10d7f405d682d430f45947",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "beb43d5797bd",
    "repo": "acreetionos_website",
    "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
@@ -391,16 +381,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "47adc78b1c0a",
-   "repo": "acreetionos-muffin",
-   "message": "debian/control: Depend on xwayland",
-   "date": "2026-12-23",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/47adc78b1c0a9ba12e958af6df85ff9a34f13719",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "4b10b32929b9",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-23-0028",
@@ -411,42 +391,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "625dc8337336",
-   "repo": "acreetionos-muffin",
-   "message": "meta-window-wayland.c: Clear the surface pointer on unmanage",
-   "date": "2026-12-22",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/625dc8337336a017e4339dcf160c33d2cd3bbb0e",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "3d349fbb75b8",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-22-0029",
    "date": "2026-12-22",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/3d349fbb75b828e1176a8b3687891c19a0c10f93",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "9a2e40803cd5",
-   "repo": "acreetionos-muffin",
-   "message": "meta-monitor-manager-xrandr.c: Don't miss hotplugs during a config change",
-   "date": "2026-12-21",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/9a2e40803cd55c3190af0a6ead632fa8859caf6d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "2df58d4febfc",
-   "repo": "acreetionos-muffin",
-   "message": "meta-wayland-input-popup-surface.c: Reposition popup on every commit",
-   "date": "2026-12-21",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/2df58d4febfc6d12498d2698030c5c67abb063a2",
    "category": "system",
    "source": "GitHub"
   },
@@ -491,16 +441,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "0941abcaf6e4",
-   "repo": "acreetionos-muffin",
-   "message": "x11: Restore monitor size check (#932)",
-   "date": "2026-12-18",
-   "author": "Jeffrey Knockel",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/0941abcaf6e44fa7418608fce6cdfa0cdc529528",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "73f2d1ef0789",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-18-0029",
@@ -537,16 +477,6 @@
    "date": "2026-12-16",
    "author": "Michael Webster",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/a4421eed08b95834fc7a34b7101aabe1695e14e8",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "b97f3732c3fd",
-   "repo": "acreetionos-muffin",
-   "message": "window: Don't unstick a window when a transient changes workspace",
-   "date": "2026-12-16",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/b97f3732c3fd35646c79e1520b310f0759b93526",
    "category": "system",
    "source": "GitHub"
   },
@@ -588,26 +518,6 @@
    "author": "Clement Lefebvre",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/a15ae2e466208e57ff4f4d8f9ab6a84c9a9cbbad",
    "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "479957e9a7a2",
-   "repo": "acreetionos-muffin",
-   "message": "6.8.9",
-   "date": "2026-12-14",
-   "author": "Clement Lefebvre",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/479957e9a7a2e6e13eb3a90fe75b4731d181acf2",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ab124865c61a",
-   "repo": "acreetionos-muffin",
-   "message": "main.c: Release logind session control before exiting",
-   "date": "2026-12-14",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin/commit/ab124865c61a6985d3f6a960034cae38f4bd6332",
-   "category": "edition",
    "source": "GitHub"
   },
   {
@@ -1191,6 +1101,6 @@
    "source": "GitHub"
   }
  ],
- "count": 119,
- "updated": "2026-12-30T06:49:47.362968+00:00"
+ "count": 110,
+ "updated": "2026-12-30T19:43:39.710662+00:00"
 }
