@@ -1,6 +1,16 @@
 {
  "entries": [
   {
+   "sha": "01086aaced2b",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2026-12-31",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/01086aaced2b62229a8ddbfbcad6ca602c129171",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "c2ac21e5a69a",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -17,6 +27,36 @@
    "date": "2026-12-31",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/87c47e427a3fdb0ee945806a3f2b6481b148da14",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "6e2952b61684",
+   "repo": "acreetionos-wayland",
+   "message": "Fix installed system wallpaper paths for acreetion.png",
+   "date": "2026-12-31",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/6e2952b61684b4acdc879adf1a9b2df555f7e649",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d91a1d831b69",
+   "repo": "acreetionos",
+   "message": "Fix installed system wallpaper showing wrong default instead of acreetion.png",
+   "date": "2026-12-31",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos/commit/d91a1d831b693d36d6d5adb1e9a20f28c1a69795",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "cb7346f800b6",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Fix installed system wallpaper showing GNOME default instead of acreetion.png",
+   "date": "2026-12-31",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/cb7346f800b63a8ccbbd09bf795f3233f3773e0e",
    "category": "system",
    "source": "GitHub"
   },
@@ -251,26 +291,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "42631271cdd0",
-   "repo": "hydrogenos",
-   "message": "fix(mirror): the reconciliation sweep only mirrored one branch",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/42631271cdd0eb59d62d0cf7be98371083a8d3a7",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "424ff3717b3c",
-   "repo": "hydrogenos",
-   "message": "fix(mirror): fail loudly on missing secret/variable, stop blaming divergence",
-   "date": "2026-12-28",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/424ff3717b3c4252b208759d7d483c866712fee7",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "8efc874d45eb",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-28-0032",
@@ -361,16 +381,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "8e123101a08d",
-   "repo": "acreetionos-cinnamon",
-   "message": "placesManager.js: Pass a callback when ejecting or unmounting",
-   "date": "2026-12-24",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/8e123101a08df2dffbc07ecc3503d09f8836f46f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "f1f0abcd6f74",
    "repo": "fluorite",
    "message": "build: drop stale vpython3 .gn patch; use GNU patch for fuzz fallback",
@@ -421,22 +431,42 @@
    "source": "GitHub"
   },
   {
+   "sha": "05e4e94e14d6",
+   "repo": "acreetionos-wayland",
+   "message": "Add RoundedCorners@klangman Cinnamon extension, enabled by default",
+   "date": "2026-12-20",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/05e4e94e14d61cee958e27362725b9f1de7a22e4",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "0f14b9bff093",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Fix postinstall.sh: copy Cinnamon extension code to installed user's home",
+   "date": "2026-12-20",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/0f14b9bff093bf36e369ddfa18e6eb19dd8e66b7",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1508d9a65023",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Add RoundedCorners@klangman Cinnamon extension, enabled by default",
+   "date": "2026-12-20",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/1508d9a65023d140da30621e58e53aafeb9c6609",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
    "sha": "2e7bc928e241",
    "repo": "acreetionos-website",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-20-0029",
    "date": "2026-12-20",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/2e7bc928e2416d7882b779120c7323029e1827b3",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "9da20f268f4b",
-   "repo": "acreetionos-cinnamon",
-   "message": "cs_default.py: Don't 'apply' existing values when loading the view",
-   "date": "2026-12-19",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/9da20f268f4b72c822e7bbaf2317d065443d0bd6",
    "category": "system",
    "source": "GitHub"
   },
@@ -451,66 +481,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "fea4cc29dd28",
-   "repo": "acreetionos-cinnamon",
-   "message": "backgrounds: Don't drop slideshow rotations when connectors are renamed",
-   "date": "2026-12-16",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/fea4cc29dd283efbb124e4dd4b5b68c3d3b6fb3b",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "d0864b177714",
-   "repo": "acreetionos-cinnamon",
-   "message": "cinnamon-looking-glass: Add window backend column to window list.",
-   "date": "2026-12-16",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/d0864b1777143734c9b4559c3227a1a97f429226",
-   "category": "desktop",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a4421eed08b9",
-   "repo": "acreetionos-cinnamon",
-   "message": "workspace-switcher: Disconnect all signals when the applet is removed",
-   "date": "2026-12-16",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/a4421eed08b95834fc7a34b7101aabe1695e14e8",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a15ae2e46620",
-   "repo": "acreetionos-cinnamon",
-   "message": "6.8.7",
-   "date": "2026-12-14",
-   "author": "Clement Lefebvre",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/a15ae2e466208e57ff4f4d8f9ab6a84c9a9cbbad",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4889124ed728",
-   "repo": "acreetionos-cinnamon",
-   "message": "endSessionDialog: Initialize the session manager proxy asynchronously",
-   "date": "2026-12-13",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/4889124ed7280713c2616e846dce695e330d1681",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "27cb3f564d9b",
-   "repo": "acreetionos-cinnamon",
-   "message": "cinnamon-screenshot: Flatten alpha before saving as JPEG",
-   "date": "2026-12-11",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/27cb3f564d9b98f17ec00a06541f0a4469f04846",
-   "category": "desktop",
-   "source": "GitHub"
-  },
-  {
    "sha": "673e158c54ab",
    "repo": "fwupd",
    "message": "libfwupdplugin: Skip repeated separators in fu_kernel_parse_cmdline()",
@@ -521,22 +491,12 @@
    "source": "GitHub"
   },
   {
-   "sha": "f1e4ff2f3417",
-   "repo": "acreetionos-cinnamon",
-   "message": "inhibit@cinnamon.org: Fix broken applet sync (#14222)",
+   "sha": "bdd8174d8bea",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "fixed the taskbar not being clickable and wallpaper program with the background.",
    "date": "2026-12-10",
-   "author": "Rick Calixte",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/f1e4ff2f34178613ad9e0aa12aef675c0c2637d6",
-   "category": "desktop",
-   "source": "GitHub"
-  },
-  {
-   "sha": "9c633d3e73f6",
-   "repo": "acreetionos-cinnamon",
-   "message": "util.js: Use Gdm.goto_login_session_sync() instead gdmflexiserver",
-   "date": "2026-12-10",
-   "author": "Michael Webster",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/9c633d3e73f66c451a2463491054b8409449e519",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/bdd8174d8beadcf02a6bc6ad02f767a2796769f7",
    "category": "system",
    "source": "GitHub"
   },
@@ -601,22 +561,82 @@
    "source": "GitHub"
   },
   {
+   "sha": "658e90def9ca",
+   "repo": "acreetionos-wayland",
+   "message": "updating",
+   "date": "2026-12-03",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/658e90def9cae281eeea41000a0a232d174ebb4c",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "5f22b4940efa",
+   "repo": "acreetionos-wayland",
+   "message": "Remove IgnorePkg from pacman.conf",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/5f22b4940eface927a6b0927709f4030e1650b18",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "6c7c8f65c399",
+   "repo": "acreetionos-wayland",
+   "message": "Add wifi-connection to package list",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/6c7c8f65c39955349026708b22f756daf18edd72",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "5c5cfd733dcc",
+   "repo": "acreetionos-wayland",
+   "message": "Remove bundled wifi-connection binaries and blacklist package",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-wayland/commit/5c5cfd733dcc8fa9ac465dcebb2a8471d3f7e55f",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "788098271a3c",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Remove IgnorePkg from pacman.conf",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/788098271a3c47b5e65f11045b326b767ee594a9",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "c574d668a61e",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Add wifi-connection to package list",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/c574d668a61eeef2ec085035034191943fcd1103",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
+   "sha": "94cad4d42f9f",
+   "repo": "AcreetionOS-Xlibre",
+   "message": "Remove bundled wifi-connection binaries and blacklist package",
+   "date": "2026-11-28",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/94cad4d42f9f583aa34826334b1bd99ee2aeff0b",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
    "sha": "431535381cff",
    "repo": "fwupd",
    "message": "uefi-boot: Allow updating the Microsoft SVN to block old bootloaders",
    "date": "2026-11-26",
    "author": "Richard Hughes",
    "url": "https://github.com/spivanatalie64/fwupd/commit/431535381cff37e597c68c7ec369e44e75f9466d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "efcf02c29037",
-   "repo": "hydrogenos",
-   "message": "Add HydrogenOS credit to README",
-   "date": "2026-11-21",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/efcf02c29037aadba65a7d5bb48ec720f1d82295",
    "category": "system",
    "source": "GitHub"
   },
@@ -667,16 +687,6 @@
    "date": "2026-10-08",
    "author": "Mario Limonciello",
    "url": "https://github.com/spivanatalie64/fwupd/commit/d015284eb29612ba4b2ce03e3412973629d94333",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "225195f1dd2b",
-   "repo": "hydrogenos",
-   "message": "ci: add bidirectional mirror workflow",
-   "date": "2026-08-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/225195f1dd2bd39ed444d8e3e57118a613d18039",
    "category": "system",
    "source": "GitHub"
   },
@@ -1051,26 +1061,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "a50f71d60bd5",
-   "repo": "hydrogenos",
-   "message": "add versioning template system for unofficial builds",
-   "date": "2026-06-20",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/a50f71d60bd53be8d58805ba3e06a63b4c53f17c",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "95977d1cb4b8",
-   "repo": "hydrogenos",
-   "message": "feat: research AI agent integration plan (#6)",
-   "date": "2026-06-20",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/AcreetionOS-Code/hydrogenos/commit/95977d1cb4b8377a79e017539996059ca0a4cc00",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "215bb3ea6fcb",
    "repo": "acreetionos-server",
    "message": "feat: 100+ VPS provider profiles + 16 industry profiles + deployment wizard",
@@ -1171,6 +1161,6 @@
    "source": "GitHub"
   }
  ],
- "count": 117,
- "updated": "2026-12-31T06:50:10.052167+00:00"
+ "count": 116,
+ "updated": "2026-12-31T19:59:04.099885+00:00"
 }
