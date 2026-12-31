@@ -1,12 +1,42 @@
 {
  "entries": [
   {
-   "sha": "1eb1070a77ab",
-   "repo": "calamares-configs-desktops",
-   "message": "updating",
+   "sha": "87c47e427a3f",
+   "repo": "acreetionos-code.github.io",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-31-0412",
+   "date": "2026-12-31",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/87c47e427a3fdb0ee945806a3f2b6481b148da14",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "f03048c7996e",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-31-0029",
+   "date": "2026-12-31",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/f03048c7996e4a68ecc718dae1d8dd11f954f2a4",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "04f81e4f4e45",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2026-12-31-0005",
+   "date": "2026-12-31",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/04f81e4f4e45bca6c56a5df0799116c559449677",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "98cfd8ba70c0",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
    "date": "2026-12-30",
-   "author": "cobra3282000",
-   "url": "https://github.com/AcreetionOS-Code/calamares-configs-desktops/commit/1eb1070a77ab88dc28596eafa7e8924747256ebf",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/98cfd8ba70c00358d265df5f0bcb7c557dcb91aa",
    "category": "system",
    "source": "GitHub"
   },
@@ -27,6 +57,16 @@
    "date": "2026-12-30",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/b866db16e86069f4232c02f1af59fc6bb4b4f207",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1eb1070a77ab",
+   "repo": "calamares-configs-desktops",
+   "message": "updating",
+   "date": "2026-12-30",
+   "author": "cobra3282000",
+   "url": "https://github.com/AcreetionOS-Code/calamares-configs-desktops/commit/1eb1070a77ab88dc28596eafa7e8924747256ebf",
    "category": "system",
    "source": "GitHub"
   },
@@ -91,16 +131,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "e1f242ef94a4",
-   "repo": "acreetionos-code.github.io",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-29-0121",
-   "date": "2026-12-29",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/e1f242ef94a46516ca5b28733b05132cdcbe607c",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "bb8fab341ea4",
    "repo": "acreetion-login-manager",
    "message": "Initial commit",
@@ -127,16 +157,6 @@
    "date": "2026-12-29",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos_website/commit/ddc9a05a14148874c993863c33c7645f09e0cd59",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "1c95b6c40a93",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-28",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/1c95b6c40a936d08cd95fff7afbb91edc53ba56b",
    "category": "system",
    "source": "GitHub"
   },
@@ -351,16 +371,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "beb43d5797bd",
-   "repo": "acreetionos_website",
-   "message": "intelligence sync: newsletter + wiki guides 2026-12-24-0604",
-   "date": "2026-12-24",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/beb43d5797bd71f89a882179ba79d149d995f7aa",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "f1f0abcd6f74",
    "repo": "fluorite",
    "message": "build: drop stale vpython3 .gn patch; use GNU patch for fuzz fallback",
@@ -441,16 +451,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "73f2d1ef0789",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-18-0029",
-   "date": "2026-12-18",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/73f2d1ef0789cd0fc54741097e082a1567b6e048",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "fea4cc29dd28",
    "repo": "acreetionos-cinnamon",
    "message": "backgrounds: Don't drop slideshow rotations when connectors are renamed",
@@ -477,36 +477,6 @@
    "date": "2026-12-16",
    "author": "Michael Webster",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon/commit/a4421eed08b95834fc7a34b7101aabe1695e14e8",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "88fce4c57952",
-   "repo": "Floorp",
-   "message": "Reject empty URL fragments in snapshot update drafts",
-   "date": "2026-12-15",
-   "author": "surapunoyousei",
-   "url": "https://github.com/spivanatalie64/Floorp/commit/88fce4c5795245e68c454eec20ba41d1dfcb41c1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "24caaa5cba59",
-   "repo": "Floorp",
-   "message": "Cover snapshot patch notifications and malformed stored machine versions",
-   "date": "2026-12-15",
-   "author": "surapunoyousei",
-   "url": "https://github.com/spivanatalie64/Floorp/commit/24caaa5cba59d2f33daff2fb467e8cfe4d8bf0d0",
-   "category": "security",
-   "source": "GitHub"
-  },
-  {
-   "sha": "26647e56b05a",
-   "repo": "Floorp",
-   "message": "Test signing archive digest with a one-bit change and unchanged size",
-   "date": "2026-12-15",
-   "author": "surapunoyousei",
-   "url": "https://github.com/spivanatalie64/Floorp/commit/26647e56b05a9af5aa50e74c3064fdc6af1d777a",
    "category": "system",
    "source": "GitHub"
   },
@@ -711,6 +681,26 @@
    "source": "GitHub"
   },
   {
+   "sha": "3ef7db92aad4",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(release): never create releases from the upload script",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/3ef7db92aad4ca541fe3215cc3a1f9882395bc0b",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "f732d3b78dd4",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(rpm): package the polkit policy file in %files",
+   "date": "2026-08-15",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/f732d3b78dd4a640fd8b1fb7aa6067a45a47dc33",
+   "category": "package",
+   "source": "GitHub"
+  },
+  {
    "sha": "3ccc3a91d63f",
    "repo": "acreetionos-code-acreetionos-terminal",
    "message": "chore: re-trigger GitLab mirror (deploy key fix)",
@@ -718,6 +708,76 @@
    "author": "Natalie Spiva",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/3ccc3a91d63f524ac8e752a773fa7c56e717cd09",
    "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "853a533f4c15",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(ci): RPM job host-based via tested script; flatpak dir path corrected",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/853a533f4c15e6ce1e990d0052fd4a4a24d07335",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a31d8f97e266",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(flatpak): build from the local checkout, not a stale broken git pin",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/a31d8f97e2666f8a39684f2237852cb5be29c1a9",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "67fb0be7f7a5",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(ci): guard beginFilterChange for Qt < 6.10 \u2014 fixes RPM and Flatpak builds",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/67fb0be7f7a53093bee07e8f69580f3a069b6e9e",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "d131aa9a51cd",
+   "repo": "AcreetionMediaWriter",
+   "message": "feat: default release mirror to iso.acreetionos.org (own CDN + US server)",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/d131aa9a51cda0da255a778e5fa98412df681638",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "1865d389cb59",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(release): rename 'Arch Linux' job ID \u2014 GitHub job IDs cannot contain spaces",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/1865d389cb59e751b1891f14961a2b55a3dcfca3",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "46bbdf1e92c2",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(release): ship stable tags as stable releases, not prereleases",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/46bbdf1e92c2dd54719e8a3277e8050061293c8a",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "3dd43f4134f9",
+   "repo": "AcreetionMediaWriter",
+   "message": "fix(releases): verify downloads, repair release pipeline, unbreak UI theme (5.4.1)",
+   "date": "2026-08-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/3dd43f4134f95073c2a0489d511a0c117d3d7fb8",
+   "category": "desktop",
    "source": "GitHub"
   },
   {
@@ -1021,6 +1081,16 @@
    "source": "GitHub"
   },
   {
+   "sha": "7928e1ef053e",
+   "repo": "AcreetionMediaWriter",
+   "message": "v5.4.0: Cinnamon Desktop Edition",
+   "date": "2026-06-13",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/7928e1ef053e5e1d4fdbd80a38cc51e8c3ac267d",
+   "category": "desktop",
+   "source": "GitHub"
+  },
+  {
    "sha": "29140fda5039",
    "repo": "acreetionos-code-acreetionos-terminal",
    "message": "Add GitLab CI pipeline",
@@ -1101,6 +1171,6 @@
    "source": "GitHub"
   }
  ],
- "count": 110,
- "updated": "2026-12-30T19:43:17.123573+00:00"
+ "count": 117,
+ "updated": "2026-12-31T06:49:28.653997+00:00"
 }
