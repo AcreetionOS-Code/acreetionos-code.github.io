@@ -1,0 +1,1 @@
+Why: index.html shipped the same meta keywords tag twice (different lists, both ending in the 'accredion' misspelling) and immutable.html shipped two conflicting keywords tags. Duplicate meta tags are noise; the crawler keeps one and the other is just a chance it picks the wrong list. Keeping the one list per page that actually describes the page and dropping the typo.
