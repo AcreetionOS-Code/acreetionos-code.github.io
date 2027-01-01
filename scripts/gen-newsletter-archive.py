@@ -24,6 +24,29 @@ ARCHIVE_DIR = os.path.join(ROOT_DIR, "newsletter-archive")
 BASE_URL = "https://acreetionos.org"
 
 
+def _trim_url(url):
+    """Pull sentence punctuation back off a URL the matcher swallowed (#685).
+
+    Newsletter bodies end sentences with a URL: "…at https://acreetionos.org/
+    docs.html." The old `[^\\s]+` pattern linked the period too, so 95 archive
+    pages shipped hrefs ending in `.` (404) or `,`, and one bolded sentence
+    (2026-08-19) even ate `).</strong>` because the pattern ran after the
+    <strong> tags were inserted. Keep `. , ; : ! ?` out of the URL, and a
+    closing `)` only when no `(` inside the URL balances it.
+    """
+    url = url.rstrip(".,;:!?")
+    while url.endswith(")") and url.count("(") < url.count(")"):
+        url = url[:-1].rstrip(".,;:!?")
+    return url
+
+
+def _linkify(match):
+    whole = match.group(0)
+    url = _trim_url(whole)
+    tail = whole[len(url):]
+    return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{url}</a>{tail}'
+
+
 def markdown_to_html(text):
     """Simple converter for newsletter markdown content to clean semantic HTML."""
     if not text:
@@ -47,11 +70,13 @@ def markdown_to_html(text):
             items_html = "".join(f"<li>{html.escape(item)}</li>" for item in items)
             out.append(f"<ul>{items_html}</ul>")
         else:
-            # Inline bold / code / links
+            # Inline bold / code / links. Linkify stops at "<" so it can't
+            # reach into the <strong>/<code> tags inserted just above; the
+            # trailing punctuation is trimmed and kept outside the anchor.
             clean = html.escape(p)
             clean = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", clean)
             clean = re.sub(r"`([^`]+)`", r"<code>\1</code>", clean)
-            clean = re.sub(r"(https?://[^\s]+)", r'<a href="\1" target="_blank" rel="noopener noreferrer">\1</a>', clean)
+            clean = re.sub(r"https?://[^\s<]+", _linkify, clean)
             out.append(f"<p>{clean}</p>")
     return "\n".join(out)
 
