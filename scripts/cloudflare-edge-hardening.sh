@@ -9,6 +9,8 @@
 #       frame-ancestors is ONLY delivered here (ignored inside <meta>).
 #   2. Cache Rules -> long-lived caching for static assets
 #      (css/js 30d, images/fonts 30d) overriding GitHub Pages' max-age=600.
+#      /sw.js and unversioned JS are excluded (issue #759) so a merged
+#      change is served immediately instead of 30 days stale.
 #   3. Single Redirects -> the retired-page and canonical-host redirects
 #      declared in the repo's `_redirects` (see the second WHY note below).
 #   4. Purge everything once at the end so new rules apply cleanly.
@@ -141,7 +143,24 @@ path_ = "/zones/%s/rulesets/phases/http_request_cache_settings/entrypoint" % ZON
 # NOTE: regex operator `matches` requires a Business plan — use ends_with().
 # IMPORTANT: ONE PUT with BOTH rules — each PUT replaces the entire
 # entrypoint, so sequential puts would silently drop earlier rules.
-css_js = "(%s)" % " or ".join(f'ends_with(http.request.uri.path, "{e}")' for e in (".css", ".js"))
+#
+# Dynamic JS must NOT be caught by the 30d css/js rule (issue #759). The
+# /sw.js exception exists in `_headers`, but GitHub Pages ignores `_headers`
+# and the old rule cached sw.js for 30 days — the pre-#756 file stayed live
+# after the merge. The other paths are the root JS files referenced without
+# a ?v= cache-buster in any HTML page; a 30d edge TTL freezes those after
+# every edit too. Excluded paths fall back to the origin Cache-Control (the
+# Worker sends no-cache for /sw.js and public,max-age=3600 for the rest).
+# starts_with("/page-") covers every page-*.js; keep the three exact names in
+# sync if a new unversioned root script is added.
+UNVERSIONED_JS = ("/faq-inline.js", "/index-carousel.js", "/index-community-stats.js")
+excluded_js = ["http.request.uri.path eq \"/sw.js\""] + [
+    f'http.request.uri.path eq "{p}"' for p in UNVERSIONED_JS
+] + ['starts_with(http.request.uri.path, "/page-")']
+css_js = "(%s) and not (%s)" % (
+    " or ".join(f'ends_with(http.request.uri.path, "{e}")' for e in (".css", ".js")),
+    " or ".join(excluded_js),
+)
 imgs = "(%s)" % " or ".join(
     f'ends_with(http.request.uri.path, "{e}")'
     for e in (".webp", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".woff", ".woff2"))
