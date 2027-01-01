@@ -1,0 +1,8 @@
+Why: #699 from the 2026-11-25 audit. Two of the three parts were already fixed since: <main id="main-content"> is on analytics/mirrors/newsletter/privacy from #719, and sidebar.css was retired with the pill nav (9eb9c8c) — styles.css carries the global :focus-visible. What was actually left:
+
+1. index.html opened <main id="main-content" class="content-feed"> at ~line 391 and NEVER closed it — the only page in the repo with <main> and no </main>. The community links, hosting container, sidebar div and the two trailing </div>s were all being swallowed / implicitly popped out of main. Added </main> right before the sidebar div (after #hosting-providers-container).
+2. The audit's "1 homepage image without non-empty alt" is the hidden #lightbox-img (alt=""); page-index-lightbox.js sets the real alt from the thumbnail when a slide opens, but the static attribute was empty. Gave it alt="AcreetionOS desktop screenshot".
+
+Not changed: rocket.svg pill logos keep alt="" — decorative, adjacent to the "AcreetionOS" wordmark text in the same link.
+
+Verified with html.parser: stack is empty at EOF (was ['html','body','div'] with main implicitly popped), <main> 1 open / 1 close, </main> appears before the sidebar div. Site-wide scan: only rocket.svg alts are empty now.
