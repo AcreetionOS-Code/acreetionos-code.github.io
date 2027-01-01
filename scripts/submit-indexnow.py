@@ -22,6 +22,9 @@ Notes:
       Bing Webmaster Tools flags a site whose pings arrive as one urlList
       batch ("IndexNow is in batch mode", Moderate) — streaming is the
       documented shape and is what their rate limiter expects (#801).
+    - One endpoint only: IndexNow engines share every submission with each
+      other, so posting the same URL to api.indexnow.org, bing.com and
+      yandex.com told Bing about it three times (#805).
 """
 
 import re
@@ -35,22 +38,21 @@ import urllib.request
 HOST = "acreetionos.org"
 KEY = "2e369f12018dcc78a68d9ed417f3a8b4"
 KEY_LOCATION = f"https://{HOST}/{KEY}.txt"
-ENDPOINTS = [
-    "https://api.indexnow.org/indexnow",
-    "https://www.bing.com/indexnow",
-    # Yandex's endpoint validates the key live and returns 202 on success —
-    # a useful canary when Bing holds a negative cache from an early
-    # submission (the site was pushed after the first ping, so Bing cached
-    # a 404 for the key file; it re-validates on its own schedule).
-    "https://yandex.com/indexnow",
-]
+# One endpoint, not three. IndexNow participating engines share every
+# submission with each other (indexnow.org: "submitted URLs will be
+# automatically shared with all other participating search engines"), so the
+# old api.indexnow.org + www.bing.com + yandex.com fan-out told Bing about
+# each URL three times. Bing Webmaster Tools' IndexNow page said 16.4K URLs
+# submitted in 21 hours while the runs only sent ~5.5K (21 runs x 262 URLs);
+# 21 x 262 x 3 = 16.5K — every duplicate counts against crawl quota (#805).
+# api.indexnow.org is the shared endpoint; the other two only showed up as a
+# live-key canary for an August 2026 Bing negative cache that is long gone.
+ENDPOINT = "https://api.indexnow.org/indexnow"
 
 # Streaming: one URL per HTTP request, and wait this long between URLs so
-# every endpoint gets at most 1 request/second. A urlList batch POST looks
+# the endpoint gets at most 1 request/second. A urlList batch POST looks
 # like a scrape to Bing and delays indexing — its Webmaster Tools
-# "Recommendations" panel reports "IndexNow is in batch mode" (#801). The
-# pacing is per URL: each endpoint is hit once per URL, so 1s here = 1
-# request/sec to each of the three endpoints.
+# "Recommendations" panel reports "IndexNow is in batch mode" (#801).
 STREAM_DELAY = 1.0
 
 # A 429 in a paced stream is transient, not a dead URL — retry the same URL
@@ -160,36 +162,27 @@ def submit_one(endpoint, url):
 
 
 def submit(urls):
-    """Stream the URL list: one request per URL per endpoint, paced.
+    """Stream the URL list: one request per URL, paced.
 
-    Replaces the old single urlList POST. A URL counts as delivered if ANY
-    endpoint accepted it (that is how the 403 negative-cache case stayed
-    green before — Yandex accepts the key live while Bing catches up). One
-    URL failing everywhere does not stop the rest of the stream, but it does
-    fail the run: a silent miss means no re-crawl for that page.
+    Replaces the old single urlList POST (one batch to each of three
+    endpoints). One URL failing does not stop the rest of the stream, but it
+    does fail the run: a silent miss means no re-crawl for that page.
     """
+    host = urllib.parse.urlparse(ENDPOINT).hostname
     missed = []
     for index, url in enumerate(urls, 1):
-        accepted = False
-        outcomes = []
-        for endpoint in ENDPOINTS:
-            ok, detail = submit_one(endpoint, url)
-            accepted = accepted or ok
-            host = urllib.parse.urlparse(endpoint).hostname
-            outcomes.append(f"{host} {detail}")
-        line = f"  [{index}/{len(urls)}] {url} -> " + ", ".join(outcomes)
-        if accepted:
+        ok, detail = submit_one(ENDPOINT, url)
+        line = f"  [{index}/{len(urls)}] {url} -> {host} {detail}"
+        if ok:
             print(line)
         else:
-            print(f"{line}  [FAILED everywhere]", file=sys.stderr)
+            print(f"{line}  [FAILED]", file=sys.stderr)
             missed.append(url)
-        # Space out the stream per endpoint — the delay is between URLs, and
-        # each endpoint gets exactly one request per URL.
+        # Space out the stream — one request per URL, STREAM_DELAY apart.
         if index < len(urls):
             time.sleep(STREAM_DELAY)
     if missed:
-        print("IndexNow submission FAILED: accepted by no endpoint: "
-              + ", ".join(missed), file=sys.stderr)
+        print("IndexNow submission FAILED: " + ", ".join(missed), file=sys.stderr)
         sys.exit(1)
 
 
