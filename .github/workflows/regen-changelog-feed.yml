@@ -16,6 +16,11 @@ permissions:
 
 jobs:
   regen:
+    # Canonical repo only. The mirror (AcreetionOS-Linux) receives this
+    # workflow with the code and its own schedule fires there too; when both
+    # sides commit changelog-feed.json/community-stats.json, main diverges and
+    # the mirror's fast-forward-only push gets rejected (issue #781).
+    if: github.repository == 'AcreetionOS-Code/acreetionos-code.github.io'
     runs-on: ubuntu-latest
 
     steps:

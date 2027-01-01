@@ -4,9 +4,41 @@
   <subtitle>Daily project updates from the AcreetionOS team — an independent, privacy-focused Arch Linux distribution.</subtitle>
   <link href="https://acreetionos.org/"/>
   <link rel="self" href="https://acreetionos.org/feed.xml"/>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>AcreetionOS Team</name><uri>https://acreetionos.org/about.html</uri></author>
   <id>tag:acreetionos.org,2026:feed</id>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 31, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-31.html"/>
+    <id>tag:acreetionos.org,2026-12-31:newsletter</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <published>2026-12-31T00:00:00Z</published>
+    <summary>AcreetionOS v1.0-2026.12 Released with Enhanced Security and Stability The latest release of AcreetionOS, version 1.0-2026.12, is now available for download from https://acreetionos.org/flash.html, bringing a safety buffer to the Arch Linux base with a beginner-friendly Cinnamon desktop. This releas…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 30, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-30.html"/>
+    <id>tag:acreetionos.org,2026-12-30:newsletter</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <published>2026-12-30T00:00:00Z</published>
+    <summary>AcreetionOS v1.0-2026.12 has been released, bringing a beginner-friendly Cinnamon desktop to the Arch Linux ecosystem with a unique safety buffer - every update is tested for a week before it reaches users, ensuring a stable and secure experience. This release is free and open source under the GPLv3…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 29, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-29.html"/>
+    <id>tag:acreetionos.org,2026-12-29:newsletter</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <published>2026-12-29T00:00:00Z</published>
+    <summary>AcreetionOS v1.0-2026.12 Released with Enhanced Security Features The latest release of AcreetionOS, version 1.0-2026.12, is now available for download from https://acreetionos.org/flash.html, bringing a safety buffer to the Arch Linux base and a beginner-friendly Cinnamon desktop. This release ensu…</summary>
+  </entry>
+  <entry>
+    <title>Daily AcreetionOS Update -- December 28, 2026</title>
+    <link href="https://acreetionos.org/newsletter-archive/2026-12-28.html"/>
+    <id>tag:acreetionos.org,2026-12-28:newsletter</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <published>2026-12-28T00:00:00Z</published>
+    <summary>AcreetionOS v1.0-2026.12 released with enhanced security features The latest release of AcreetionOS, version 1.0-2026.12, is now available for download from https://acreetionos.org/flash.html. This release brings a safety buffer to the Arch Linux base, providing a beginner-friendly Cinnamon desktop …</summary>
+  </entry>
   <entry>
     <title>Daily AcreetionOS Update -- December 24, 2026</title>
     <link href="https://acreetionos.org/newsletter-archive/2026-12-24.html"/>
@@ -1174,37 +1206,5 @@
     <updated>2026-07-30T00:00:00Z</updated>
     <published>2026-07-30T00:00:00Z</published>
     <summary>We need to generate a plain text newsletter with exactly 9 paragraphs, each paragraph 2-4 sentences. No markdown, no bullet lists. Should start with subject line like &#x27;Daily AcreetionOS Update - July 30, 2026&#x27;. Then 8 more paragraphs? Actually exactly 9 paragraphs total, including the subject line? …</summary>
-  </entry>
-  <entry>
-    <title>Daily AcreetionOS Update -- July 29, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-29.html"/>
-    <id>tag:acreetionos.org,2026-07-29:newsletter</id>
-    <updated>2026-07-29T00:00:00Z</updated>
-    <published>2026-07-29T00:00:00Z</published>
-    <summary>Daily AcreetionOS Update - July 29, 2026 Welcome to today&#x27;s edition of the AcreetionOS newsletter. We&#x27;ve got some exciting updates to share, including new security features in our GitLab repositories, progress on our web application manager, and some interesting developments in the broader Linux eco…</summary>
-  </entry>
-  <entry>
-    <title>Daily AcreetionOS Update -- July 28, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-28.html"/>
-    <id>tag:acreetionos.org,2026-07-28:newsletter</id>
-    <updated>2026-07-28T00:00:00Z</updated>
-    <published>2026-07-28T00:00:00Z</published>
-    <summary>Daily AcreetionOS Update - July 28, 2026. Hello AcreetionOS community, here&#x27;s what&#x27;s new today. This week we added secret detection to the .gitlab-ci.yml files across all repositories, ensuring that any accidental credentials are caught early. We also introduced SAST scanning to the CI pipeline, str…</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 27, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-27.html"/>
-    <id>tag:acreetionos.org,2026-07-27:newsletter</id>
-    <updated>2026-07-27T00:00:00Z</updated>
-    <published>2026-07-27T00:00:00Z</published>
-    <summary>Our continuous integration pipeline has been further refined with the implementation of per-pipeline staging directories and relative symlinks for the latest.iso, significantly improving the efficiency and reliability of our ISO build process, and you can learn more about our latest developments on …</summary>
-  </entry>
-  <entry>
-    <title>AcreetionOS Update — July 26, 2026</title>
-    <link href="https://acreetionos.org/newsletter-archive/2026-07-26.html"/>
-    <id>tag:acreetionos.org,2026-07-26:newsletter</id>
-    <updated>2026-07-26T00:00:00Z</updated>
-    <published>2026-07-26T00:00:00Z</published>
-    <summary>The AcreetionOS continuous integration pipeline has seen another significant refinement with the implementation of relative symlinks for the latest.iso, allowing it to resolve correctly on the host web root, and this improvement is now live on our website at https://acreetionos.org/. This follows cl…</summary>
   </entry>
 </feed>
