@@ -18,13 +18,18 @@ Notes:
     - Crawl quota: every IndexNow submission counts against Bing's crawl
       budget, so only submit changed/added URLs, not the whole site on a
       schedule. The default (sitemap URLs) is fine right after a big launch.
+    - Streamed, not batched: one URL per request, paced by STREAM_DELAY.
+      Bing Webmaster Tools flags a site whose pings arrive as one urlList
+      batch ("IndexNow is in batch mode", Moderate) — streaming is the
+      documented shape and is what their rate limiter expects (#801).
 """
 
-import json
 import re
 import subprocess
 import sys
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 HOST = "acreetionos.org"
@@ -39,6 +44,19 @@ ENDPOINTS = [
     # a 404 for the key file; it re-validates on its own schedule).
     "https://yandex.com/indexnow",
 ]
+
+# Streaming: one URL per HTTP request, and wait this long between URLs so
+# every endpoint gets at most 1 request/second. A urlList batch POST looks
+# like a scrape to Bing and delays indexing — its Webmaster Tools
+# "Recommendations" panel reports "IndexNow is in batch mode" (#801). The
+# pacing is per URL: each endpoint is hit once per URL, so 1s here = 1
+# request/sec to each of the three endpoints.
+STREAM_DELAY = 1.0
+
+# A 429 in a paced stream is transient, not a dead URL — retry the same URL
+# with a linear backoff before giving up on it.
+MAX_ATTEMPTS = 3
+BACKOFF_SECONDS = 5.0
 
 
 def load_urls_from_sitemap():
@@ -106,37 +124,72 @@ def changed_urls(before, after):
     return urls
 
 
-def submit(urls):
-    payload = json.dumps({
-        "host": HOST,
+def submit_one(endpoint, url):
+    """Stream one URL to one endpoint. Returns (accepted, detail).
+
+    The documented single-URL form — GET .../indexnow?url=…&key=…&keyLocation=…
+    — instead of a urlList POST, so Bing sees individual submissions as
+    changes occur rather than a batch. A 429 is retried with a linear backoff:
+    dropping the URL on the first rate-limit reply means it sits un-crawled
+    until the next push happens to touch it again.
+    """
+    query = urllib.parse.urlencode({
+        "url": url,
         "key": KEY,
         "keyLocation": KEY_LOCATION,
-        "urlList": urls,
-    }).encode()
-    results = []
-    for ep in ENDPOINTS:
+    })
+    request_url = f"{endpoint}?{query}"
+    for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            req = urllib.request.Request(
-                ep, data=payload,
-                headers={"Content-Type": "application/json; charset=utf-8"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                print(f"  {ep} -> HTTP {resp.status}")
-                results.append(True)
+            with urllib.request.urlopen(request_url, timeout=15) as resp:
+                return True, f"HTTP {resp.status}"
         except urllib.error.HTTPError as e:
-            print(f"  {ep} -> HTTP {e.code}: {e.read().decode()[:120]}")
-            results.append(False)
+            # 403 here usually means Bing hasn't accepted the key yet (new key
+            # file, or domain not verified in Bing Webmaster Tools) — it
+            # re-validates on its own schedule; it is not a URL problem.
+            if e.code == 429 and attempt < MAX_ATTEMPTS:
+                wait = BACKOFF_SECONDS * attempt
+                print(f"    429 from {endpoint} — retrying in {wait:.0f}s")
+                time.sleep(wait)
+                continue
+            detail = e.read().decode(errors="replace")[:120]
+            return False, f"HTTP {e.code}: {detail}"
         except Exception as e:
-            print(f"  {ep} -> ERROR: {e}")
-            results.append(False)
-    # Fail loudly if NO endpoint accepted — a silent miss means no re-crawl.
-    # Note: a 403 here usually means Bing hasn't accepted the key yet (new
-    # key file, or domain not yet verified in Bing Webmaster Tools). The
-    # Ping IndexNow workflow retries on every push, so this resolves once
-    # Bing's key-file crawl succeeds.
-    if not any(results):
-        print("IndexNow submission FAILED on all endpoints", file=sys.stderr)
+            return False, f"ERROR: {e}"
+    return False, "ERROR: retries exhausted"
+
+
+def submit(urls):
+    """Stream the URL list: one request per URL per endpoint, paced.
+
+    Replaces the old single urlList POST. A URL counts as delivered if ANY
+    endpoint accepted it (that is how the 403 negative-cache case stayed
+    green before — Yandex accepts the key live while Bing catches up). One
+    URL failing everywhere does not stop the rest of the stream, but it does
+    fail the run: a silent miss means no re-crawl for that page.
+    """
+    missed = []
+    for index, url in enumerate(urls, 1):
+        accepted = False
+        outcomes = []
+        for endpoint in ENDPOINTS:
+            ok, detail = submit_one(endpoint, url)
+            accepted = accepted or ok
+            host = urllib.parse.urlparse(endpoint).hostname
+            outcomes.append(f"{host} {detail}")
+        line = f"  [{index}/{len(urls)}] {url} -> " + ", ".join(outcomes)
+        if accepted:
+            print(line)
+        else:
+            print(f"{line}  [FAILED everywhere]", file=sys.stderr)
+            missed.append(url)
+        # Space out the stream per endpoint — the delay is between URLs, and
+        # each endpoint gets exactly one request per URL.
+        if index < len(urls):
+            time.sleep(STREAM_DELAY)
+    if missed:
+        print("IndexNow submission FAILED: accepted by no endpoint: "
+              + ", ".join(missed), file=sys.stderr)
         sys.exit(1)
 
 
@@ -158,5 +211,5 @@ if __name__ == "__main__":
     if not urls:
         print("no URLs (pass them as args or run from repo root)")
         sys.exit(1)
-    print(f"submitting {len(urls)} URLs to IndexNow...")
+    print(f"streaming {len(urls)} URL(s) to IndexNow — one request per URL...")
     submit(urls)
