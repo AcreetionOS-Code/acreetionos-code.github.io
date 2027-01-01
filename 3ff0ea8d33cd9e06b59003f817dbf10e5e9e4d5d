@@ -1,0 +1,7 @@
+Why: every <lastmod> in sitemap.xml was date.today(), so all 258 URLs claimed to have changed every single build — crawlers learn to ignore lastmod when it lies. Now each URL takes its date from git log -1 --format=%cs on that file; when git can't answer (shallow clone) lastmod is omitted rather than guessed, and intelligence-sync checks out with fetch-depth: 0 so CI can answer.
+
+Also fixed while in here:
+- /private-browsing-myths was 404 live (missing .html) and the real page wasn't listed at all.
+- /Reviews/index.html dropped; its canonical is /Reviews/ and both were listed.
+- Root pages are now discovered from disk (skip meta-refresh, noindex, non-HTML fragments) instead of a hand-kept list that had silently left 5 real pages out: announcement-2026-12.html, gitlab-migration.html, projects.html, reader.html, private-browsing-myths.html.
+- wiki.html deliberately NOT added: it 301s to wiki-ai.acreetionos.org -> wiki.acreetionos.org, which is already in sitemap_index.xml.
