@@ -1,0 +1,1 @@
+Why: after #786/#791 the deployed vhost drifted from the repo copy and the file still claimed it was not deployed. The server block is copied verbatim from the server so a future reader deploys what is actually running; header comment now states where it is deployed and how to redeploy the tree.
