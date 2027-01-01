@@ -20,18 +20,22 @@
       lastChecked: null,
       responseTime: null
     },
+    // GitLab is retired (gitlab.acreetionos.org was taken down 2026-12-07).
+    // GitHub is the one code home now and Actions does the ISO build/publish,
+    // so the status page checks the org and the build workflow instead of a
+    // host that no longer exists.
     {
-      name: 'GitLab',
-      url: 'https://gitlab.acreetionos.org',
-      icon: 'bi-gitlab',
+      name: 'GitHub',
+      url: 'https://github.com/AcreetionOS-Code/',
+      icon: 'bi-github',
       status: 'checking',
       statusText: 'Checking...',
       lastChecked: null,
       responseTime: null
     },
     {
-      name: 'GitLab (ISO Build & Publish)',
-      url: 'https://gitlab.acreetionos.org',
+      name: 'GitHub Actions (ISO Build & Publish)',
+      url: 'https://github.com/AcreetionOS-Code/build_acreetionos_iso/actions',
       icon: 'bi-gear',
       status: 'checking',
       statusText: 'Checking...',
