@@ -28,6 +28,22 @@ const PAGES = [
   '/wiki.html',
 ];
 
+// Every page loads consent-init.js, whose opt-in prompt is fixed to the
+// bottom of the viewport (z-index 9999) and sits on top of the wiki modal
+// controls these tests click (#784). Consent is not what the smoke suite is
+// testing: pre-seed an opt-in choice so no prompt renders, and stub GTM so
+// the grant path makes no request off the runner.
+test.beforeEach(async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/javascript',
+    body: '',
+  }));
+  await page.context().addCookies([
+    { name: 'acreetion-analytics-choice', value: 'granted', url: 'http://127.0.0.1:8823' },
+  ]);
+});
+
 test('homepage loads with a title', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/AcreetionOS/i);
