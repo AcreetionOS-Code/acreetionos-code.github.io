@@ -91,6 +91,15 @@ def is_indexable(html):
         return False
     if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', html, re.I):
         return False
+    # A canonical pointing at another host means the page itself says the real
+    # copy lives there (wiki.html -> https://wiki.acreetionos.org/). Listing it
+    # in acreetionos.org's sitemap contradicts its own canonical, and it 301s
+    # live anyway. Search Console already reports it as a 404.
+    m = re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)', html, re.I)
+    if m and "://" in m.group(1):
+        host = m.group(1).split("/", 3)[2].lower()
+        if host != "acreetionos.org":
+            return False
     # Fragments (carousel.html) have no closing </html>.
     return "</html>" in html.lower()
 
