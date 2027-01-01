@@ -35,7 +35,10 @@ SUBORDINATE_SITEMAPS = [
     (f"{BASE}/sitemap.xml", True),
     ("https://docs.acreetionos.org/sitemap.xml", False),
     ("https://wiki.acreetionos.org/sitemap.xml", False),
-    ("https://iso.acreetionos.org/sitemap.xml", False),
+    # iso.acreetionos.org is deliberately deindexed by scripts/mirror-robots-origin.sh
+    # (robots Disallow: / + X-Robots-Tag noindex, 2026-08-24). Advertising its
+    # sitemap here asks crawlers to read a host that blocks them — GSC showed it
+    # pending/errors:1 since the 2026-08-25 submission and never downloaded it.
 ]
 
 
