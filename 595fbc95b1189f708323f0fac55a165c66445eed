@@ -1,0 +1,7 @@
+Why: markdown_to_html() linkified with re.sub(r"(https?://[^\s]+)", ...) AFTER inserting <strong>/<code>, so the match swallowed sentence punctuation: hrefs ending in "." (224 matches in the JSON), "," (58) and ")" (8). 95 archive pages carried 195 broken hrefs (e.g. https://acreetionos.org/changelog.html. -> 404), and the bolded 2026-08-19 sentence produced href="https://acreetionos.org).</strong>" — literally broken HTML.
+
+Fix in scripts/gen-newsletter-archive.py: match stops at "<" ([^\s<]+) so it can't reach into the tags; _trim_url() strips [.,;:!?] and a ")" only while unbalanced ((https://...) parentheticals in the bodies, not URLs with real parens); _linkify() puts the trimmed punctuation back OUTSIDE the anchor. Regenerated all 213 archive pages.
+
+Diff: 251 lines across 106 pages — the punctuation fix everywhere, plus 4 pages (2026-12-28..31) whose raw analytics.ahrefs.com script tag was replaced by ../consent-init.js by the current template (same as the other 209 pages; #718 intent — they were written by an intelligence-sync run with a stale template).
+
+Verified: no href in newsletter-archive/ ends in [.,;:!?)] now; 2026-08-19 reads [acreetionos.org](<a href="https://acreetionos.org"...>...</a>).</strong>; 2026-12-24 parenthetical link keeps the ")" outside the anchor; 2026-06-08 punctuation sits after the anchor.
