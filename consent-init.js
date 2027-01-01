@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', function () {
 //   - Choice "declined": send the visitor to the no-analytics version of
 //     this site (noanalytic.acreetionos.org, same page) -- unless they are
 //     already on that host, so this can never redirect-loop.
+//   - Global Privacy Control on: do nothing at all -- no prompt, no GTM, no
+//     cookie, no redirect. GPC is an opt-out we honor (analytics.html §4), and
+//     it overrides any stored choice, including an older "granted".
 // The choice is remembered in one first-party cookie,
 // acreetion-analytics-choice. On acreetionos.org (and its subdomains) the
 // cookie is set for .acreetionos.org so the no-analytics version shares it;
@@ -171,6 +174,12 @@ document.addEventListener('DOMContentLoaded', function () {
     banner.appendChild(actions);
     document.body.appendChild(banner);
   }
+
+  // GPC wins over the cookie and the prompt. A visitor whose browser sends
+  // Global Privacy Control (Sec-GPC: 1 -> navigator.globalPrivacyControl)
+  // has opted out; don't prompt them, don't set a cookie, don't move them off
+  // the page, and never load GTM -- the denied defaults above stay denied.
+  if (navigator.globalPrivacyControl === true) return;
 
   var choice = readChoice();
   if (choice === 'granted') {
