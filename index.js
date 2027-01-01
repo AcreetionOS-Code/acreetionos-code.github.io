@@ -4,7 +4,7 @@
 // Website: https://acreetionos.org
 // This worker provides:
 //   GET  /api/news    — aggregates AcreetionOS news from GitHub, GitLab, and RSS, generates articles with AI
-//   POST /api/chat    — server-side AI chat (supports OpenRouter and opencode-go models)
+//   POST /api/chat    — server-side AI chat (Workers AI free tier)
 //   GET  /api/counter — returns current active user count
 //   POST /api/counter — increments and returns new count
 //
@@ -29,18 +29,9 @@ import {
   sharedLimit, sharedReplay, enqueueMail,
 } from './storage.js';
 
-const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 // opencode-go API — set OPENCODE_GO_API_KEY and OPENCODE_GO_BASE_URL in worker secrets
 // OPENCODE_GO_BASE_URL defaults to https://opencode-go.ai/api/v1 if not set
 const OPENCODE_GO_BASE_URL = 'https://api.opencode.ai';
-// Training opt-out headers — tells providers this is user data, NOT for training.
-// OpenRouter itself doesn't train on API traffic, but downstream providers may.
-// These headers are advisory; the safest guarantee is using privacy-respecting models.
-const TRAINING_OPTOUT_HEADERS = {
-  'X-Training-Opt-Out': 'true',
-  'X-Data-Classification': 'confidential',
-  'X-Content-Type-Options': 'nosniff',
-};
 // Prepend a no-training instruction to messages — tells the MODEL directly not to train.
 // This is injected at the Worker level so no client can bypass it, even with bad actors.
 const NO_TRAIN_MSG = {
@@ -52,25 +43,6 @@ function injectNoTrain(messages) {
   // Prepend our no-train instruction as the first system message
   return [NO_TRAIN_MSG, ...messages];
 }
-// Explicitly whitelisted free models only — no wildcards, no injection.
-// Uses openrouter/free as default which auto-routes to the best free model available.
-const FREE_MODELS = new Set([
-  'openrouter/free',
-  'google/gemma-4-26b-a4b-it:free',
-  'google/gemma-4-31b-it:free',
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'meta-llama/llama-3.2-3b-instruct:free',
-  'qwen/qwen3-coder:free',
-  'qwen/qwen3-next-80b-a3b-instruct:free',
-  'nousresearch/hermes-3-llama-3.1-405b:free',
-  'openai/gpt-oss-20b:free',
-  'nvidia/nemotron-3-super-120b-a12b:free',
-  'nvidia/nemotron-3-nano-30b-a3b:free',
-  'nvidia/nemotron-3-ultra-550b-a55b:free',
-  'cognitivecomputations/dolphin-mistral-24b-venice-edition:free',
-]);
-const DEFAULT_MODEL = 'openrouter/free';
-
 // System context so the free-router model can actually answer about AcreetionOS.
 const ACRETION_SYSTEM = [
   'You are the AcreetionOS assistant.',
@@ -168,9 +140,9 @@ function getClientIP(request) {
 
 // Tier 1 (38u): read-only AI endpoints get a shared, persistent per-IP budget
 // instead of a captcha. Fails OPEN when the store is unconfigured — these
-// endpoints mutate nothing, and per the epic they are cost problems (OpenRouter
-// free quota), not security boundaries. The in-worker map still runs first so
-// obvious floods die without a store round trip.
+// endpoints mutate nothing, and per the epic they are cost problems (Workers AI
+// free-tier neuron budget), not security boundaries. The in-worker map still
+// runs first so obvious floods die without a store round trip.
 async function aiBudgetAllow(env, route, request, messages) {
   const ip = getClientIP(request);
   if (localRateLimit(`aib:${route}:${ip}`, 12, 10 * LIMIT_WINDOW_MS_DEFAULT)) return false;
@@ -223,7 +195,7 @@ function securityHeaders(nonce) {
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Cross-Origin-Opener-Policy': 'same-origin',
     'Cross-Origin-Embedder-Policy': 'require-corp',
-    'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://ajax.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com"
+    'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://ajax.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com"
   };
 }
 
@@ -274,7 +246,9 @@ async function persistCount(env) {
 
 async function handleNews(env) {
   const GH_ORG = 'AcreetionOS-Code';
-  const GL_HOST = 'gitlab.acreetionos.org';
+  // GitLab is retired (gitlab.acreetionos.org was taken down 2026-12-07). The
+  // old fetch here hit a dead host on every request and silently returned
+  // nothing; dropping it removes a guaranteed-failing upstream from the feed.
   const RSS_FEEDS = [
     'https://news.google.com/rss/search?q=%22AcreetionOS%22&hl=en-US&gl=US&ceid=US:en',
     'https://news.google.com/rss/search?q=AcreetionOS+Arch+Linux&hl=en-US&gl=US&ceid=US:en',
@@ -286,7 +260,7 @@ async function handleNews(env) {
   ];
 
   try {
-    const [gh, gl, rss] = await Promise.all([
+    const [gh, rss] = await Promise.all([
       (async () => {
         try {
           const reposRes = await fetch('https://api.github.com/orgs/' + GH_ORG + '/repos?per_page=50&sort=pushed', { headers: { 'User-Agent': CHROME_UA } });
@@ -318,28 +292,6 @@ async function handleNews(env) {
         } catch (e) { return []; }
       })(),
       (async () => {
-        try {
-          const projectsRes = await fetch('https://' + GL_HOST + '/api/v4/projects?per_page=50&order_by=last_activity_at', { headers: { 'User-Agent': CHROME_UA } });
-          if (!projectsRes.ok) return [];
-          const projects = await projectsRes.json();
-          const projFetches = projects.slice(0, 50).map(proj =>
-            fetch('https://' + GL_HOST + '/api/v4/projects/' + proj.id + '/repository/commits?per_page=2', { headers: { 'User-Agent': CHROME_UA } })
-              .then(async (commitsRes) => {
-                const items = [];
-                if (commitsRes.ok) {
-                  const commits = await commitsRes.json();
-                  for (const c of commits) {
-                    items.push({ type: 'commit', repo: proj.path_with_namespace || proj.name, message: c.title || c.message || '', author: c.author_name || 'Unknown', date: c.created_at, url: c.web_url || ('https://' + GL_HOST + '/' + proj.path_with_namespace + '/-/commit/' + c.id), source: 'GitLab' });
-                  }
-                }
-                return items;
-              }).catch(() => [])
-          );
-          const nested = await Promise.all(projFetches);
-          return nested.flat();
-        } catch (e) { return []; }
-      })(),
-      (async () => {
         const feedFetches = RSS_FEEDS.map(feedUrl =>
           fetch(feedUrl, { headers: { 'User-Agent': CHROME_UA } })
             .then(async (res) => {
@@ -361,18 +313,42 @@ async function handleNews(env) {
       })()
     ]);
 
-    const directArticles = gh.filter(a => a.type === 'release').slice(0, 3).concat(gl.slice(0, 2)).concat(rss.slice(0, 4)).slice(0, 6).map(item => ({
-      type: 'direct',
-      title: item.type === 'release' ? item.name + ' released' : item.message || 'AcreetionOS update',
-      desc: item.desc || item.message || 'Recent activity from ' + item.source,
-      tag: item.type === 'release' ? 'Release' : 'Community',
-      tagClass: item.type === 'release' ? 'tag-release' : 'tag-community',
-      url: item.url || 'https://acreetionos.org',
-      source: item.source || 'acreetionos.org',
-      date: item.date
-    }));
+    // Dedupe by URL (or type+repo+message when there is no link) so the same
+    // commit cannot be offered twice — once as a release/commit and again as
+    // a headline — and so the digest does not pad itself with repeats.
+    const dedupe = (items) => {
+      const seen = new Set();
+      return items.filter((item) => {
+        const key = item.url || [item.type, item.repo, item.message || item.name].join('|');
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
 
-    const activityData = [...gh, ...gl, ...rss].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    // Project-owned activity ranks above generic RSS. The old order let an
+    // "Arch Linux news" headline beat an AcreetionOS release, which is how
+    // unrelated upstream news ended up leading the AcreetionOS digest.
+    const releases = dedupe(gh.filter(a => a.type === 'release'));
+    const commits = dedupe(gh.filter(a => a.type === 'commit'));
+    const rssItems = dedupe(rss);
+
+    const directArticles = releases.slice(0, 3)
+      .concat(commits.slice(0, 2))
+      .concat(rssItems.slice(0, 2))
+      .slice(0, 6)
+      .map(item => ({
+        type: 'direct',
+        title: item.type === 'release' ? item.name + ' released' : item.message || 'AcreetionOS update',
+        desc: item.desc || item.message || 'Recent activity from ' + item.source,
+        tag: item.type === 'release' ? 'Release' : (item.type === 'commit' ? 'Development' : 'News'),
+        tagClass: item.type === 'release' ? 'tag-release' : 'tag-community',
+        url: item.url || 'https://acreetionos.org',
+        source: item.source || 'acreetionos.org',
+        date: item.date
+      }));
+
+    const activityData = dedupe([...gh, ...rss]).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
     return new Response(JSON.stringify({
       articles: directArticles,
@@ -908,8 +884,11 @@ async function handleHostingSubscribe(request, env) {
 }
 
 async function handleHostingUnsubscribe(request, env) {
-  const email = request.url.searchParams?.get?.('email') || '';
-  const token = request.url.searchParams?.get?.('token') || '';
+  // Same string-not-URL bug as handleNewsletterUnsubscribe (#760): every
+  // hosting unsubscribe link ever mailed answered 400.
+  const params = new URL(request.url).searchParams;
+  const email = params.get('email') || '';
+  const token = params.get('token') || '';
   if (!email || !token) return new Response(JSON.stringify({ error: 'email and token required' }), { status: 400, headers: corsHeaders({ headers: { get: () => '' } }) });
   const record = await getSubscriber(env, 'hosting', email);
   if (!record) return new Response(JSON.stringify({ error: 'Subscriber not found' }), { status: 404, headers: corsHeaders({ headers: { get: () => '' } }) });
@@ -982,7 +961,10 @@ async function subscribeWithDoubleOptIn(request, env, list) {
       ? 'Confirm your AcreetionOS newsletter subscription'
       : 'Confirm your AcreetionOS hosting updates subscription';
     const queued = await enqueueMail(env, {
-      id: `${list}-confirm-${token}`,
+      // db-api caps mail-queue ids at 64 chars (#760). The token alone is 48
+      // hex, so "newsletter-confirm-"+token was 67 and the shim answered 400
+      // "id required" — keep the prefix short ("nl"=11, "hosting"=16, ≤64).
+      id: `${list === 'newsletter' ? 'nl' : 'hosting'}-confirm-${token}`,
       kind: 'confirm',
       toEmail: email,
       payload: { list, token, subject, body: confirmEmailBody(subject, confirmUrl, unsubscribeUrl) },
@@ -1036,8 +1018,12 @@ async function subscribeConfirm(env, list, landing, token) {
 }
 
 async function handleNewsletterUnsubscribe(request, env) {
-  const email = request.url.searchParams?.get?.('email') || '';
-  const token = request.url.searchParams?.get?.('token') || '';
+  // request.url is a string, not a URL object — `.searchParams` was always
+  // undefined, so every unsubscribe link ever mailed came back 400 (#760).
+  // Parse it for real.
+  const params = new URL(request.url).searchParams;
+  const email = params.get('email') || '';
+  const token = params.get('token') || '';
   if (!email || !token) return new Response(JSON.stringify({ error: 'email and token required' }), { status: 400, headers: corsHeaders({ headers: { get: () => '' } }) });
   const record = await getSubscriber(env, 'newsletter', email);
   if (!record) return new Response(JSON.stringify({ error: 'Subscriber not found' }), { status: 404, headers: corsHeaders({ headers: { get: () => '' } }) });
@@ -1076,53 +1062,7 @@ async function handleNewsletterSubscribers(env) {
 
 const GH_ORG = 'AcreetionOS-Code';
 
-// Primary source for /api/community/stats: the hourly projects-feed
-// poller (workspace/projects-framework/poller.py) computes the real
-// totals server-side from the GitHub and GitLab REST APIs across all
-// four sources -- the AcreetionOS-Code org, spivanatalie64,
-// cobra3282000, and the GitLab acreetionos-code group -- and publishes
-// them, in this endpoint's response shape, at the feed URL below.
-// The previous behaviour (this Worker calling api.github.com live and
-// unauthenticated on every request) is rate-limited by GitHub from
-// shared Worker egress IPs almost all of the time, so the endpoint
-// served all-zero totals with empty repos/members arrays as its
-// normal state. The live computation is kept as a fallback, used only
-// when the feed is unreachable or malformed.
-const COMMUNITY_STATS_FEED_URL = 'https://testing.acreetionos.org/community-stats.json';
-
 async function handleCommunityStats(env) {
-  try {
-    const feedRes = await fetch(COMMUNITY_STATS_FEED_URL, {
-      headers: { 'User-Agent': 'AcreetionOS-Stats/1.0' },
-      signal: AbortSignal.timeout(8000),
-    }).catch(() => null);
-    if (feedRes && feedRes.ok) {
-      const feed = await feedRes.json();
-      if (feed && feed.totals && feed.totals.repos > 0 && Array.isArray(feed.repos) && Array.isArray(feed.members)) {
-        return new Response(JSON.stringify({
-          repos: feed.repos,
-          members: feed.members,
-          totals: {
-            repos: feed.totals.repos || 0,
-            stars: feed.totals.stars || 0,
-            forks: feed.totals.forks || 0,
-            open_issues: feed.totals.open_issues || 0,
-            members: feed.totals.members || 0,
-            recent_commits: feed.totals.recent_commits || 0,
-          },
-          latest_release: feed.latest_release || null,
-          builds: feed.builds || {},
-          updated: feed.updated || new Date().toISOString(),
-        }), {
-          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', ...corsHeaders({ headers: { get: () => '' } }) }
-        });
-      }
-    }
-  } catch (e) {}
-  return handleCommunityStatsLive(env);
-}
-
-async function handleCommunityStatsLive(env) {
   try {
     const [reposRes, membersRes] = await Promise.all([
       fetch('https://api.github.com/orgs/' + GH_ORG + '/repos?per_page=50&sort=pushed', {
@@ -1432,66 +1372,114 @@ ${document.text}
   }
 }
 
-async function handleChangelog(env) {
+async function handleChangelog(env, request) {
+  // Changelog built live from the public GitHub API.
+  //
+  // History: this handler previously read commits from
+  // gitlab.acreetionos.org, which was shut down on 2026-12-07. That host
+  // now serves a static HTML "moved to GitHub" page with HTTP 200, so
+  // res.ok was true and res.json() threw "Unexpected token '<' ..." --
+  // the HTTP 500 this endpoint used to return. GitLab is gone and is
+  // never fetched again. The durable source is GitHub, where the
+  // projects actually live now: the AcreetionOS-Code org plus Natalie's
+  // own account (spivanatalie64), matching the repo-committed
+  // changelog-feed.json entries (all source: "GitHub").
+  //
+  // Degradation contract: any upstream failure (non-200, non-JSON,
+  // timeout) skips that source/repo. If no entries can be built at
+  // all, the endpoint returns a clean JSON 502 -- never a 500 leaking
+  // a parse error.
+  const json502 = () => new Response(JSON.stringify({ error: 'Changelog upstream unavailable', entries: [], count: 0 }), {
+    status: 502, headers: { 'Content-Type': 'application/json', ...corsHeaders({ headers: { get: () => '' } }) }
+  });
   try {
     const entries = [];
     const seen = new Set();
+    const ghHeaders = { 'User-Agent': 'AcreetionOS-Changelog/1.0', 'Accept': 'application/vnd.github+json' };
+    if (env && env.GH_TOKEN) ghHeaders['Authorization'] = 'Bearer ' + env.GH_TOKEN;
 
-    async function fetchGitLabUserProjects(username) {
-      const userRes = await fetch('https://gitlab.acreetionos.org/api/v4/users?username=' + encodeURIComponent(username), {
-        headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!userRes.ok) return [];
-      const users = await userRes.json();
-      const user = Array.isArray(users) ? users[0] : null;
-      if (!user || !user.id) return [];
-
-      const projectsRes = await fetch('https://gitlab.acreetionos.org/api/v4/users/' + user.id + '/projects?per_page=20&order_by=last_activity_at&sort=desc', {
-        headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!projectsRes.ok) return [];
-      return await projectsRes.json();
+    async function fetchGitHubJson(url, useAuth) {
+      const headers = useAuth ? ghHeaders : { 'User-Agent': ghHeaders['User-Agent'], 'Accept': ghHeaders['Accept'] };
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(10000) }).catch(() => null);
+      if (!res || !res.ok) return null;
+      const data = await res.json().catch(() => null);
+      return Array.isArray(data) ? data : null;
     }
 
-    async function fetchGitLabCommits(project) {
-      const commitsRes = await fetch('https://gitlab.acreetionos.org/api/v4/projects/' + project.id + '/repository/commits?per_page=10', {
-        headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' },
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!commitsRes.ok) return [];
-      return await commitsRes.json();
+    // Last-resort fallback: the repo-committed changelog feed (same
+    // entry shape, all source: "GitHub", generated from these same
+    // GitHub commits; last generated 2026-12-20, so it is stale but
+    // real). Raw GitHub content is not subject to api.github.com
+    // rate limits, which matters because unauthenticated API calls
+    // from shared Cloudflare egress IPs are frequently rate-limited
+    // (observed live 2026-12-22: API path yielded no entries in the
+    // Worker while succeeding from a residential IP).
+    async function fetchFallbackFeed() {
+      const urls = [
+        'https://raw.githubusercontent.com/' + GH_ORG + '/acreetionos-code.github.io/main/changelog-feed.json',
+        'https://cdn.jsdelivr.net/gh/' + GH_ORG + '/acreetionos-code.github.io@main/changelog-feed.json',
+      ];
+      for (const feedUrl of urls) {
+        const res = await fetch(feedUrl, { headers: { 'User-Agent': 'AcreetionOS-Changelog/1.0' }, signal: AbortSignal.timeout(10000) }).catch(() => null);
+        if (!res || !res.ok) continue;
+        const data = await res.json().catch(() => null);
+        if (data && Array.isArray(data.entries) && data.entries.length > 0) return data;
+      }
+      return null;
     }
 
-    const gitlabUsers = ['cobra3282000', 'natalie'];
-    const projectGroups = await Promise.all(gitlabUsers.map(fetchGitLabUserProjects));
-
-    for (let ui = 0; ui < projectGroups.length; ui++) {
-      const username = gitlabUsers[ui];
-      const projects = (projectGroups[ui] || []).slice(0, 10);
-      const commitGroups = await Promise.all(projects.map(fetchGitLabCommits));
-
-      for (let pi = 0; pi < commitGroups.length; pi++) {
-        const project = projects[pi];
-        for (const c of commitGroups[pi]) {
-          const sha = (c.id || '').slice(0, 12);
+    const sources = [
+      { kind: 'orgs', slug: GH_ORG },
+      { kind: 'users', slug: 'spivanatalie64' },
+    ];
+    // Try the GitHub API unauthenticated first, then with GH_TOKEN if
+    // one is configured: a token that is invalid for api.github.com
+    // must not poison an otherwise working unauthenticated path, and
+    // vice versa.
+    const authModes = (env && env.GH_TOKEN) ? [false, true] : [false];
+    for (const useAuth of authModes) {
+      if (entries.length > 0) break;
+      for (const source of sources) {
+      const repos = await fetchGitHubJson('https://api.github.com/' + source.kind + '/' + source.slug + '/repos?per_page=30&sort=pushed', useAuth);
+      if (!repos) continue;
+      const topRepos = repos.slice(0, 8);
+      const commitGroups = await Promise.all(topRepos.map(repo =>
+        fetchGitHubJson('https://api.github.com/repos/' + repo.full_name + '/commits?per_page=10', useAuth)
+      ));
+      for (let pi = 0; pi < topRepos.length; pi++) {
+        const repo = topRepos[pi];
+        for (const c of (commitGroups[pi] || [])) {
+          const sha = (c.sha || '').slice(0, 12);
           if (!sha || seen.has(sha)) continue;
           seen.add(sha);
-          const msg = (c.title || c.message || '').split('\n')[0].trim();
+          const commit = c.commit || {};
+          const msg = (commit.message || '').split('\n')[0].trim();
           if (!msg || msg.startsWith('Merge')) continue;
+          const when = (commit.author && commit.author.date) || (commit.committer && commit.committer.date) || '';
           entries.push({
             sha,
-            repo: (project.path_with_namespace || project.name || '').replace(username + '/', ''),
+            repo: repo.name || '',
             message: msg,
-            date: (c.created_at || c.committed_date || '').slice(0, 10),
-            author: c.author_name || '',
-            url: c.web_url || '',
+            date: when.slice(0, 10),
+            author: (commit.author && commit.author.name) || '',
+            url: c.html_url || '',
             category: categorizeCommit(msg),
-            source: 'GitLab',
+            source: 'GitHub',
           });
         }
       }
+    }
+    }
+
+    if (entries.length === 0) {
+      const feed = await fetchFallbackFeed();
+      if (feed) {
+        const top = feed.entries.slice(0, 50);
+        return new Response(JSON.stringify({ entries: top, count: top.length, updated: feed.updated || new Date().toISOString(), source: 'changelog-feed.json (fallback)' }), {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600', ...corsHeaders({ headers: { get: () => '' } }) }
+        });
+      }
+      return json502();
     }
 
     entries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -1501,9 +1489,7 @@ async function handleChangelog(env) {
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600', ...corsHeaders({ headers: { get: () => '' } }) }
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: e.message, entries: [], count: 0 }), {
-      status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders({ headers: { get: () => '' } }) }
-    });
+    return json502();
   }
 }
 
@@ -2825,6 +2811,354 @@ async function checkRegisteredMirrors(env) {
 }
 
 
+function decodeEntitiesAr(text) {
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', copy: '(c)', reg: '(r)', trade: 'TM', hellip: '...', mdash: '--', ndash: '-', lsquo: "'", rsquo: "'", ldquo: '"', rdquo: '"', laquo: '<<', raquo: '>>', times: 'x', deg: 'deg', hearts: '\u2665', rarr: '\u2192', larr: '\u2190', bull: '-', middot: '-', check: '\u2713', star: '*' };
+  return String(text).replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, (all, entity) => {
+    if (entity[0] === '#') {
+      const v = entity[1].toLowerCase() === 'x' ? parseInt(entity.slice(2), 16) : parseInt(entity.slice(1), 10);
+      return Number.isFinite(v) ? String.fromCodePoint(v) : all;
+    }
+    const k = entity.toLowerCase();
+    return Object.prototype.hasOwnProperty.call(named, k) ? named[k] : all;
+  });
+}
+
+function stripTagsAr(s) {
+  return decodeEntitiesAr(String(s).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function absUrlAr(href, pageUrl) {
+  if (!href) return '';
+  try { return new URL(decodeEntitiesAr(String(href).trim()), pageUrl).toString(); } catch (e) { return href; }
+}
+
+function stripJunkContainersAr(html) {
+  // Remove navigation / chrome containers that are <div>/<section> rather
+  // than semantic <nav>/<header>/<footer> (this site's floating pill nav is
+  // <div class="pill-top"> plus a duplicate <div class="pill-mobile-panel">).
+  // Removal is depth-balanced for the container's own tag name.
+  let out = String(html);
+  const junkRe = /pill|sidebar|cookie|navigation|main-menu|site-header|site-footer|(^|[\s_-])nav([\s_-]|$)/i;
+  let changed = true;
+  let guard = 0;
+  while (changed && guard++ < 20) {
+    changed = false;
+    const openRe = /<(div|section)\b[^>]*>/gi;
+    let m;
+    while ((m = openRe.exec(out)) !== null) {
+      const attrs = m[0];
+      const attrVals = [];
+      const avRe = /(?:class|id)\s*=\s*"([^"]*)"|(?:class|id)\s*=\s*'([^']*)'/gi;
+      let av;
+      while ((av = avRe.exec(attrs)) !== null) attrVals.push(av[1] || av[2] || '');
+      if (!attrVals.some(v => junkRe.test(v))) continue;
+      const tag = m[1].toLowerCase();
+      const tagRe = new RegExp('<\\/?' + tag + '\\b[^>]*>', 'gi');
+      tagRe.lastIndex = m.index;
+      let depth = 0, end = -1, tm;
+      while ((tm = tagRe.exec(out)) !== null) {
+        const isClose = tm[0].startsWith('</');
+        const selfClose = /\/>$/.test(tm[0]);
+        if (isClose) { depth--; if (depth === 0) { end = tagRe.lastIndex; break; } }
+        else if (!selfClose) depth++;
+      }
+      if (end === -1) break;
+      out = out.slice(0, m.index) + ' ' + out.slice(end);
+      changed = true;
+      break;
+    }
+  }
+  return out;
+}
+
+function htmlToMarkdown(html, pageUrl) {
+  let src = String(html || '');
+  const titleMatch = src.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = titleMatch ? stripTagsAr(titleMatch[1]) : '';
+
+  // Isolate content: use <body> when present (nav/header/footer/aside are
+  // stripped below). Preferring <main> was tried first and truncated pages
+  // like the homepage, whose sections continue after </main>.
+  let body = src;
+  const bodyMatch = src.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  if (bodyMatch) body = bodyMatch[1];
+
+  body = stripJunkContainersAr(body);
+  body = body
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|canvas|nav|header|footer|aside|form|iframe|template|button|select|textarea|input)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(script|style|noscript|svg|canvas|nav|header|footer|aside|form|iframe|template|button|select|textarea)\b[^>]*\/?>/gi, ' ')
+    .replace(/<input\b[^>]*\/?>/gi, ' ');
+
+  // Preserve <pre> blocks via placeholders.
+  const preBlocks = [];
+  body = body.replace(/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi, (m, inner) => {
+    preBlocks.push(stripTagsAr(inner));
+    return '\n\n\u0001PRE' + (preBlocks.length - 1) + '\u0001\n\n';
+  });
+
+  // Images (before links: an <a> may wrap an <img>).
+  body = body.replace(/<img\b[^>]*>/gi, (tag) => {
+    const altM = tag.match(/alt\s*=\s*"([^"]*)"/i) || tag.match(/alt\s*=\s*'([^']*)'/i);
+    const srcM = tag.match(/src\s*=\s*"([^"]*)"/i) || tag.match(/src\s*=\s*'([^']*)'/i);
+    if (!srcM) return '';
+    if (srcM[1].includes('/cdn-cgi/')) return '';
+    return '![' + (altM ? decodeEntitiesAr(altM[1]) : '') + '](' + absUrlAr(srcM[1], pageUrl) + ')';
+  });
+
+  // Links.
+  body = body.replace(/<a\b[^>]*href\s*=\s*"([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (m, href, inner) => {
+    const text = stripTagsAr(inner) || decodeEntitiesAr(href);
+    const url = absUrlAr(href, pageUrl);
+    if (!url || url.startsWith('javascript:')) return text;
+    if (url.includes('/cdn-cgi/')) return '';
+    // An image-only link already became markdown above; keep it bare.
+    if (text.startsWith('![')) return text;
+    return '[' + text + '](' + url + ')';
+  });
+  body = body.replace(/<a\b[^>]*href\s*=\s*'([^']*)'[^>]*>([\s\S]*?)<\/a>/gi, (m, href, inner) => {
+    const text = stripTagsAr(inner) || decodeEntitiesAr(href);
+    const url = absUrlAr(href, pageUrl);
+    if (!url || url.startsWith('javascript:')) return text;
+    if (url.includes('/cdn-cgi/')) return '';
+    if (text.startsWith('![')) return text;
+    return '[' + text + '](' + url + ')';
+  });
+
+  // Inline emphasis and code.
+  body = body
+    .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, inner) => { const x = stripTagsAr(inner); return x ? '**' + x + '**' : ''; })
+    .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, inner) => { const x = stripTagsAr(inner); return x ? '*' + x + '*' : ''; })
+    .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (m, inner) => { const x = stripTagsAr(inner); return x ? '`' + x + '`' : ''; });
+
+  // Tables: rows of pipe-joined cells, header separator after first row.
+  body = body.replace(/<table\b[^>]*>([\s\S]*?)<\/table>/gi, (m, inner) => {
+    const rows = [];
+    const rowRe = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
+    let rm;
+    while ((rm = rowRe.exec(inner)) !== null) {
+      const cells = [];
+      const cellRe = /<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi;
+      let cm;
+      while ((cm = cellRe.exec(rm[1])) !== null) cells.push(stripTagsAr(cm[1]));
+      if (cells.length) rows.push('| ' + cells.join(' | ') + ' |');
+    }
+    if (!rows.length) return ' ' + stripTagsAr(inner) + ' ';
+    const cols = (rows[0].match(/\|/g) || []).length - 1;
+    const sep = '| ' + Array(Math.max(cols, 1)).fill('---').join(' | ') + ' |';
+    return '\n\n' + rows[0] + '\n' + sep + (rows.length > 1 ? '\n' + rows.slice(1).join('\n') : '') + '\n\n';
+  });
+
+  // Lists: convert each list block, numbering ordered items.
+  body = body.replace(/<(ul|ol)\b[^>]*>([\s\S]*?)<\/\1>/gi, (m, kind, inner) => {
+    let n = 0;
+    const items = inner.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (lm, item) => {
+      n++;
+      const prefix = kind.toLowerCase() === 'ol' ? n + '. ' : '- ';
+      return '\n' + prefix + stripTagsAr(item.replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, '$1')) + '\n';
+    });
+    return '\n' + items + '\n';
+  });
+
+  // Headings, blockquotes, rules, breaks, paragraphs and block boundaries.
+  body = body
+    .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (m, lvl, inner) => '\n\n' + '#'.repeat(Number(lvl)) + ' ' + stripTagsAr(inner) + '\n\n')
+    .replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (m, inner) => '\n\n' + stripTagsAr(inner).split('\n').map(l => '> ' + l).join('\n') + '\n\n')
+    .replace(/<hr\b[^>]*\/?>/gi, '\n\n---\n\n')
+    .replace(/<br\b[^>]*\/?>/gi, '\n')
+    .replace(/<\/?(p|div|section|article|main|figure|figcaption|dl|dt|dd|fieldset|details|summary)\b[^>]*>/gi, '\n\n')
+    .replace(/<[^>]+>/g, ' ');
+
+  let md = decodeEntitiesAr(body);
+  md = md.replace(/\u0001PRE(\d+)\u0001/g, (m, i) => '```\n' + preBlocks[Number(i)] + '\n```');
+  md = md
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ +\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  if (title) md = '# ' + title + '\n\n' + md;
+  return md + '\n';
+}
+
+function acceptsMarkdownAr(accept) {
+  if (!accept) return false;
+  const parts = String(accept).split(',').map(s => s.trim().toLowerCase());
+  let mdQ = -1, htmlQ = -1;
+  for (const p of parts) {
+    const seg = p.split(';').map(s => s.trim());
+    let q = 1;
+    for (const s of seg.slice(1)) if (s.startsWith('q=')) q = parseFloat(s.slice(2)) || 0;
+    if (seg[0] === 'text/markdown') mdQ = Math.max(mdQ, q);
+    if (seg[0] === 'text/html') htmlQ = Math.max(htmlQ, q);
+  }
+  if (mdQ < 0) return false;
+  if (htmlQ < 0) return true;
+  return mdQ > htmlQ;
+}
+
+
+// ─── Agent Readiness (Level 1 + Level 2) ────────────────────────────────
+// Serves non-API pages on acreetionos.org from the GitHub Pages source of
+// truth (raw.githubusercontent.com -- fetching acreetionos.org itself from
+// inside the Worker would loop back through this route, and the
+// *.github.io host 301-redirects to the custom domain). Adds:
+//   * Markdown content negotiation (Accept: text/markdown -> Markdown,
+//     Content-Signal header, Vary: Accept)
+//   * Link headers (api-catalog + describedby) and Vary: Accept on HTML
+//   * Correct Content-Type for /.well-known/api-catalog
+//     (application/linkset+json) and for /auth.md + /agent-readiness.md
+//     (text/markdown), which GitHub Pages / raw would serve otherwise.
+// /api/* traffic never reaches this handler.
+const AR_RAW_BASE = 'https://raw.githubusercontent.com/AcreetionOS-Code/acreetionos-code.github.io/main';
+// Raw GitHub returned a false 404 to Workers egress for files that are
+// definitely in main (live 2026-12-27: /ai-assistant.css and
+// /roboto-latin-700-normal.woff2 404'd through this route while
+// raw.githubusercontent.com itself answered 200). jsDelivr mirrors the same
+// repo@main over Cloudflare, so retry only when raw fails — raw stays the
+// source of truth, and a genuinely missing path still 404s after both tries.
+const AR_FALLBACK_BASE = 'https://cdn.jsdelivr.net/gh/AcreetionOS-Code/acreetionos-code.github.io@main';
+const AR_LINK_HEADER = '</.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"';
+const AR_CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=yes';
+const AR_EXT_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.pdf': 'application/pdf',
+  '.meta4': 'application/metalink4+xml; charset=utf-8',
+};
+
+async function fetchAgentReadinessAr(repoPath) {
+  const headers = { 'User-Agent': 'acreetionos-worker agent-readiness' };
+  let lastFailure = null;
+  for (const base of [AR_RAW_BASE, AR_FALLBACK_BASE]) {
+    try {
+      const res = await fetch(base + repoPath, { headers });
+      if (res.ok) return res;
+      lastFailure = res;
+    } catch (e) {
+      if (!lastFailure) lastFailure = e;
+    }
+  }
+  // A non-ok Response is still useful (the caller serves the 404 page from
+  // its status); a thrown error means neither origin was reachable.
+  if (lastFailure instanceof Response) return lastFailure;
+  throw lastFailure || new Error('origin unavailable');
+}
+
+async function handleAgentReadinessAr(request, url) {
+  let repoPath = url.pathname;
+  if (repoPath === '/' || repoPath.endsWith('/')) repoPath += 'index.html';
+  let rawRes;
+  try {
+    rawRes = await fetchAgentReadinessAr(repoPath);
+  } catch (e) {
+    return new Response('Origin unavailable', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  const isHead = request.method === 'HEAD';
+
+  if (!rawRes.ok) {
+    // Mirror GitHub Pages behaviour: serve the site 404 page with a 404.
+    try {
+      const nf = await fetchAgentReadinessAr('/404.html');
+      if (nf.ok) {
+        const html404 = await nf.text();
+        return new Response(isHead ? null : html404, {
+          status: 404,
+          headers: { 'Content-Type': 'text/html; charset=utf-8', 'Vary': 'Accept', 'Link': AR_LINK_HEADER },
+        });
+      }
+    } catch (e) {}
+    return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+
+  // API catalog: force the linkset content type.
+  if (url.pathname === '/.well-known/api-catalog') {
+    const body = await rawRes.text();
+    return new Response(isHead ? null : body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/linkset+json',
+        'Vary': 'Accept',
+        'Cache-Control': 'public, max-age=300',
+        'Link': AR_LINK_HEADER,
+      },
+    });
+  }
+
+  // Markdown documents served as files: force text/markdown.
+  if (url.pathname === '/auth.md' || url.pathname === '/agent-readiness.md') {
+    const body = await rawRes.text();
+    return new Response(isHead ? null : body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/markdown; charset=utf-8',
+        'Vary': 'Accept',
+        'Cache-Control': 'public, max-age=300',
+        'Content-Signal': AR_CONTENT_SIGNAL,
+        'Link': AR_LINK_HEADER,
+      },
+    });
+  }
+
+  // HTML pages: markdown negotiation, otherwise HTML + Link header.
+  if (repoPath.endsWith('.html')) {
+    const html = await rawRes.text();
+    if (!isHead && acceptsMarkdownAr(request.headers.get('Accept') || '')) {
+      const md = htmlToMarkdown(html, 'https://acreetionos.org' + url.pathname + url.search);
+      if (md && md.trim().length >= 200) {
+        return new Response(md, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Vary': 'Accept',
+            'Content-Signal': AR_CONTENT_SIGNAL,
+            'Link': AR_LINK_HEADER,
+            'Cache-Control': 'public, max-age=300',
+          },
+        });
+      }
+      // Conversion too thin: fall through to the HTML response below.
+    }
+    return new Response(isHead ? null : html, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Vary': 'Accept',
+        'Link': AR_LINK_HEADER,
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  }
+
+  // Everything else (assets, feeds, text files): pass through with a
+  // content type derived from the extension, like GitHub Pages would set.
+  const ext = (repoPath.match(/\.[A-Za-z0-9]+$/) || [''])[0].toLowerCase();
+  const type = AR_EXT_TYPES[ext] || rawRes.headers.get('Content-Type') || 'application/octet-stream';
+  const headers = {
+    'Content-Type': type,
+    'Cache-Control': url.pathname === '/sw.js' ? 'no-cache' : 'public, max-age=3600',
+  };
+  const len = rawRes.headers.get('Content-Length');
+  if (len) headers['Content-Length'] = len;
+  return new Response(isHead ? null : rawRes.body, { status: 200, headers });
+}
+
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -2899,50 +3233,20 @@ export default {
       }
     }
 
+    // Agent readiness: non-API page traffic on acreetionos.org (this block
+    // is inert until the acreetionos.org/* route is enabled; /api/* and all
+    // other hosts fall through to the existing handlers below).
+    if (url.hostname === 'acreetionos.org' && !url.pathname.startsWith('/api/') && (request.method === 'GET' || request.method === 'HEAD')
+        && !['/lib/tag.js'].includes(url.pathname)) {
+      return handleAgentReadinessAr(request, url);
+    }
+
     // NOTE: the /flash.html worker route was removed on 2026-08-25 (Cloudflare
     // zone routes). The worker proxy served the page as text/plain, which
     // blocked Google from indexing the download page. GitHub Pages serves
     // flash.html with the correct text/html content-type like every other page.
 
     // Page view counter — GET returns count, POST increments
-    // First-party feed + tag routes (2026-11-30, pill-build production
-    // merge). The merged pages fetch these paths same-origin.
-    // /community-stats.json and /changelog-feed.json are generated hourly
-    // by the projects-feed poller and published on the testing origin;
-    // proxy them so production always serves the fresh copy (the copies
-    // committed to the repo are a fallback if these routes are removed).
-    // /lib/tag.js is the first-party Google Tag Manager route that
-    // consent-init.js falls back to when an ad blocker kills the direct
-    // googletagmanager.com load (same behaviour as the testing nginx
-    // proxy). Zone routes for these three paths point at this Worker.
-    if (url.hostname === 'acreetionos.org' && request.method === 'GET' && url.pathname === '/lib/tag.js') {
-      const gtm = await fetch('https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B', {
-        headers: { 'User-Agent': 'AcreetionOS-TagProxy/1.0' },
-        signal: AbortSignal.timeout(10000),
-      }).catch(() => null);
-      if (gtm && gtm.ok) {
-        return new Response(gtm.body, {
-          headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
-        });
-      }
-      return new Response('// tag unavailable\n', { status: 502, headers: { 'Content-Type': 'application/javascript' } });
-    }
-    if (url.hostname === 'acreetionos.org' && request.method === 'GET' &&
-        (url.pathname === '/community-stats.json' || url.pathname === '/changelog-feed.json')) {
-      const feed = await fetch('https://testing.acreetionos.org' + url.pathname, {
-        headers: { 'User-Agent': 'AcreetionOS-FeedProxy/1.0' },
-        signal: AbortSignal.timeout(8000),
-      }).catch(() => null);
-      if (feed && feed.ok) {
-        return new Response(feed.body, {
-          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
-        });
-      }
-      return new Response(JSON.stringify({ error: 'feed unavailable' }), {
-        status: 502, headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
     if (url.pathname === '/api/news') {
       return handleNews(env);
     }
@@ -2974,8 +3278,7 @@ export default {
         { name: 'RWTH Aachen (Germany)', base: 'https://ftp.halifax.rwth-aachen.de/acreetionos/' },
         { name: 'ACC (Sweden)', base: 'https://mirror.accum.se/mirror/acreetionos.org/' },
         { name: 'NLUUG (Netherlands)', base: 'https://ftp.nluug.nl/pub/os/Linux/distr/AcreetionOS/iso_images/' },
-        { name: 'Masaryk University (Czech Republic)', base: 'https://ftp.fi.muni.cz/pub/linux/acreetion/' },
-        { name: 'Lysator (Sweden)', base: 'https://ftp.lysator.liu.se/pub/acreetionos/iso_images/' },
+        { name: 'AWS (US East)', base: 'https://acreetionos-398861427116-us-east-1-an.s3.us-east-1.amazonaws.com/' },
         { name: 'Origin (US)', base: 'https://iso.acreetionos.org/acreetion/' },
       ];
       const probe = async (m) => {
@@ -3150,7 +3453,7 @@ export default {
             status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(request) }
           });
         }
-        // Same free provider chain as /api/chat (Workers AI → Groq → GitHub Models → OpenRouter)
+        // Same free provider chain as /api/chat (Workers AI)
         // Higher cap than /api/chat: the daily newsletter generation requests up to 4096 tokens.
         const result = await generateGuide(
           env,
@@ -3181,7 +3484,7 @@ export default {
 
     // Changelog from GitHub + GitLab commits
     if (url.pathname === '/api/changelog' && request.method === 'GET') {
-      return handleChangelog(env);
+      return handleChangelog(env, request);
     }
 
     // Arch Wiki proxy — some clients have broken IPv6 paths to
@@ -3393,7 +3696,7 @@ export default {
 
     // Chat endpoint
     if (request.method !== 'POST' || url.pathname !== '/api/chat') {
-      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://cloudflareinsights.com https://static.cloudflareinsights.com; base-uri 'self'; form-action 'self' https://www.qwant.com";
+      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org; base-uri 'self'; form-action 'self' https://www.qwant.com";
       return new Response('AcreetionOS Worker — POST /api/chat | POST /api/translate-document | POST /api/news/ai', {
         status: 200,
         headers: { 'Content-Type': 'text/plain', 'Content-Security-Policy': csp, ...corsHeaders(request) }
@@ -3425,9 +3728,8 @@ export default {
       const isAdmin = env.SECRET_SAUCE && await timingSafeCompare(adminKey, env.SECRET_SAUCE);
 
       // Server-side keys stay in env (Cloudflare Worker secrets), never on the client.
-      // Free provider chain: Workers AI → Groq → GitHub Models → OpenRouter free router.
+      // Free provider chain: Workers AI only.
       // Note: secrets are deployed with obfuscated names (see deploy-worker.yml):
-      //   BRAIN_JUICE = OPENROUTER_API_KEY
       //   SPICY_SAUCE = CLOUDFLARE_API_TOKEN
       const isStream = body.stream === true;
 
@@ -3517,16 +3819,51 @@ export default {
 };
 
 // ─── AI Guide Generation (free provider chain) ─────────────
-// Order: Workers AI (env.AI) → Groq → GitHub Models → OpenRouter free router.
-// All tiers are FREE. Workers AI is first-party Cloudflare (no external dependency),
-// and repeated queries are served from the R2 cache so the neuron budget lasts.
+// Cloudflare Workers AI only. Order: llama-3.3-70b-instruct-fp8-fast →
+// llama-4-scout-17b-16e-instruct → granite-4.0-h-micro. All are free-tier Text
+// Generation models (10,000 neurons/day, free for everyone, no external keys).
+// The paid-only models (glm-5.3, deepseek-v4.1 flash variants,
+// inkling-2-small) are deliberately excluded: the whole point of this chain is
+// the free tier.
+//
+// History: the previous chain led with OpenRouter's free router and fell
+// back to Groq / GitHub Models / Workers AI. All three external providers are
+// dead or unusable — OpenRouter's free router returns empty content for
+// guides, Groq is unconfigured (no GROQ_API_KEY), and GitHub Models' endpoint
+// answers with plain-text "OK" instead of JSON (retired service). Each dead
+// provider burned up to 30s of abort timeout before the next one was tried,
+// which is why the wiki guide 502s took 16s+ before the R2 cache could answer.
+// Workers AI is first-party and already the only Cloudflare-first provider;
+// the R2 cache stays in front of it so repeated queries never reach the API.
 // Privacy: every request is wrapped with the no-training notice via injectNoTrain().
 
-const WORKERS_AI_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
-const GITHUB_MODELS_URL = 'https://models.github.ai/inference/chat/completions';
-const GITHUB_MODELS_MODEL = 'meta-llama-3.3-70b-instruct';
+// Free-tier models only, in order. Kept as data so a model can be swapped or
+// dropped by editing this list without touching the chain logic.
+//
+// Every entry was measured against the LIVE catalog + Workers AI REST API on
+// 2026-12-27 with the real newsletter prompt (9 paragraphs, max_tokens 4096):
+//   70b fp8-fast  — 17s, ~208 neurons, 3801 chars, finish=stop  → primary
+//   llama-4-scout — 19s,  ~81 neurons, 2325 chars, finish=stop  → faster/cheaper
+//   granite-micro — 23s,  ~11 neurons, 4483 chars, finish=stop  → last resort
+// Dropped after measuring, so nobody re-adds them on paper specs alone:
+//   llama-3.1-8b-instruct-fp8-fast — delisted from the catalog (only
+//     llama-guard-3-8b matches "llama-3.1" now); was the reason the chain was
+//     still dead after the first swap
+//   gemma-4-26b-a4b-it — reasoning model: 32s, empty content, finish_reason
+//     =length at 512 tokens (it spends the whole budget on reasoning)
+//   gpt-oss-120b — 38s, over the chain timeout; qwen3.8-27b — 54s, 737 neurons
+const WORKERS_AI_MODELS = [
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast',      // primary: 70B, best text of the free tier
+  '@cf/meta/llama-4-scout-17b-16e-instruct',       // fallback: 17B MoE, ~2.5x cheaper per run
+  '@cf/ibm-granite/granite-4.0-h-micro',           // last resort: tiny, ~11 neurons for a full newsletter
+];
+
+// How long one model may run before the chain moves on. 25s clipped real
+// generated responses (the 4096-token newsletter measured 17-23s on every
+// model in the list above, so the old race had no margin at all). Still well
+// below the binding's own ~120s hang (error 3046) which this race exists to
+// bound.
+const WORKERS_AI_TIMEOUT_MS = 45000;
 const GUIDE_CACHE_DAYS = 30;
 
 async function sha256Hex(str) {
@@ -3555,14 +3892,25 @@ async function cacheGuide(env, cacheKey, content, model) {
   } catch (e) {}
 }
 
-// Extracts OpenAI-style content from a provider response.
-function extractContent(data) {
-  const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-  return (content && typeof content === 'string' && content.trim().length > 10) ? content : null;
+// Workers AI answers in two shapes: the legacy {response:"..."} and the OpenAI
+// chat shape {choices:[{message:{content}}]}. The 70B model fills both, but
+// the REST API shows other models fill only one — read whichever has text
+// rather than failing a model over response shape.
+function aiContent(out) {
+  if (!out) return null;
+  const candidates = [
+    out.response,
+    out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content,
+  ];
+  for (const c of candidates) {
+    if (typeof c === 'string' && c.trim().length > 10) return c;
+  }
+  return null;
 }
 
-// Generates a guide by walking the free provider chain. Returns { ok, content?, model?, error? }.
-// When useCache is true, identical requests within the cache window are served from R2 (zero cost).
+// Generates a guide by walking the free-tier Cloudflare models.
+// Returns { ok, content?, model?, error? }. When useCache is true, identical
+// requests within the cache window are served from R2 (zero cost).
 async function generateGuide(env, messages, maxTokens, opts = {}) {
   const useCache = opts.useCache !== false;
   const cacheKey = 'wiki-cache/' + await sha256Hex(JSON.stringify({ messages, maxTokens })) + '.json';
@@ -3572,111 +3920,41 @@ async function generateGuide(env, messages, maxTokens, opts = {}) {
     if (hit) return hit;
   }
 
+  // No binding at all means nothing can generate: short-circuit with an honest
+  // error rather than burning the whole chain on a dead binding.
+  if (!env.AI) {
+    return { ok: false, error: 'workers-ai: no binding' };
+  }
+
   const attempts = [];
 
-  // Provider order — OpenRouter Free Models Router leads (as designed),
-  // Workers AI and others are free safety nets if the router is unavailable.
-  const providers = [];
-
-  // 1. OpenRouter Free Models Router (openrouter/free) — free, auto-routes to an available free model
-  const apiKey = env.OPENROUTER_API_KEY || env.BRAIN_JUICE;
-  if (apiKey) {
-    providers.push({
-      name: 'openrouter',
-      run: async () => {
-        const res = await fetch(OPENROUTER_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + apiKey,
-            'HTTP-Referer': 'https://acreetionos.org',
-            'X-Title': 'AcreetionOS Chat Proxy',
-            ...TRAINING_OPTOUT_HEADERS,
-          },
-          body: JSON.stringify({ model: DEFAULT_MODEL, messages: injectNoTrain(messages), max_tokens: maxTokens }),
-          signal: AbortSignal.timeout(30000),
-        });
-        const content = res.ok ? extractContent(await res.json()) : null;
-        return { content, note: res.ok ? '' : 'HTTP ' + res.status };
-      },
-    });
-  } else {
-    attempts.push('openrouter: no key');
-  }
-
-  // 2. Workers AI — first-party, free 10k neurons/day
-  if (env.AI) {
-    providers.push({
-      name: 'workers-ai',
-      run: async () => {
-        // Workers AI can hang until its own internal timeout (~120s,
-        // error 3046), which poisons the whole chain sample and made
-        // health checks report 120s response times. Race it at 25s.
-        const out = await Promise.race([
-          env.AI.run(WORKERS_AI_MODEL, {
-            messages: injectNoTrain(messages),
-            max_tokens: maxTokens,
-            temperature: 0.3,
-          }),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout after 25s')), 25000)),
-        ]);
-        const content = (out && typeof out.response === 'string' && out.response.trim().length > 10) ? out.response : null;
-        return { content, note: content ? '' : 'empty response' };
-      },
-    });
-  } else {
-    attempts.push('workers-ai: no binding');
-  }
-
-  // 3. Groq free tier
-  if (env.GROQ_API_KEY) {
-    providers.push({
-      name: 'groq',
-      run: async () => {
-        const res = await fetch(GROQ_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.GROQ_API_KEY },
-          body: JSON.stringify({ model: GROQ_MODEL, messages: injectNoTrain(messages), max_tokens: maxTokens, temperature: 0.3 }),
-          signal: AbortSignal.timeout(30000),
-        });
-        const content = res.ok ? extractContent(await res.json()) : null;
-        return { content, note: res.ok ? '' : 'HTTP ' + res.status };
-      },
-    });
-  } else {
-    attempts.push('groq: no key');
-  }
-
-  // 4. GitHub Models free tier (uses the existing GH_TOKEN secret)
-  if (env.GH_TOKEN) {
-    providers.push({
-      name: 'github-models',
-      run: async () => {
-        const res = await fetch(GITHUB_MODELS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.GH_TOKEN },
-          body: JSON.stringify({ model: GITHUB_MODELS_MODEL, messages: injectNoTrain(messages), max_tokens: maxTokens, temperature: 0.3 }),
-          signal: AbortSignal.timeout(30000),
-        });
-        const content = res.ok ? extractContent(await res.json()) : null;
-        return { content, note: res.ok ? '' : 'HTTP ' + res.status };
-      },
-    });
-  } else {
-    attempts.push('github-models: no token');
-  }
-
-  // Walk the chain in order until one returns usable content.
-  for (const p of providers) {
+  // First usable response wins; each model gets a hard timeout so one slow or
+  // wedged model cannot poison the whole chain (and the health check).
+  for (const model of WORKERS_AI_MODELS) {
     try {
-      const { content, note } = await p.run();
+      // Workers AI can hang until its own internal timeout (~120s,
+      // error 3046), which poisons the whole chain sample and made
+      // health checks report 120s response times. Race it at
+      // WORKERS_AI_TIMEOUT_MS.
+      const out = await Promise.race([
+        env.AI.run(model, {
+          messages: injectNoTrain(messages),
+          max_tokens: maxTokens,
+          temperature: 0.3,
+        }),
+        new Promise((_, reject) => setTimeout(
+          () => reject(new Error('timeout after ' + (WORKERS_AI_TIMEOUT_MS / 1000) + 's')),
+          WORKERS_AI_TIMEOUT_MS
+        )),
+      ]);
+      const content = aiContent(out);
       if (content) {
-        if (useCache) await cacheGuide(env, cacheKey, content, p.name);
-        return { ok: true, content, model: p.name };
+        if (useCache) await cacheGuide(env, cacheKey, content, model);
+        return { ok: true, content, model };
       }
-      attempts.push(p.name + ': ' + (note || 'empty content'));
+      attempts.push(model + ': empty response');
     } catch (e) {
-      attempts.push(p.name + ': ' + (e && e.message ? e.message : 'error'));
+      attempts.push(model + ': ' + (e && e.message ? e.message : 'error'));
     }
   }
 
@@ -3702,9 +3980,9 @@ async function checkAIHealth(env) {
     return { skipped: true, reason: 'Too soon since last check' };
   }
 
-  // Skip only if NO free provider is configured at all.
-  const hasProvider = env.AI || env.GROQ_API_KEY || env.GH_TOKEN || (env.OPENROUTER_API_KEY || env.BRAIN_JUICE);
-  if (!hasProvider) {
+  // Skip only if the Workers AI binding is missing — the chain is Workers AI
+  // only now, so anything else being configured is irrelevant to the check.
+  if (!env.AI) {
     console.log('AI health check: no provider configured');
     return { skipped: true, reason: 'No provider configured' };
   }
@@ -3719,7 +3997,7 @@ async function checkAIHealth(env) {
     const start = Date.now();
     // Probe with a NATURAL mini-guide request, not a dictation test.
     // History: a one-word "OK" probe scored healthy providers as "empty
-    // content" (extractContent needs >10 chars); an exact-sentence probe
+    // content" (the content gate requires >10 chars); an exact-sentence probe
     // still drew empty replies from the free router. A small real request
     // is the same shape as user traffic, so it measures what users get.
     // One retry inside the check: the free chain is a lottery, and a
@@ -3773,11 +4051,13 @@ async function checkAIHealth(env) {
         `Error: ${errorMsg || 'Unknown'}`,
         `Response time: ${responseTime}ms`,
         '',
-        'The free provider chain (Workers AI → Groq → GitHub Models → OpenRouter free) failed.',
+        // Derived from WORKERS_AI_MODELS so this alert cannot go stale the next
+        // time a model is retired (it named a delisted model for weeks).
+        `The free Workers AI chain (${WORKERS_AI_MODELS.map(m => m.split('/').pop()).join(' → ')}) failed.`,
         '',
         'To fix:',
         '  1. Check the provider list at developers.cloudflare.com/workers-ai/models',
-        '  2. Verify GROQ_API_KEY / GH_TOKEN / OPENROUTER_API_KEY secrets are valid',
+        '  2. Confirm the AI binding is present (wrangler.toml ai = { binding = "AI" }) and the model ids are still free-tier',
         '  3. Redeploy worker: npx wrangler deploy',
         '',
         '- AcreetionOS Bot',

@@ -39,7 +39,7 @@
   var HISTORY_TURNS = 6;      // turns forwarded to the proxy per request
   var MAX_STORED = 40;        // messages kept in the visitor's browser
   var MAX_STORED_BYTES = 65536;
-  var PRIVACY_TEXT = 'When AI is enabled, your messages are sent to this site\u2019s AI service (which uses OpenRouter\u2019s free models) to answer you. When it\u2019s disabled, nothing is sent anywhere.';
+  var PRIVACY_TEXT = 'When AI is enabled, your messages are sent to this site\u2019s AI service (which uses Cloudflare Workers AI free models) to answer you. When it\u2019s disabled, nothing is sent anywhere.';
   var STORAGE_TEXT = 'Your chats are stored only in your own browser. We don\u2019t keep anything on our side.';
   var DISCLAIMER_TEXT = 'A quick disclaimer: AI isn\u2019t perfect. But the way this one is set up, it should do pretty well.';
   var GREETING = 'Hi! I am here to help you with the basic entry to AcreetionOS <3';

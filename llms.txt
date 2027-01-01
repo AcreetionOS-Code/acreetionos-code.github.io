@@ -6,9 +6,9 @@ Important URLS:
 - [Homepage](https://acreetionos.org/)
 - [Downloads (ISO / Flash)](https://acreetionos.org/flash.html)
 - [Documentation](https://acreetionos.org/docs.html)
-- [Wiki](https://acreetionos.org/wiki.html)
+- [Wiki](https://wiki.acreetionos.org/)
 - [GitHub Organization](https://github.com/AcreetionOS-Code)
-- [GitLab Instance](https://gitlab.acreetionos.org)
+- [Agent Readiness](https://acreetionos.org/agent-readiness.md)
 - [Release Changelog](https://acreetionos.org/changelog.html)
 - [System Requirements](https://acreetionos.org/requirements.html)
 - [Installation Guide](https://acreetionos.org/beginner.html)
@@ -26,7 +26,7 @@ Important URLS:
 - [Contributors](https://acreetionos.org/contributors.html): Contributor hub, live development stats, how to contribute.
 - [Governance](https://acreetionos.org/governance.html): Project governance model and decision-making.
 - [Status](https://acreetionos.org/status.html): Live project status, services, and infrastructure.
-- [Privacy Policy](https://acreetionos.org/privacy.html): No telemetry, no tracking, no data collection in the OS. Website uses cookie-free Ahrefs Web Analytics for aggregate traffic.
+- [Privacy Policy](https://acreetionos.org/privacy.html): No telemetry, no tracking, no data collection in the OS. Website uses cookie-free Ahrefs Web Analytics for aggregate traffic, and also loads Google Tag Manager (container GTM-WW9RFH5B) under Consent Mode v2 defaults denied -- see the Analytics Disclosure (analytics.html).
 - [Newsletter](https://acreetionos.org/newsletter.html): Project news and updates.
 - [Newsletter Archive](https://acreetionos.org/newsletter-archive/index.html): All past issues (HTML).
 - [News Feed (Atom)](https://acreetionos.org/feed.xml): Machine-readable update feed.

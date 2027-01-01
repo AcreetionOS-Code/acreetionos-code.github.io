@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="msvalidate.01" content="8738943710B70112309DBE6476B55A91">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <title>Building Your Own ISO with archiso – AcreetionOS Linux</title>
   <meta name="description" content="How to build a bootable Arch Linux ISO image with archiso: the profile, package list, pacman configuration, boot menu, and reading the errors when it breaks.">
@@ -138,6 +138,7 @@
     pre code { border: none; padding: 0; background: transparent; color: inherit; }
     a { color: var(--green); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
     .back { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 1.5rem; font-weight: 500; }
     .breadcrumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
     .breadcrumbs a { color: var(--muted); }
@@ -178,7 +179,6 @@
         <div class="pill-dd-menu">
           <a href="../flash.html">Downloads <span>Grab the latest ISO</span></a>
           <a href="../mirrors.html">Mirrors <span>Worldwide mirror list</span></a>
-          <a href="../hosting.html">ISO Hosting <span>How the files are served</span></a>
         </div>
       </div>
       <div class="pill-dd">
@@ -254,10 +254,11 @@
   </div>
 </div>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW9RFH5B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <div class="breadcrumbs">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="../index.html">Home</a> &gt; <a href="../wiki.html">Wiki</a> &gt; <a href="index.html">Guides</a> &gt; <span>Building your own ISO</span>
-  </div>
+  </nav>
 
+  <main>
   <a class="back" href="index.html">← Back to Wiki Guides Index</a>
 
   <article>
@@ -409,6 +410,7 @@ airootfs/etc/systemd/system/multi-user.target.wants/pacman-init.service</code></
       <li>The <a href="https://acreetionos.org/changelog.html">changelog</a> for what changed.</li>
     </ul>
   </article>
+  </main>
 
   <footer>
     <span>© AcreetionOS</span>

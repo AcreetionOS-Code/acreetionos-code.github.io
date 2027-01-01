@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
   <meta name="msvalidate.01" content="8738943710B70112309DBE6476B55A91" >
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'" >
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com" >
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>
@@ -41,10 +41,10 @@
   <meta property="og:site_name" content="AcreetionOS">
   <meta property="og:url" content="https://acreetionos.org/unofficial.html">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://acreetionos.org/unofficial.html">
   <meta name="twitter:site" content="@acreetionos">
   <meta name="twitter:title" content="AcreetionOS Community Editions – Immutable, MATE, GNOME & 32-Bit">
   <meta name="twitter:description" content="Explore and download AcreetionOS community editions: Immutable atomic updates, lightweight MATE, modern GNOME, and 32-bit legacy PC builds.">
-  <meta name="twitter:image" content="https://acreetionos.org/og-image.png">
   <meta name="twitter:image" content="https://acreetionos.org/og-image.png">
   
   <link rel="preload" href="vendor/icons/icons-subset.woff2?v=2" as="font" type="font/woff2" crossorigin>
@@ -167,7 +167,6 @@ body{background:var(--bg);color:var(--text-bright);font-family:'Roboto',sans-ser
     </nav>
     <div class="pill-actions">
       <a class="pill-icon-btn pill-status-ic" href="status.html" title="Status" aria-label="Status">&#9673;</a>
-      <a class="pill-cta" href="flash.html">Download</a>
       <button class="pill-icon-btn pill-menu-btn" id="pillMenuBtn" aria-expanded="false" aria-controls="pillMobilePanel" aria-label="Menu">&#9776;</button>
     </div>
   </div>
@@ -274,11 +273,9 @@ body{background:var(--bg);color:var(--text-bright);font-family:'Roboto',sans-ser
   </li>
 </ul>
 <div class="links">
-  <a href="https://github.com/spivanatalie64/acreetionos32/releases/latest" class="primary">
-    <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos32" class="secondary">
   <i class="bi bi-github">
 </i>
@@ -313,11 +310,9 @@ MATE
   </li>
 </ul>
 <div class="links">
-  <a href="https://github.com/spivanatalie64/acreetionos-mate/releases/latest" class="primary">
-    <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos-mate" class="secondary">
   <i class="bi bi-github">
 </i>
@@ -352,11 +347,9 @@ GNOME
   </li>
 </ul>
 <div class="links">
-  <a href="https://iso.acreetionos.org/community/AcreetionOS-GNOME-latest.iso" class="primary">
-  <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos-gnome" class="secondary">
   <i class="bi bi-github">
 </i>
@@ -391,16 +384,9 @@ Horizon
   </li>
 </ul>
 <div class="links">
-  <a href="https://iso.acreetionos.org/community/Horizon/AcreetionOS-Horizon-latest.iso" class="primary">
-  <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
-<a href="https://iso.acreetionos.org/community/Horizon/" class="secondary">
-  <i class="bi bi-folder2-open">
-</i>
-All Builds
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 </div>
 <div class="card-exp-note">(experimental) This community edition is volunteer-built &mdash; a stable ISO may not be available underneath it.</div>
 </div>
@@ -430,11 +416,9 @@ Plasma
   </li>
 </ul>
 <div class="links">
-  <a href="https://iso.acreetionos.org/community/AcreetionOS-Plasma-latest.iso" class="primary">
-  <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos-plasma" class="secondary">
   <i class="bi bi-github">
 </i>
@@ -469,11 +453,9 @@ XFCE
   </li>
 </ul>
 <div class="links">
-  <a href="https://github.com/spivanatalie64/acreetionos-xfce/releases/latest" class="primary">
-    <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos-xfce" class="secondary">
   <i class="bi bi-github">
 </i>
@@ -508,11 +490,9 @@ i3
   </li>
 </ul>
 <div class="links">
-  <a href="https://github.com/spivanatalie64/acreetionos-i3/releases/latest" class="primary">
-    <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos-i3" class="secondary">
   <i class="bi bi-github">
 </i>
@@ -547,11 +527,9 @@ Openbox
   </li>
 </ul>
 <div class="links">
-  <a href="https://github.com/spivanatalie64/acreetionos-openbox/releases/latest" class="primary">
-    <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos-openbox" class="secondary">
   <i class="bi bi-github">
 </i>
@@ -587,11 +565,9 @@ Awesome
   </li>
 </ul>
 <div class="links">
-  <a href="https://github.com/spivanatalie64/acreetionos-awesome/releases/latest" class="primary">
-    <i class="bi bi-download">
-  </i>
-  Download ISO
-</a>
+  <span class="wip-badge">
+    Work In Progress
+  </span>
 <a href="https://github.com/spivanatalie64/acreetionos-awesome" class="secondary">
   <i class="bi bi-github">
 </i>

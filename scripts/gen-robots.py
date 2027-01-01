@@ -72,6 +72,9 @@ def group(agents, extra_allow=True):
     lines = []
     for a in agents:
         lines.append(f"User-agent: {a}")
+    # Content Signals (contentsignals.org): fully open -- search, AI input,
+    # and AI training are all explicitly permitted for every group.
+    lines.append("Content-Signal: search=yes, ai-input=yes, ai-train=yes")
     for allow_path in CONTENT_API_ALLOWS + CONTENT_PATH_ALLOWS:
         lines.append(f"Allow: {allow_path}")
     for d in CRAWL_BUDGET_DISALLOWS:

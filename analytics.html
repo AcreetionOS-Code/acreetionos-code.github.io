@@ -6,7 +6,7 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="analytics disclosure, tracking disclosure, privacy, GTM, Google Tag Manager, Ahrefs">
@@ -19,11 +19,12 @@
   <meta property="og:description" content="How AcreetionOS.org uses Ahrefs Web Analytics and Google Tag Manager (GTM): what loads, why, cookies/storage, retention, and how to opt out." >
   <meta property="og:image" content="https://acreetionos.org/og-image.png" >
   <meta property="og:site_name" content="AcreetionOS" >
-  <meta property="twitter:card" content="summary_large_image" >
-  <meta property="twitter:url" content="https://acreetionos.org/analytics.html" >
-  <meta property="twitter:title" content="Analytics Disclosure -- Google Tag Manager + Ahrefs | AcreetionOS" >
-  <meta property="twitter:description" content="How AcreetionOS.org uses Ahrefs Web Analytics and Google Tag Manager (GTM): what loads, why, cookies/storage, retention, and how to opt out." >
-  <meta property="twitter:image" content="https://acreetionos.org/og-image.png" >
+  <meta name="twitter:card" content="summary_large_image" >
+  <meta name="twitter:site" content="@acreetionos" >
+  <meta name="twitter:url" content="https://acreetionos.org/analytics.html" >
+  <meta name="twitter:title" content="Analytics Disclosure -- Google Tag Manager + Ahrefs | AcreetionOS" >
+  <meta name="twitter:description" content="How AcreetionOS.org uses Ahrefs Web Analytics and Google Tag Manager (GTM): what loads, why, cookies/storage, retention, and how to opt out." >
+  <meta name="twitter:image" content="https://acreetionos.org/og-image.png" >
   <link rel="icon" type="image/svg+xml" href="rocket.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +181,7 @@ td{color:var(--text)}
               <thead><tr><th>Tag</th><th>Source</th><th>Purpose</th><th>Gating</th></tr></thead>
               <tbody>
                 <tr><td><strong>Ahrefs Web Analytics</strong></td><td><code>https://analytics.ahrefs.com/analytics.js</code><br><span style="color:#888">key <code>o6LG+Kcq+miQXsnNotVUHw</code></span></td><td>Aggregate page views, referrers, device/browser family, country -- no cross-site tracking</td><td>Via GTM; Consent Mode v2 defaults <code>denied</code></td></tr>
-                <tr><td><strong>Google Tag Manager</strong></td><td><code>https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B</code></td><td>Container that loads other tags per trigger rules -- no tracking by itself</td><td>Consent Mode v2 defaults <code>denied</code> (via <code>gtm.js</code>)</td></tr>
+                <tr><td><strong>Google Tag Manager</strong></td><td><code>https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B</code></td><td>Container that loads other tags per trigger rules -- no tracking by itself</td><td>Consent Mode v2 defaults <code>denied</code> (via <code>consent-init.js</code>)</td></tr>
                 <tr><td><strong>Other GTM tags</strong></td><td>GTM-managed</td><td colspan="2" style="color:#2ecc71;font-weight:700">Ads and any ad-serving tags are explicitly excluded by policy (see guarantee above). If ever proposed, they will be rejected in GTM container review.</td></tr>
               </tbody>
             </table>

@@ -1,0 +1,51 @@
+name: Regenerate Changelog Feed
+
+# Keeps the repo-committed changelog-feed.json (the Worker's
+# /api/changelog fallback) and community-stats.json fresh from the
+# GitHub API. The generator mirrors index.js handleChangelog's
+# enumeration; see scripts/regen-changelog-feed.py. GitHub-only --
+# GitLab is retired and is never a source here.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regen:
+    # Canonical repo only. The mirror (AcreetionOS-Linux) receives this
+    # workflow with the code and its own schedule fires there too; when both
+    # sides commit changelog-feed.json/community-stats.json, main diverges and
+    # the mirror's fast-forward-only push gets rejected (issue #781).
+    if: github.repository == 'AcreetionOS-Code/acreetionos-code.github.io'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate feeds
+        run: python3 scripts/regen-changelog-feed.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add changelog-feed.json community-stats.json
+          if git diff --cached --quiet; then
+            echo "Feeds unchanged; nothing to commit."
+          else
+            git commit -m "chore(feed): regenerate changelog-feed.json [bot]"
+            git pull --rebase origin main
+            git push
+          fi

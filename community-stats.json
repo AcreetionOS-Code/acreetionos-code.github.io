@@ -132,8 +132,17 @@
    "url": "https://github.com/spivanatalie64/acreetion-launcher",
    "stars": 1,
    "forks": 0,
-   "issues": 11,
+   "issues": 16,
    "language": "Java"
+  },
+  {
+   "name": "acreetion-login-manager",
+   "description": "Acreetion Login Manager \u2014 a LightDM greeter for AcreetionOS in the dwm-acreetion palette (dark purple #0a0a0f/#7c3aed, JetBrainsMono Nerd Font)",
+   "url": "https://github.com/AcreetionOS-Code/acreetion-login-manager",
+   "stars": 0,
+   "forks": 0,
+   "issues": 6,
+   "language": null
   },
   {
    "name": "acreetion-surf",
@@ -159,7 +168,7 @@
    "url": "https://github.com/spivanatalie64/acreetionious",
    "stars": 0,
    "forks": 0,
-   "issues": 9,
+   "issues": 10,
    "language": "Go"
   },
   {
@@ -177,8 +186,17 @@
    "url": "https://github.com/spivanatalie64/AcreetionMediaWriter",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 1,
    "language": "C++"
+  },
+  {
+   "name": "acreetionmediawriter-website",
+   "description": "Website for AcreetionOS Media Writer \u2014 acreetionmediawriter.acreetionos.org",
+   "url": "https://github.com/spivanatalie64/acreetionmediawriter-website",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "HTML"
   },
   {
    "name": "acreetionos",
@@ -186,7 +204,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos",
    "stars": 0,
    "forks": 0,
-   "issues": 11,
+   "issues": 16,
    "language": "Python"
   },
   {
@@ -258,8 +276,17 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-blog",
    "stars": 0,
    "forks": 0,
-   "issues": 3,
+   "issues": 1,
    "language": "Astro"
+  },
+  {
+   "name": "acreetionos-cinnamon",
+   "description": "A Linux desktop featuring a traditional layout, built from modern technology and introducing brand new innovative features. ",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-cinnamon",
+   "stars": 0,
+   "forks": 0,
+   "issues": 3,
+   "language": null
   },
   {
    "name": "AcreetionOS-Cinnamon-Wayland",
@@ -330,7 +357,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-code",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 1,
    "language": null
   },
   {
@@ -375,7 +402,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal",
    "stars": 0,
    "forks": 0,
-   "issues": 1,
+   "issues": 2,
    "language": null
   },
   {
@@ -384,7 +411,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 63,
+   "issues": 82,
    "language": "HTML"
   },
   {
@@ -577,6 +604,15 @@
    "language": "C"
   },
   {
+   "name": "acreetionos-muffin",
+   "description": "The window management library for the Cinnamon desktop (libmuffin) and its sample WM binary (muffin)",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-muffin",
+   "stars": 0,
+   "forks": 0,
+   "issues": 4,
+   "language": null
+  },
+  {
    "name": "AcreetionOS-Netinstall",
    "description": "AcreetionOS-netinstall",
    "url": "https://github.com/cobra3282000/AcreetionOS-Netinstall",
@@ -636,7 +672,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-plasma",
    "stars": 0,
    "forks": 0,
-   "issues": 5,
+   "issues": 11,
    "language": "Shell"
   },
   {
@@ -699,7 +735,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-server",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 4,
    "language": "JavaScript"
   },
   {
@@ -924,7 +960,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos_website",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 1,
    "language": "HTML"
   },
   {
@@ -1014,7 +1050,7 @@
    "url": "https://github.com/spivanatalie64/aiden",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 6,
    "language": "HTML"
   },
   {
@@ -1558,6 +1594,15 @@
    "language": "Shell"
   },
   {
+   "name": "calamares-configs-desktops",
+   "description": "",
+   "url": "https://github.com/AcreetionOS-Code/calamares-configs-desktops",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Shell"
+  },
+  {
    "name": "calamaresos",
    "description": "Distribution-independent installer framework",
    "url": "https://github.com/cobra3282000/calamaresos",
@@ -1642,6 +1687,24 @@
    "name": "cinnamon-desklet-birth",
    "description": "",
    "url": "https://github.com/cobra3282000/cinnamon-desklet-birth",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "cinnamon-desklet-harddrive-monitor",
+   "description": "",
+   "url": "https://github.com/cobra3282000/cinnamon-desklet-harddrive-monitor",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "JavaScript"
+  },
+  {
+   "name": "cinnamon-desklet-sensors",
+   "description": "",
+   "url": "https://github.com/cobra3282000/cinnamon-desklet-sensors",
    "stars": 0,
    "forks": 0,
    "issues": 0,
@@ -1810,6 +1873,15 @@
    "language": null
   },
   {
+   "name": "discord-phoenix-unofficial-stability",
+   "description": "Unofficial Discord Phoenix repackage: patched development build with the complete runtime feature set and stability/performance hardening",
+   "url": "https://github.com/spivanatalie64/discord-phoenix-unofficial-stability",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": null
+  },
+  {
    "name": "dl380g7-boot-decoded",
    "description": "Every scary boot message of a 2010-era HP ProLiant DL380 G7, decoded",
    "url": "https://github.com/spivanatalie64/dl380g7-boot-decoded",
@@ -1968,7 +2040,7 @@
    "url": "https://github.com/spivanatalie64/fluorite",
    "stars": 1,
    "forks": 0,
-   "issues": 3,
+   "issues": 2,
    "language": "C++"
   },
   {
@@ -1977,7 +2049,7 @@
    "url": "https://github.com/spivanatalie64/fluoritide",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
+   "issues": 6,
    "language": "C++"
   },
   {
@@ -2071,6 +2143,15 @@
    "language": "C"
   },
   {
+   "name": "go-scrub-cli",
+   "description": "CLI wrapper for the go-scrub library (scrub sensitive fields from JSON before logging)",
+   "url": "https://github.com/spivanatalie64/go-scrub-cli",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "Go"
+  },
+  {
    "name": "google-chrome-aur",
    "description": "AUR package auto-updater for google-chrome (stable)",
    "url": "https://github.com/spivanatalie64/google-chrome-aur",
@@ -2099,11 +2180,20 @@
   },
   {
    "name": "hydrogenos",
+   "description": "HydrogenOS -- independent copy based on AcreetionOS (AcreetionOS-Code/acreetionos); see README for credit. Counterpart of spivanatalie64/hydrogenos.",
+   "url": "https://github.com/AcreetionOS-Code/hydrogenos",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "hydrogenos",
    "description": "HydrogenOS -- independent copy based on AcreetionOS (AcreetionOS-Code/acreetionos); see README for credit.",
    "url": "https://github.com/spivanatalie64/hydrogenos",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
    "language": "Python"
   },
   {
@@ -2679,8 +2769,8 @@
    "url": "https://github.com/spivanatalie64/muse-ide",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
-   "language": null
+   "issues": 0,
+   "language": "C"
   },
   {
    "name": "my-politecal-stances",
@@ -2778,7 +2868,7 @@
    "url": "https://github.com/spivanatalie64/natalie-harness",
    "stars": 0,
    "forks": 0,
-   "issues": 4,
+   "issues": 5,
    "language": null
   },
   {
@@ -2978,6 +3068,15 @@
    "forks": 0,
    "issues": 0,
    "language": "C"
+  },
+  {
+   "name": "page2pdf",
+   "description": "CLI that downloads an HTML page and writes a clean PDF of its content",
+   "url": "https://github.com/spivanatalie64/page2pdf",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": null
   },
   {
    "name": "pamac",
@@ -3489,7 +3588,7 @@
    "url": "https://github.com/spivanatalie64/update_script",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
    "language": null
   },
   {
@@ -3544,6 +3643,15 @@
    "stars": 0,
    "forks": 0,
    "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "vision-relay-mcp",
+   "description": "",
+   "url": "https://github.com/spivanatalie64/vision-relay-mcp",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
    "language": "Python"
   },
   {
@@ -3772,25 +3880,25 @@
   }
  ],
  "totals": {
-  "repos": 417,
+  "repos": 429,
   "stars": 7,
   "forks": 16,
-  "open_issues": 441,
+  "open_issues": 518,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
-   "repos": 110,
+   "repos": 115,
    "stars": 2,
-   "issues": 98
+   "issues": 134
   },
   "github-user:spivanatalie64": {
-   "repos": 272,
+   "repos": 277,
    "stars": 3,
-   "issues": 337
+   "issues": 378
   },
   "github-user:cobra3282000": {
-   "repos": 35,
+   "repos": 37,
    "stars": 2,
    "issues": 6
   }
@@ -3812,5 +3920,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2026-12-20T12:14:48.419384+00:00"
+ "updated": "2027-01-01T20:02:17.094658+00:00"
 }
