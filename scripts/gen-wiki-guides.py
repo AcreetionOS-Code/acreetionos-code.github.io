@@ -610,7 +610,7 @@ def render_guide_html(guide):
       footer {{ flex-direction: column; }}
     }}
   </style>
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+<script src="../consent-init.js?v=20261205"></script>
   <link rel="stylesheet" href="{PILL_NAV_CSS}">
 </head>
 <body>
@@ -811,7 +811,7 @@ def render_index_html(guides):
       footer {{ flex-direction: column; }}
     }}
   </style>
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="o6LG+Kcq+miQXsnNotVUHw" async></script>
+<script src="../consent-init.js?v=20261205"></script>
   <link rel="stylesheet" href="{PILL_NAV_CSS}">
 </head>
 <body>

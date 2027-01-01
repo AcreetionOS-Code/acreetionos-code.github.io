@@ -3236,8 +3236,7 @@ export default {
     // Agent readiness: non-API page traffic on acreetionos.org (this block
     // is inert until the acreetionos.org/* route is enabled; /api/* and all
     // other hosts fall through to the existing handlers below).
-    if (url.hostname === 'acreetionos.org' && !url.pathname.startsWith('/api/') && (request.method === 'GET' || request.method === 'HEAD')
-        && !['/lib/tag.js'].includes(url.pathname)) {
+    if (url.hostname === 'acreetionos.org' && !url.pathname.startsWith('/api/') && (request.method === 'GET' || request.method === 'HEAD')) {
       return handleAgentReadinessAr(request, url);
     }
 
