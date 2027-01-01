@@ -190,6 +190,15 @@
    "language": "C++"
   },
   {
+   "name": "acreetionmediawriter-website",
+   "description": "Website for AcreetionOS Media Writer \u2014 acreetionmediawriter.acreetionos.org",
+   "url": "https://github.com/spivanatalie64/acreetionmediawriter-website",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "HTML"
+  },
+  {
    "name": "acreetionos",
    "description": "AcreetionOS -- Arch Linux with a safety buffer: beginner-friendly Cinnamon, updates tested for a week before they reach you, X11/XLibre, zero telemetry. Free forever.",
    "url": "https://github.com/AcreetionOS-Code/acreetionos",
@@ -393,7 +402,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal",
    "stars": 0,
    "forks": 0,
-   "issues": 1,
+   "issues": 2,
    "language": null
   },
   {
@@ -402,7 +411,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 66,
+   "issues": 82,
    "language": "HTML"
   },
   {
@@ -726,7 +735,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-server",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
+   "issues": 4,
    "language": "JavaScript"
   },
   {
@@ -3871,22 +3880,22 @@
   }
  ],
  "totals": {
-  "repos": 428,
+  "repos": 429,
   "stars": 7,
   "forks": 16,
-  "open_issues": 497,
+  "open_issues": 518,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
    "repos": 115,
    "stars": 2,
-   "issues": 117
+   "issues": 134
   },
   "github-user:spivanatalie64": {
-   "repos": 276,
+   "repos": 277,
    "stars": 3,
-   "issues": 374
+   "issues": 378
   },
   "github-user:cobra3282000": {
    "repos": 37,
@@ -3911,5 +3920,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2027-01-01T07:14:24.695117+00:00"
+ "updated": "2027-01-01T20:02:17.094658+00:00"
 }
