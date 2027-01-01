@@ -1,0 +1,1 @@
+Why: the deployed noanalytic host was unstyled -- consent-init.js is the analytics loader but it also flipped link[data-acss] from media=print to media=all on DOMContentLoaded, and the no-analytics build removes it. Doing the flip in the generator keeps the no-JS-required behaviour the build already assumes (no consent-init at all).
