@@ -35,7 +35,10 @@ jobs:
           # browser reCAPTCHA path and returns 400 (missing token), which
           # fails AI generation three times and aborts the whole sync.
           ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # Deliberately NOT setting DISCORD_WEBHOOK_URL here: this workflow runs
+          # every 6 hours and only *generates* the day's newsletter. Posting is
+          # send-newsletter.yml's job (once, at 08:00 UTC). Setting the webhook
+          # here is what made the bot re-post the same update 4-5x a day.
 
       # Pre-generate static HTML pages for all newsletters in archive
       - name: Generate newsletter archive HTML
