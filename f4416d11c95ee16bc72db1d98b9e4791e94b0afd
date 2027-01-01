@@ -1,0 +1,1 @@
+Why: #768 merged first into the #749 branch, so #770 conflicted on the §4 and §5 bullets that both PRs edited. Each side kept what it owns: #768 the fallback removal wording, #770 the GPC behavior. Re-ran the 6-case DOM stub on the merged consent-init.js -- unchanged from #770: GPC on gives no requests/prompt/cookie/redirect, GPC off unchanged.
