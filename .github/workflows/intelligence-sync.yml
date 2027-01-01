@@ -10,11 +10,21 @@ permissions:
 
 jobs:
   gather-and-analyze:
+    # Canonical repo only — this job commits to main. Running it in the
+    # AcreetionOS-Linux mirror would diverge main against the canonical repo
+    # and break the mirror's fast-forward-only push (issue #781).
+    if: github.repository == 'AcreetionOS-Code/acreetionos-code.github.io'
     runs-on: ubuntu-latest
 
     steps:
+      # fetch-depth: 0 — gen-sitemap.py reads each page's real lastmod from
+      # git history. On the default depth-1 checkout every file looks like it
+      # was last changed by the single grafted commit, so the script refuses
+      # to write lastmod at all and the sitemap ships without dates.
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Python
         uses: actions/setup-python@v5
@@ -35,7 +45,10 @@ jobs:
           # browser reCAPTCHA path and returns 400 (missing token), which
           # fails AI generation three times and aborts the whole sync.
           ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # Deliberately NOT setting DISCORD_WEBHOOK_URL here: this workflow runs
+          # every 6 hours and only *generates* the day's newsletter. Posting is
+          # send-newsletter.yml's job (once, at 08:00 UTC). Setting the webhook
+          # here is what made the bot re-post the same update 4-5x a day.
 
       # Pre-generate static HTML pages for all newsletters in archive
       - name: Generate newsletter archive HTML

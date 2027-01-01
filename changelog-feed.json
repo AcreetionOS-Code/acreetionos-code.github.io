@@ -1,12 +1,42 @@
 {
  "entries": [
   {
+   "sha": "c937d2a57457",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2027-01-01",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c937d2a57457905a91bfdd24d23dee30919c6e3f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "032c62c77f14",
    "repo": "acreetionos-code.github.io",
    "message": "intelligence sync: newsletter + archive + wiki guides + feed 2027-01-01-0430",
    "date": "2027-01-01",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/032c62c77f14a51aa03a3bb4c74a331b0c17f970",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "f1bc1da0ea14",
+   "repo": "acreetionmediawriter-website",
+   "message": "features: initial site for acreetionmediawriter.acreetionos.org",
+   "date": "2027-01-01",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionmediawriter-website/commit/f1bc1da0ea14eaf6c00704210a79b0c1e386220f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "7eb5f07ce581",
+   "repo": "acreetionmediawriter-website",
+   "message": "Initial commit",
+   "date": "2027-01-01",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetionmediawriter-website/commit/7eb5f07ce5814134c6d74334bf912082cc3732b8",
    "category": "system",
    "source": "GitHub"
   },
@@ -177,16 +207,6 @@
    "date": "2026-12-29",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ef1ddce73bf0c90475ec983e4611a20b9059b5bd",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "cec24505e416",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(worker): keep mail-queue id <= 64 chars for the db shim (refs #760)",
-   "date": "2026-12-29",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/cec24505e416a9c667a59e7a9d3724ca75e30741",
    "category": "system",
    "source": "GitHub"
   },
@@ -481,13 +501,33 @@
    "source": "GitHub"
   },
   {
-   "sha": "673e158c54ab",
-   "repo": "fwupd",
-   "message": "libfwupdplugin: Skip repeated separators in fu_kernel_parse_cmdline()",
-   "date": "2026-12-11",
-   "author": "trestoncuzzort",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/673e158c54ab1f49eb79bf5e7102441e19a6a153",
-   "category": "kernel",
+   "sha": "88fce4c57952",
+   "repo": "Floorp",
+   "message": "Reject empty URL fragments in snapshot update drafts",
+   "date": "2026-12-15",
+   "author": "surapunoyousei",
+   "url": "https://github.com/spivanatalie64/Floorp/commit/88fce4c5795245e68c454eec20ba41d1dfcb41c1",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "24caaa5cba59",
+   "repo": "Floorp",
+   "message": "Cover snapshot patch notifications and malformed stored machine versions",
+   "date": "2026-12-15",
+   "author": "surapunoyousei",
+   "url": "https://github.com/spivanatalie64/Floorp/commit/24caaa5cba59d2f33daff2fb467e8cfe4d8bf0d0",
+   "category": "security",
+   "source": "GitHub"
+  },
+  {
+   "sha": "26647e56b05a",
+   "repo": "Floorp",
+   "message": "Test signing archive digest with a one-bit change and unchanged size",
+   "date": "2026-12-15",
+   "author": "surapunoyousei",
+   "url": "https://github.com/spivanatalie64/Floorp/commit/26647e56b05a9af5aa50e74c3064fdc6af1d777a",
+   "category": "system",
    "source": "GitHub"
   },
   {
@@ -497,66 +537,6 @@
    "date": "2026-12-10",
    "author": "cobra3282000",
    "url": "https://github.com/AcreetionOS-Code/AcreetionOS-Xlibre/commit/bdd8174d8beadcf02a6bc6ad02f767a2796769f7",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "0d723778367b",
-   "repo": "fwupd",
-   "message": "qubes: Download the Heads update over Tor with --whonix",
-   "date": "2026-12-10",
-   "author": "faycalbaklouti",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/0d723778367b71dae69c403fe9d361017a2eb54f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "8e3c16072c2b",
-   "repo": "fwupd",
-   "message": "uefi-boot: Do not mount the system ESP in the self tests",
-   "date": "2026-12-10",
-   "author": "Richard Hughes",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/8e3c16072c2b602e8fc94e6ff0537172c628fa53",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "ce6049132a0d",
-   "repo": "fwupd",
-   "message": "trivial: Translated using Weblate (Italian)",
-   "date": "2026-12-10",
-   "author": "Hosted Weblate",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/ce6049132a0dbae1a56bab5dd1df0390605afd0f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "7670ebee215b",
-   "repo": "fwupd",
-   "message": "trivial: Translated using Weblate (Estonian)",
-   "date": "2026-12-10",
-   "author": "Hosted Weblate",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/7670ebee215b60735f7e6ef3f458e1a3fd907e2f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "0fab29c2cd85",
-   "repo": "fwupd",
-   "message": "trivial: Translated using Weblate (Turkish)",
-   "date": "2026-12-10",
-   "author": "Hosted Weblate",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/0fab29c2cd85dfcfd4ad9b57d40ec69c3ec9297a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "7164f38a9d04",
-   "repo": "fwupd",
-   "message": "jabra-gnp: Actually run the emulated tests and use the correct URLs",
-   "date": "2026-12-10",
-   "author": "Richard Hughes",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/7164f38a9d045e0850ff1bf802b95bb7be913511",
    "category": "system",
    "source": "GitHub"
   },
@@ -631,16 +611,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "431535381cff",
-   "repo": "fwupd",
-   "message": "uefi-boot: Allow updating the Microsoft SVN to block old bootloaders",
-   "date": "2026-11-26",
-   "author": "Richard Hughes",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/431535381cff37e597c68c7ec369e44e75f9466d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "213c79e071f8",
    "repo": "ovmf-stable",
    "message": "LTS reminder: fix branch comparison, deliver via issue instead of SMTP",
@@ -667,26 +637,6 @@
    "date": "2026-10-14",
    "author": "Natalie Spiva",
    "url": "https://github.com/spivanatalie64/ovmf-stable/commit/bdf4bf6266587afc96a5f3126674843354c11a48",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "829cfd449206",
-   "repo": "fwupd",
-   "message": "trivial: docs: update EspLocation to reality",
-   "date": "2026-10-08",
-   "author": "Mario Limonciello",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/829cfd449206e075575f3b08bc085e4985348c6a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "d015284eb296",
-   "repo": "fwupd",
-   "message": "context: Fall back to automatic ESP selection",
-   "date": "2026-10-08",
-   "author": "Mario Limonciello",
-   "url": "https://github.com/spivanatalie64/fwupd/commit/d015284eb29612ba4b2ce03e3412973629d94333",
    "category": "system",
    "source": "GitHub"
   },
@@ -787,106 +737,6 @@
    "date": "2026-08-14",
    "author": "Natalie Spiva",
    "url": "https://github.com/spivanatalie64/AcreetionMediaWriter/commit/3dd43f4134f95073c2a0489d511a0c117d3d7fb8",
-   "category": "desktop",
-   "source": "GitHub"
-  },
-  {
-   "sha": "d2c30d1d401c",
-   "repo": "acreetionos",
-   "message": "chore: re-trigger GitLab mirror (deploy key fix)",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/d2c30d1d401c5efc7d7ec9627aeb149b1bb51539",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "7ee0e32ff470",
-   "repo": "acreetionos",
-   "message": "ci(lint): explicit shellcheck on top-level scripts",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/7ee0e32ff470bdb70da3b3446d7c368a818e6211",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "dc9f1d1a3e5a",
-   "repo": "acreetionos",
-   "message": "ci: fix lint + publish workflows",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/dc9f1d1a3e5a641d2e5f18d76d29fa5875822f79",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "21050f6c5d7b",
-   "repo": "acreetionos",
-   "message": "ci(github): validate-only \u2014 real ISO builds live in GitLab CI",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/21050f6c5d7b526caa49066aca6c5fda535be86f",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "fdbb5231910b",
-   "repo": "acreetionos",
-   "message": "ci(gitlab): 9-variant build matrix + per-edition publish",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/fdbb5231910badb3f0b290784ace16ddc73a47dd",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "06ac7ef387b7",
-   "repo": "acreetionos",
-   "message": "ci: fix ISO builds \u2014 use docker run --privileged instead of container job",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/06ac7ef387b760a6196a3b20294ddcf21bb4281c",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "7413b06a0bde",
-   "repo": "acreetionos",
-   "message": "fix(sway/hyprland): drop wlogout \u2014 not in build repos",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/7413b06a0bde1f2649db3f90507328ccdfb1bb33",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "14e872c98dbd",
-   "repo": "acreetionos",
-   "message": "fix(variants): valid package names + airootfs overlay restore",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/14e872c98dbd3f0274d136e5a0f320c829aee732",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4e3acebbb11e",
-   "repo": "acreetionos",
-   "message": "ci: publish all editions to dl.acreetionos.org",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/4e3acebbb11ea56941076b4afafc6bcf12788e75",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "31b173aaba43",
-   "repo": "acreetionos",
-   "message": "ci: build all 9 editions \u2014 cinnamon + 8 desktop variants",
-   "date": "2026-08-14",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/acreetionos/commit/31b173aaba433b011a9cf49f74f42955619ddc2b",
    "category": "desktop",
    "source": "GitHub"
   },
@@ -1161,6 +1011,6 @@
    "source": "GitHub"
   }
  ],
- "count": 116,
- "updated": "2027-01-01T07:14:24.695117+00:00"
+ "count": 101,
+ "updated": "2027-01-01T20:02:17.094658+00:00"
 }

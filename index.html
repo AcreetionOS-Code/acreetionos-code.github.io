@@ -135,7 +135,7 @@
     <meta name="robots" content="index, follow" >
     <meta name="viewport" content="width=device-width, initial-scale=1.0" >
     <meta name="theme-color" content="#121212" >
-    <meta name="keywords" content="AcreetionOS, Arch Linux, Linux distribution, Cinnamon desktop, lightweight Linux distro, open source OS, accredion, Linux for beginners" >
+    <meta name="keywords" content="AcreetionOS, Arch Linux, Linux distribution, Cinnamon desktop, lightweight Linux distro, open source OS, Linux for beginners" >
     <meta name="referrer" content="strict-origin-when-cross-origin" >
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com" >
     <title>
@@ -144,7 +144,6 @@
   <link rel="preload" href="vendor/icons/icons-subset.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825" media="print" data-acss><noscript><link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825"></noscript>
   <meta name="description" content="AcreetionOS is Arch Linux with a safety buffer -- a beginner-friendly Cinnamon desktop where every update is tested for a week before it reaches you, X11 and XLibre stay alive, and nothing about you is ever collected." >
-  <meta name="keywords" content="AcreetionOS, Arch Linux, Linux for beginners, Cinnamon desktop, lightweight Linux distro, privacy OS, operating system, Arch based distro, accredion" >
   <link rel="canonical" href="https://acreetionos.org/" >
   <link rel="alternate" type="application/atom+xml" title="AcreetionOS News" href="https://acreetionos.org/feed.xml" >
   <link rel="alternate" type="text/markdown" href="https://acreetionos.org/llms.txt" title="AcreetionOS for AI agents (llms.txt)" >
@@ -156,11 +155,12 @@
   <meta property="og:image" content="https://acreetionos.org/og-image.png" >
   <meta property="og:site_name" content="AcreetionOS" >
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" >
-  <meta property="twitter:url" content="https://acreetionos.org/" >
-  <meta property="twitter:title" content="AcreetionOS: Arch Linux With a Safety Buffer" >
-  <meta property="twitter:description" content="AcreetionOS is Arch Linux with a safety buffer -- a beginner-friendly Cinnamon desktop where every update is tested for a week before it reaches you, X11 and XLibre stay alive, and nothing about you is ever collected." >
-  <meta property="twitter:image" content="https://acreetionos.org/og-image.png" >
+  <meta name="twitter:card" content="summary_large_image" >
+  <meta name="twitter:site" content="@acreetionos" >
+  <meta name="twitter:url" content="https://acreetionos.org/" >
+  <meta name="twitter:title" content="AcreetionOS: Arch Linux With a Safety Buffer" >
+  <meta name="twitter:description" content="AcreetionOS is Arch Linux with a safety buffer -- a beginner-friendly Cinnamon desktop where every update is tested for a week before it reaches you, X11 and XLibre stay alive, and nothing about you is ever collected." >
+  <meta name="twitter:image" content="https://acreetionos.org/og-image.png" >
   <link rel="icon" type="image/svg+xml" href="rocket.svg">
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="preload" href="rocket.svg" as="image" type="image/svg+xml">
@@ -298,7 +298,7 @@
       <!-- Floating pill navigation (replaces the retired sidebar/hamburger drawer) -->
 <div class="pill-top" id="pillTop">
   <div class="pill-top-in">
-    <a class="pill-wordmark" href="index.html"><img src="rocket.svg" alt="" class="pill-logo" width="34" height="34">Acreetion<b>OS</b></a>
+    <a class="pill-wordmark" href="index.html"><img src="rocket.svg" alt="" width="34" height="34" class="pill-logo">Acreetion<b>OS</b></a>
     <nav class="pill-nav" aria-label="Primary">
       <div class="pill-dd">
         <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Downloads <span class="pill-chev">&#9662;</span></button>
@@ -397,7 +397,7 @@
               <!-- 1. HERO SECTION -->
               <div class="hero">
                 <div class="hero-content">
-                <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS Logo" class="hero-logo hero-logo--aligned rocket-gif" width="600" height="600" loading="eager" fetchpriority="high">
+                <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS Logo" width="600" height="600" class="hero-logo hero-logo--aligned rocket-gif" loading="eager" fetchpriority="high">
                 <h1 class="hero-title">AcreetionOS</h1>
                 <p class="hero-subtitle">Arch Linux with a safety buffer.</p>
                 <p class="hero-tagline">
@@ -418,42 +418,42 @@
                     <div class="carousel-slides">
                       <div class="carousel-slide active">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 1">
-                          <img src="darren_7dtd.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="darren_7dtd.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="3838" height="2148" loading="lazy" draggable="false">
                         </button>
                       </div>
                       <div class="carousel-slide">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 2">
-                          <img src="darren_civ.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="darren_civ.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="3837" height="2148" loading="lazy" draggable="false">
                         </button>
                       </div>
                       <div class="carousel-slide">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 3">
-                          <img src="darren_fastfetch.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="darren_fastfetch.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="3286" height="2010" loading="lazy" draggable="false">
                         </button>
                       </div>
                       <div class="carousel-slide">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 4">
-                          <img src="darren_widgetspng.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="darren_widgetspng.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="1924" height="1083" loading="lazy" draggable="false">
                         </button>
                       </div>
                       <div class="carousel-slide">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 5">
-                          <img src="natalie_screenshot_clear.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="natalie_screenshot_clear.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="1915" height="1077" loading="lazy" draggable="false">
                         </button>
                       </div>
                       <div class="carousel-slide">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 6">
-                          <img src="natalie_screenshot_fastfetch.png" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="natalie_screenshot_fastfetch.png" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="1913" height="1077" loading="lazy" draggable="false">
                         </button>
                       </div>
                       <div class="carousel-slide">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 7">
-                          <img src="Screenshot from 2026-10-31 15-40-24.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="Screenshot from 2026-10-31 15-40-24.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="1922" height="1074" loading="lazy" draggable="false">
                         </button>
                       </div>
                       <div class="carousel-slide">
                         <button type="button" class="carousel-open" aria-label="Enlarge screenshot 8">
-                          <img src="Screenshot from 2026-10-31 15-41-44.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                          <img src="Screenshot from 2026-10-31 15-41-44.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="1918" height="1078" loading="lazy" draggable="false">
                         </button>
                       </div>
                     </div>
@@ -535,7 +535,7 @@
                   <div class="ed-track">
                     <article class="ed-slide" role="group" aria-roledescription="slide" aria-label="1 of 6: X11 (XOrg) Cinnamon Edition" data-name="X11 (XOrg) Cinnamon Edition">
                       <div class="ed-slide-media">
-                        <img src="natalie_screenshot_clear.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                        <img src="natalie_screenshot_clear.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="1915" height="1077" loading="lazy" draggable="false">
                       </div>
                       <div class="ed-slide-body">
                         <p class="ed-slide-kicker">Flagship Edition</p>
@@ -546,7 +546,7 @@
                     </article>
                     <article class="ed-slide" role="group" aria-roledescription="slide" aria-label="2 of 6: XL (XLibre) Cinnamon Edition" data-name="XL (XLibre) Cinnamon Edition" aria-hidden="true">
                       <div class="ed-slide-media">
-                        <img src="Screenshot%20from%202026-10-31%2015-40-24.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" loading="lazy" draggable="false">
+                        <img src="Screenshot%20from%202026-10-31%2015-40-24.webp" alt="AcreetionOS desktop screenshot showcasing Cinnamon desktop environment" width="1922" height="1074" loading="lazy" draggable="false">
                       </div>
                       <div class="ed-slide-body">
                         <p class="ed-slide-kicker">Cinnamon Edition</p>
@@ -557,7 +557,7 @@
                     </article>
                     <article class="ed-slide" role="group" aria-roledescription="slide" aria-label="3 of 6: Wayland Edition (experimental)" data-name="Wayland Edition (experimental)" aria-hidden="true">
                       <div class="ed-slide-media ed-slide-media--logo">
-                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" class="rocket-gif" loading="lazy" draggable="false">
+                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" width="600" height="600" class="rocket-gif" loading="lazy" draggable="false">
                       </div>
                       <div class="ed-slide-body">
                         <p class="ed-slide-kicker">Experimental Edition</p>
@@ -568,7 +568,7 @@
                     </article>
                     <article class="ed-slide" role="group" aria-roledescription="slide" aria-label="4 of 6: Lightweight Edition" data-name="Lightweight Edition" aria-hidden="true">
                       <div class="ed-slide-media ed-slide-media--logo">
-                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" class="rocket-gif" loading="lazy" draggable="false">
+                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" width="600" height="600" class="rocket-gif" loading="lazy" draggable="false">
                       </div>
                       <div class="ed-slide-body">
                         <p class="ed-slide-kicker">For Older Hardware</p>
@@ -579,7 +579,7 @@
                     </article>
                     <article class="ed-slide" role="group" aria-roledescription="slide" aria-label="5 of 6: Immutable Edition (experimental)" data-name="Immutable Edition (experimental)" aria-hidden="true">
                       <div class="ed-slide-media ed-slide-media--logo">
-                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" class="rocket-gif" loading="lazy" draggable="false">
+                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" width="600" height="600" class="rocket-gif" loading="lazy" draggable="false">
                       </div>
                       <div class="ed-slide-body">
                         <p class="ed-slide-kicker">Unbreakable Edition</p>
@@ -590,7 +590,7 @@
                     </article>
                     <article class="ed-slide" role="group" aria-roledescription="slide" aria-label="6 of 6: Community Editions" data-name="Community Editions" aria-hidden="true">
                       <div class="ed-slide-media ed-slide-media--logo">
-                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" class="rocket-gif" loading="lazy" draggable="false">
+                        <img src="rocket-blastoff.gif" data-still="rocket-still.png" alt="AcreetionOS logo" width="600" height="600" class="rocket-gif" loading="lazy" draggable="false">
                       </div>
                       <div class="ed-slide-body">
                         <p class="ed-slide-kicker">Built by the Community</p>
@@ -643,7 +643,7 @@
                 <div class="feature-card">
                   <i class="bi bi-shield-check"></i>
                   <h3>Privacy Focused</h3>
-                  <p>No telemetry, no tracking, no data collection. Ever.</p>
+                  <p>No telemetry, no tracking, no data collection in AcreetionOS. Ever.</p>
                 </div>
 
                 <div class="feature-card">
@@ -661,7 +661,7 @@
                 <div class="feature-card">
                   <i class="bi bi-download"></i>
                   <h3>Media Writer</h3>
-                  <p>Official USB flasher for Linux, Windows, and macOS.</p>
+                  <p>Official USB flasher for Linux, Windows, and macOS. <a href="https://acreetionmediawriter.acreetionos.org">More about AcreetionMediaWriter</a>.</p>
                 </div>
 
               </div>
