@@ -1,0 +1,1 @@
+Why: the mirror gets the workflows along with the code, so every scheduled writer has to be canonical-only or the two mains diverge again and the mirror rejects. regen-changelog-feed.yml was the one doing it; intelligence-sync.yml and send-newsletter.yml commit to main the same way and send-newsletter would double-mail subscribers from the mirror.
