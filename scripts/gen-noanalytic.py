@@ -43,6 +43,11 @@ AHREFS_TAG_RE = re.compile(
     r'<script[^>]*src="https://analytics\.ahrefs\.com/analytics\.js[^"]*"[^>]*>\s*</script>')
 NOSCRIPT_RE = re.compile(
     r'<noscript>\s*<iframe[^>]*src="https://www\.googletagmanager\.com/ns\.html[^"]*"[^>]*>\s*</iframe>\s*</noscript>')
+# consent-init.js also unlocks the lazy stylesheets on DOMContentLoaded
+# (link[data-acss] media="print" -> media="all"). This build removes
+# consent-init.js, so make the same flip at build time or the pages render
+# with no base CSS for screen.
+LAZY_CSS_RE = re.compile(r' media="print" data-acss(?=>)')
 # Only an actual Clarity loader or project id is a failure; the bare
 # clarity.ms origins are CSP allowlist entries (checked by OFFENDER_RE if
 # they ever appear as a tag src) and are stripped by CSP_TOKENS above.
@@ -84,7 +89,7 @@ def main():
                     ignore=shutil.ignore_patterns(*EXCLUDE_DIRS))
 
     counts = {"consent_tags": 0, "gtm_tags": 0, "noscript_iframes": 0,
-              "ahrefs_tags": 0, "csp_tokens": 0, "csp_files": 0}
+              "ahrefs_tags": 0, "lazy_css": 0, "csp_tokens": 0, "csp_files": 0}
     html_files = 0
 
     for root, _dirs, files in os.walk(out_root):
@@ -110,6 +115,8 @@ def main():
                 # no-analytics version must not load Ahrefs at all.
                 text, n = AHREFS_TAG_RE.subn("", text)
                 counts["ahrefs_tags"] += n
+                text, n = LAZY_CSS_RE.subn("", text)
+                counts["lazy_css"] += n
                 text, n = strip_csp_tokens(text)
                 if n:
                     counts["csp_tokens"] += n
@@ -152,6 +159,7 @@ def main():
     print("  GTM script tags removed:   %d" % counts["gtm_tags"])
     print("  GTM noscript iframes removed: %d" % counts["noscript_iframes"])
     print("  Ahrefs script tags removed: %d" % counts["ahrefs_tags"])
+    print("  lazy CSS links unlocked:    %d" % counts["lazy_css"])
     print("  CSP tokens stripped:       %d (in %d files)"
           % (counts["csp_tokens"], counts["csp_files"]))
     print("  self-check: no analytics code markers remain")
