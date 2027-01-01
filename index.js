@@ -246,7 +246,9 @@ async function persistCount(env) {
 
 async function handleNews(env) {
   const GH_ORG = 'AcreetionOS-Code';
-  const GL_HOST = 'gitlab.acreetionos.org';
+  // GitLab is retired (gitlab.acreetionos.org was taken down 2026-12-07). The
+  // old fetch here hit a dead host on every request and silently returned
+  // nothing; dropping it removes a guaranteed-failing upstream from the feed.
   const RSS_FEEDS = [
     'https://news.google.com/rss/search?q=%22AcreetionOS%22&hl=en-US&gl=US&ceid=US:en',
     'https://news.google.com/rss/search?q=AcreetionOS+Arch+Linux&hl=en-US&gl=US&ceid=US:en',
@@ -258,7 +260,7 @@ async function handleNews(env) {
   ];
 
   try {
-    const [gh, gl, rss] = await Promise.all([
+    const [gh, rss] = await Promise.all([
       (async () => {
         try {
           const reposRes = await fetch('https://api.github.com/orgs/' + GH_ORG + '/repos?per_page=50&sort=pushed', { headers: { 'User-Agent': CHROME_UA } });
@@ -290,28 +292,6 @@ async function handleNews(env) {
         } catch (e) { return []; }
       })(),
       (async () => {
-        try {
-          const projectsRes = await fetch('https://' + GL_HOST + '/api/v4/projects?per_page=50&order_by=last_activity_at', { headers: { 'User-Agent': CHROME_UA } });
-          if (!projectsRes.ok) return [];
-          const projects = await projectsRes.json();
-          const projFetches = projects.slice(0, 50).map(proj =>
-            fetch('https://' + GL_HOST + '/api/v4/projects/' + proj.id + '/repository/commits?per_page=2', { headers: { 'User-Agent': CHROME_UA } })
-              .then(async (commitsRes) => {
-                const items = [];
-                if (commitsRes.ok) {
-                  const commits = await commitsRes.json();
-                  for (const c of commits) {
-                    items.push({ type: 'commit', repo: proj.path_with_namespace || proj.name, message: c.title || c.message || '', author: c.author_name || 'Unknown', date: c.created_at, url: c.web_url || ('https://' + GL_HOST + '/' + proj.path_with_namespace + '/-/commit/' + c.id), source: 'GitLab' });
-                  }
-                }
-                return items;
-              }).catch(() => [])
-          );
-          const nested = await Promise.all(projFetches);
-          return nested.flat();
-        } catch (e) { return []; }
-      })(),
-      (async () => {
         const feedFetches = RSS_FEEDS.map(feedUrl =>
           fetch(feedUrl, { headers: { 'User-Agent': CHROME_UA } })
             .then(async (res) => {
@@ -333,18 +313,42 @@ async function handleNews(env) {
       })()
     ]);
 
-    const directArticles = gh.filter(a => a.type === 'release').slice(0, 3).concat(gl.slice(0, 2)).concat(rss.slice(0, 4)).slice(0, 6).map(item => ({
-      type: 'direct',
-      title: item.type === 'release' ? item.name + ' released' : item.message || 'AcreetionOS update',
-      desc: item.desc || item.message || 'Recent activity from ' + item.source,
-      tag: item.type === 'release' ? 'Release' : 'Community',
-      tagClass: item.type === 'release' ? 'tag-release' : 'tag-community',
-      url: item.url || 'https://acreetionos.org',
-      source: item.source || 'acreetionos.org',
-      date: item.date
-    }));
+    // Dedupe by URL (or type+repo+message when there is no link) so the same
+    // commit cannot be offered twice — once as a release/commit and again as
+    // a headline — and so the digest does not pad itself with repeats.
+    const dedupe = (items) => {
+      const seen = new Set();
+      return items.filter((item) => {
+        const key = item.url || [item.type, item.repo, item.message || item.name].join('|');
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
 
-    const activityData = [...gh, ...gl, ...rss].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    // Project-owned activity ranks above generic RSS. The old order let an
+    // "Arch Linux news" headline beat an AcreetionOS release, which is how
+    // unrelated upstream news ended up leading the AcreetionOS digest.
+    const releases = dedupe(gh.filter(a => a.type === 'release'));
+    const commits = dedupe(gh.filter(a => a.type === 'commit'));
+    const rssItems = dedupe(rss);
+
+    const directArticles = releases.slice(0, 3)
+      .concat(commits.slice(0, 2))
+      .concat(rssItems.slice(0, 2))
+      .slice(0, 6)
+      .map(item => ({
+        type: 'direct',
+        title: item.type === 'release' ? item.name + ' released' : item.message || 'AcreetionOS update',
+        desc: item.desc || item.message || 'Recent activity from ' + item.source,
+        tag: item.type === 'release' ? 'Release' : (item.type === 'commit' ? 'Development' : 'News'),
+        tagClass: item.type === 'release' ? 'tag-release' : 'tag-community',
+        url: item.url || 'https://acreetionos.org',
+        source: item.source || 'acreetionos.org',
+        date: item.date
+      }));
+
+    const activityData = dedupe([...gh, ...rss]).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
     return new Response(JSON.stringify({
       articles: directArticles,
