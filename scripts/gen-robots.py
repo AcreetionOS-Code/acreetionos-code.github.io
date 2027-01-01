@@ -97,6 +97,10 @@ def generate_robots():
         group(ALLOWED_BOTS),
         group(["*"]),
         "Sitemap: https://acreetionos.org/sitemap.xml",
+        # The index is the only pointer a crawler has from the apex to the
+        # docs / wiki / iso sitemaps. Google knows them from Search Console;
+        # Bing, Yandex and the IndexNow partners do not unless we say so here.
+        "Sitemap: https://acreetionos.org/sitemap_index.xml",
     ]
     return "\n".join(out) + "\n"
 
