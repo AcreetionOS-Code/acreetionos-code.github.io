@@ -16,3 +16,8 @@
 /wp-includes* 404
 /.well-known/nodeinfo 404
 /robots.txt 200
+
+# Old sitemap URL (listed without .html until the 2027-01-01 sitemap fix, #692).
+# Search Console shows it still indexed (last crawl 2026-12-06) — 301 it to the
+# real page instead of dropping it into a 404.
+/private-browsing-myths /private-browsing-myths.html 301
