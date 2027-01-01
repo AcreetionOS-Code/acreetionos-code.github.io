@@ -9,6 +9,8 @@
 #       frame-ancestors is ONLY delivered here (ignored inside <meta>).
 #   2. Cache Rules -> long-lived caching for static assets
 #      (css/js 30d, images/fonts 30d) overriding GitHub Pages' max-age=600.
+#      /sw.js and unversioned JS are excluded (issue #759) so a merged
+#      change is served immediately instead of 30 days stale.
 #   3. Single Redirects -> the retired-page and canonical-host redirects
 #      declared in the repo's `_redirects` (see the second WHY note below).
 #   4. Purge everything once at the end so new rules apply cleanly.
@@ -69,7 +71,11 @@ print(json.dumps(d.get("result"), indent=None)[:300])
 '; }
 
 echo "== 1/4 Security response headers (Transform Rules) =="
-CSP="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'"
+# Permissions-Policy only carries camera/microphone/geolocation now.
+# browsing-topics and interest-cohort were dropped: Chrome parses them as
+# unrecognized features and logs a console error for each (ref #735).
+# Keep this value in sync with _headers:6 — one line, one source of truth.
+CSP="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://github.com https://iso.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com; frame-ancestors 'none'"
 BODY=$(cat <<EOF
 {"rules":[{"description":"$TAG security headers","enabled":true,
  "expression":"true",
@@ -77,7 +83,7 @@ BODY=$(cat <<EOF
    "Strict-Transport-Security":{"operation":"set","value":"max-age=31536000; includeSubDomains; preload"},
    "Content-Security-Policy":{"operation":"set","value":$(python3 -c "import json,sys;print(json.dumps(sys.argv[1]))" "$CSP")},
    "Cross-Origin-Opener-Policy":{"operation":"set","value":"same-origin-allow-popups"},
-   "Permissions-Policy":{"operation":"set","value":"camera=(), microphone=(), geolocation=(), browsing-topics=(), interest-cohort=()"},
+   "Permissions-Policy":{"operation":"set","value":"camera=(), microphone=(), geolocation=()"},
    "Referrer-Policy":{"operation":"set","value":"strict-origin-when-cross-origin"}}},
  "ratelimit":null}]}
 EOF
@@ -137,7 +143,24 @@ path_ = "/zones/%s/rulesets/phases/http_request_cache_settings/entrypoint" % ZON
 # NOTE: regex operator `matches` requires a Business plan — use ends_with().
 # IMPORTANT: ONE PUT with BOTH rules — each PUT replaces the entire
 # entrypoint, so sequential puts would silently drop earlier rules.
-css_js = "(%s)" % " or ".join(f'ends_with(http.request.uri.path, "{e}")' for e in (".css", ".js"))
+#
+# Dynamic JS must NOT be caught by the 30d css/js rule (issue #759). The
+# /sw.js exception exists in `_headers`, but GitHub Pages ignores `_headers`
+# and the old rule cached sw.js for 30 days — the pre-#756 file stayed live
+# after the merge. The other paths are the root JS files referenced without
+# a ?v= cache-buster in any HTML page; a 30d edge TTL freezes those after
+# every edit too. Excluded paths fall back to the origin Cache-Control (the
+# Worker sends no-cache for /sw.js and public,max-age=3600 for the rest).
+# starts_with("/page-") covers every page-*.js; keep the three exact names in
+# sync if a new unversioned root script is added.
+UNVERSIONED_JS = ("/faq-inline.js", "/index-carousel.js", "/index-community-stats.js")
+excluded_js = ["http.request.uri.path eq \"/sw.js\""] + [
+    f'http.request.uri.path eq "{p}"' for p in UNVERSIONED_JS
+] + ['starts_with(http.request.uri.path, "/page-")']
+css_js = "(%s) and not (%s)" % (
+    " or ".join(f'ends_with(http.request.uri.path, "{e}")' for e in (".css", ".js")),
+    " or ".join(excluded_js),
+)
 imgs = "(%s)" % " or ".join(
     f'ends_with(http.request.uri.path, "{e}")'
     for e in (".webp", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".woff", ".woff2"))

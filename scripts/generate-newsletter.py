@@ -19,7 +19,7 @@ import smtplib
 import ssl
 import sys
 import time
-from datetime import date
+from datetime import date, datetime, timezone
 from email.mime.text import MIMEText
 from email.utils import formataddr, formatdate
 from urllib.request import Request, urlopen
@@ -31,6 +31,21 @@ REQUEST_TIMEOUT = int(os.environ.get("REQUEST_TIMEOUT", "90"))
 EMAIL_ADDRESS = os.environ.get("EMAIL_ADDRESS", "")
 EMAIL_PASSWORD = os.environ.get("EMAIL_APP_PASSWORD", "")
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "")
+
+# How long a fact stays excluded after the newsletter offered it to the writer.
+# The old generator had no memory: Dec 28-31 all led with the same v1.0-2026.12
+# release because the feed kept offering it as "newest". A 7-day window forces
+# the writer onto activity it has not already spent.
+FACT_REUSE_WINDOW_DAYS = 7
+# Prune the fact-history file so it cannot grow without bound.
+FACT_HISTORY_KEEP_DAYS = 30
+# Citations in the body must be internal links or a URL from the supplied fact
+# list. The model was inventing URLs; this is the enforcement of "never invent".
+ALLOWED_LINK_PREFIXES = (
+    "https://acreetionos.org",
+    "https://www.acreetionos.org",
+    "https://blog.acreetionos.org",
+)
 
 # Discord's API rejects any message over 2000 characters.
 DISCORD_MAX_CONTENT = 2000
@@ -214,6 +229,160 @@ def send_email_smtp(to_email, subject, body_text, unsubscribe_url=""):
         return False
 
 
+def fact_key(item):
+    """Stable identity for a news/activity item across runs.
+
+    URL is the one field every upstream source gives us and the one that does
+    not change when the AI rewords a headline. Items without a link (some
+    commit rows) fall back to type+repo+message so the same commit cannot be
+    re-offered as "new" every day.
+    """
+    url = (item.get("url") or "").strip()
+    if url:
+        return url.split("#")[0]
+    raw = "|".join(str(item.get(k, "")) for k in ("type", "repo", "message", "name"))
+    return "nourl:" + raw[:200]
+
+
+def build_fact_list(articles, activity):
+    """Flatten /api/news into one deduped list of citable facts.
+
+    Articles (curated headliners) come first, then raw activity. Duplicate
+    URLs collapse so the model is never offered the same commit twice with two
+    different wordings. Every fact carries its own URL so the validator can
+    check that the written body only cites sources we actually handed it.
+    """
+    facts = []
+    seen = set()
+    for item in list(articles) + list(activity):
+        key = fact_key(item)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        facts.append({
+            "id": key,
+            "kind": item.get("tag") or item.get("type") or "Activity",
+            "title": item.get("title") or item.get("message") or item.get("name") or "",
+            "desc": item.get("desc") or "",
+            "repo": item.get("repo") or "",
+            "author": item.get("author") or "",
+            "date": item.get("date") or "",
+            "url": item.get("url") or "",
+            "source": item.get("source") or "",
+        })
+    return facts
+
+
+def load_fact_history(newsletter_dir):
+    path = os.path.join(newsletter_dir, "facts-used.json")
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
+def save_fact_history(newsletter_dir, history):
+    path = os.path.join(newsletter_dir, "facts-used.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=2, sort_keys=True)
+
+
+def prune_fact_history(history, today, keep_days=FACT_HISTORY_KEEP_DAYS):
+    cutoff = today.toordinal() - keep_days
+    out = {}
+    for key, used_on in history.items():
+        try:
+            if date.fromisoformat(str(used_on)[:10]).toordinal() >= cutoff:
+                out[key] = used_on
+        except Exception:
+            out[key] = used_on
+    return out
+
+
+def select_fresh_facts(facts, history, today, window_days=FACT_REUSE_WINDOW_DAYS, limit=12):
+    """Exclude facts already offered within the reuse window, then cap the list."""
+    fresh = []
+    for fact in facts:
+        used_on = history.get(fact["id"])
+        if used_on:
+            try:
+                used_date = date.fromisoformat(str(used_on)[:10])
+                if (today - used_date).days < window_days:
+                    continue
+            except ValueError:
+                pass
+        fresh.append(fact)
+    return fresh[:limit]
+
+
+def render_facts(facts):
+    """Numbered fact list — the only source material the writer is given."""
+    lines = []
+    for i, fact in enumerate(facts, 1):
+        title = " ".join(fact["title"].split())
+        desc = " ".join(fact["desc"].split())
+        bits = [f"[F{i}] ({fact['kind']}) {title}"]
+        if fact.get("repo"):
+            bits.append(f"repo={fact['repo']}")
+        if fact.get("author"):
+            bits.append(f"by {fact['author']}")
+        if fact.get("date"):
+            bits.append(f"date={fact['date']}")
+        if desc:
+            bits.append(f"detail: {desc}")
+        if fact.get("url"):
+            bits.append(f"url: {fact['url']}")
+        lines.append(" | ".join(bits))
+    return "\n".join(lines)
+
+
+def validate_content(content, facts):
+    """Reject output that cites a source not in the supplied fact list.
+
+    The prompt says "never invent facts", but the model still did. This is the
+    enforcement: every URL in the body must be an internal acreetionos.org
+    link (rule 4 asks for those) or a URL that was in the fact list we handed
+    it. A URL from nowhere means the paragraph is not grounded.
+    """
+    allowed = {fact["url"].rstrip(".,)") for fact in facts if fact.get("url")}
+    urls = re.findall(r"https?://[^\s\)\]\>\"']+", content)
+    for raw in urls:
+        url = raw.rstrip(".,);:")
+        if url.startswith(ALLOWED_LINK_PREFIXES):
+            continue
+        if url in allowed:
+            continue
+        return False, f"unverifiable URL not in fact list: {url}"
+    if not urls:
+        # A newsletter with zero links is either the deterministic fallback or
+        # the model ignoring rule 4; treat the fallback path separately, and
+        # reject a supposed AI response that cited nothing at all.
+        return False, "no citations found in generated body"
+    return True, ""
+
+
+def build_fallback_digest(facts, date_display):
+    """Deterministic, no-AI digest used only if the writer will not stay grounded."""
+    lines = [f"What actually changed in AcreetionOS on {date_display}:"]
+    for fact in facts[:6]:
+        title = " ".join(fact["title"].split())
+        if not title:
+            continue
+        desc = " ".join(fact["desc"].split())
+        line = f"- {title}"
+        if desc:
+            line += f": {desc}"
+        if fact.get("url"):
+            line += f" ({fact['url']})"
+        lines.append(line)
+    lines.append("Full details: https://acreetionos.org/newsletter.html")
+    return "\n".join(lines)
+
+
 def generate_newsletter(date_str, date_display, filename):
     """Generate today's newsletter. Returns the newsletter dict, or None on AI failure.
 
@@ -230,19 +399,25 @@ def generate_newsletter(date_str, date_display, filename):
             "client (fix: map ADMIN_KEY: ${{ secrets.ADMIN_KEY }} in the workflow step).",
             file=sys.stderr,
         )
-    ecosystem_text = scrape_ecosystem()
     news = fetch_news_activity()
     articles = news.get("articles", [])
     activity = news.get("activity", [])
+    today = date.fromisoformat(date_str)
 
-    summary_lines = []
-    summary_lines.append("=== Recent Activity ===")
-    for a in articles[:6]:
-        summary_lines.append(f"- [{a.get('tag', 'News')}] {a.get('title', '')}: {a.get('desc', '')}")
-    for a in activity[:10]:
-        summary_lines.append(f"- [{a.get('type', 'Activity')}] {a.get('message', '')} in {a.get('repo', '')}")
-
-    activity_summary = "\n".join(summary_lines) if summary_lines else "No recent activity found."
+    # Build a deduped, citable fact list and drop anything offered recently.
+    # The old code fed the raw scrape dump + /api/news text to the model and
+    # asked it to pick a headline; that is how it invented details and kept
+    # repeating the same release. Only these facts are given to the writer now.
+    facts_all = build_fact_list(articles, activity)
+    if not facts_all:
+        print("No news facts available — refusing to generate an empty newsletter.", file=sys.stderr)
+        return None
+    history = load_fact_history(NEWSLETTER_DIR)
+    facts = select_fresh_facts(facts_all, history, today)
+    if not facts:
+        print("Every fact is within the reuse window — falling back to the full list.", file=sys.stderr)
+        facts = facts_all[:12]
+    facts_text = render_facts(facts)
 
     print("Generating newsletter with AI...")
     system_prompt = (
@@ -262,20 +437,22 @@ def generate_newsletter(date_str, date_display, filename):
         "https://acreetionos.org/, the changelog https://acreetionos.org/changelog.html, "
         "docs https://acreetionos.org/docs.html, wiki https://acreetionos.org/wiki.html, "
         "or download https://acreetionos.org/flash.html. Only link where it makes sense.\n"
-        "5. BE SPECIFIC. Mention real project names, real usernames from the activity "
-        "data, real package versions. Never invent facts.\n"
+        "5. USE ONLY THE FACTS LIST. Every project claim, version, package name, "
+        "username and URL must come from the numbered [F1]..[Fn] facts you are "
+        "given. Never invent a fact, version, package or URL, and never cite a "
+        "URL outside that list plus the internal links in rule 4.\n"
         "6. ONE VOICE: warm, competent, a little playful. No corporate filler."
     )
     user_prompt = (
         f"Write today's AcreetionOS newsletter for {date_display}.\n\n"
-        f"Ecosystem state:\n\n{ecosystem_text}\n\n"
-        f"Recent development activity:\n\n{activity_summary}\n\n"
-        f"Pick the ONE most interesting development from the activity above and "
-        f"lead with it. Then cover community news and one practical tip. "
-        f"Follow all rules from the system prompt."
+        f"Facts — the ONLY permitted source material:\n\n{facts_text}\n\n"
+        f"Pick the ONE most interesting fact above and lead with it. Then cover "
+        f"community news and one practical tip. Follow all rules from the system "
+        f"prompt, and cite only URLs that appear in the facts or rule 4."
     )
 
     content = None
+    last_ungrounded = None
     for attempt in range(3):
         try:
             # Same AI endpoint as the wiki (/api/chat) — server-to-server
@@ -292,21 +469,30 @@ def generate_newsletter(date_str, date_display, filename):
                 timeout=180,
                 headers={"X-Admin-Key": ADMIN_KEY},
             )
-            content = (
-                ai_response.get("content", "")
-                .strip()
-            )
-            if content:
-                break
-            raise ValueError("Empty AI response")
+            candidate = (ai_response.get("content", "") or "").strip()
+            if not candidate:
+                raise ValueError("Empty AI response")
+            ok, problem = validate_content(candidate, facts)
+            if not ok:
+                # Keep the last ungrounded attempt so we can tell "AI is down"
+                # (retry the next run) from "AI keeps inventing" (fall back to
+                # a deterministic digest built from the verified facts).
+                last_ungrounded = candidate
+                raise ValueError(problem)
+            content = candidate
+            break
         except Exception as e:
             print(f"AI generation attempt {attempt + 1} failed ({e})", file=sys.stderr)
             if attempt < 2:
                 time.sleep(5)
 
     if not content:
-        print("AI generation failed after 3 attempts — not writing a placeholder newsletter.", file=sys.stderr)
-        return None
+        if last_ungrounded is not None and facts:
+            print("AI output failed grounding checks after 3 attempts — writing deterministic digest from verified facts.", file=sys.stderr)
+            content = build_fallback_digest(facts, date_display)
+        else:
+            print("AI generation failed after 3 attempts — not writing a placeholder newsletter.", file=sys.stderr)
+            return None
 
     newsletter = {
         "subject": f"Daily AcreetionOS Update -- {date_display}",
@@ -325,6 +511,14 @@ def generate_newsletter(date_str, date_display, filename):
         "date_display": date_display,
     })
     save_list(NEWSLETTER_DIR, entries)
+
+    # Remember the facts we offered the writer so tomorrow's run moves on
+    # instead of leading with the same release again. Pruned to stay bounded.
+    today_iso = today.isoformat()
+    for fact in facts:
+        history[fact["id"]] = today_iso
+    history = prune_fact_history(history, today)
+    save_fact_history(NEWSLETTER_DIR, history)
 
     return newsletter
 
@@ -367,7 +561,7 @@ def post_to_discord(newsletter):
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "")
     if not webhook:
         print("No DISCORD_WEBHOOK_URL — skipping Discord push", file=sys.stderr)
-        return
+        return False
     subject = newsletter.get("subject", "AcreetionOS Update")
     body = newsletter.get("body", "")
     # First 3 paragraphs as the Discord snippet
@@ -404,10 +598,37 @@ def post_to_discord(newsletter):
         with urlopen(req, timeout=15) as resp:
             if resp.status not in (200, 204):
                 print(f"Discord push: HTTP {resp.status}", file=sys.stderr)
-            else:
-                print(f"Discord push sent ({date_display})")
+                return False
+            print(f"Discord push sent ({date_display})")
+            return True
     except Exception as e:
         print(f"Discord push failed (non-fatal): {e}", file=sys.stderr)
+        return False
+
+
+def load_posted_state(newsletter_dir):
+    """Map date -> timestamp for newsletters already pushed to Discord.
+
+    The repeat bug: every 6-hourly intelligence-sync run loaded today's
+    already-generated newsletter and posted it again (4-5 identical posts a
+    day). Persisting "this date was posted" makes the code refuse a second
+    push even if a workflow is re-run or a webhook env var creeps back in.
+    """
+    path = os.path.join(newsletter_dir, "posted.json")
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
+def save_posted_state(newsletter_dir, posted):
+    path = os.path.join(newsletter_dir, "posted.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(posted, f, indent=2, sort_keys=True)
 
 
 def main():
@@ -438,10 +659,16 @@ def main():
             sys.exit(1)
 
     # Push to Discord (#upland) — reaches the community without them
-    # subscribing to email. Runs whenever a newsletter was generated or
-    # already exists (guarded by DISCORD_WEBHOOK_URL being set).
+    # subscribing to email. At most ONCE per date: only send-newsletter.yml
+    # sets DISCORD_WEBHOOK_URL (intelligence-sync no longer does), and the
+    # posted marker is the belt to that suspenders so a re-run cannot duplicate.
+    posted = load_posted_state(NEWSLETTER_DIR)
     if newsletter and os.environ.get("DISCORD_WEBHOOK_URL"):
-        post_to_discord(newsletter)
+        if date_str in posted:
+            print(f"Discord: already posted {date_str} — skipping")
+        elif post_to_discord(newsletter):
+            posted[date_str] = datetime.now(timezone.utc).isoformat()
+            save_posted_state(NEWSLETTER_DIR, posted)
 
     if send_email:
         if newsletter:

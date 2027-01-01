@@ -20,18 +20,23 @@
       lastChecked: null,
       responseTime: null
     },
+    // GitLab is retired (gitlab.acreetionos.org was taken down 2026-12-07)
+    // and GitHub is the one code home now, so the source card points there.
+    // The ISOs are not built on GitHub Actions though -- they are built and
+    // published on iso.acreetionos.org, so the build card checks the real
+    // output directory instead of a workflow that does not exist.
     {
-      name: 'GitLab',
-      url: 'https://gitlab.acreetionos.org',
-      icon: 'bi-gitlab',
+      name: 'GitHub',
+      url: 'https://github.com/AcreetionOS-Code/',
+      icon: 'bi-github',
       status: 'checking',
       statusText: 'Checking...',
       lastChecked: null,
       responseTime: null
     },
     {
-      name: 'GitLab (ISO Build & Publish)',
-      url: 'https://gitlab.acreetionos.org',
+      name: 'ISO Build & Publish',
+      url: 'https://iso.acreetionos.org/acreetion/',
       icon: 'bi-gear',
       status: 'checking',
       statusText: 'Checking...',
