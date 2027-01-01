@@ -11,6 +11,11 @@ permissions:
 
 jobs:
   newsletter:
+    # Canonical repo only. This job commits the newsletter to main and emails
+    # every subscriber; in the AcreetionOS-Linux mirror it would send a second
+    # copy of the mail and diverge main against the canonical repo, breaking
+    # the mirror's fast-forward-only push (issue #781).
+    if: github.repository == 'AcreetionOS-Code/acreetionos-code.github.io'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -10,6 +10,10 @@ permissions:
 
 jobs:
   gather-and-analyze:
+    # Canonical repo only — this job commits to main. Running it in the
+    # AcreetionOS-Linux mirror would diverge main against the canonical repo
+    # and break the mirror's fast-forward-only push (issue #781).
+    if: github.repository == 'AcreetionOS-Code/acreetionos-code.github.io'
     runs-on: ubuntu-latest
 
     steps:
