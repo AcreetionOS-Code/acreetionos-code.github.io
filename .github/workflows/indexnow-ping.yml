@@ -13,11 +13,22 @@ on:
 permissions:
   contents: read
 
+# A burst of merges used to mean one full-sitemap ping per merge (20 runs,
+# ~5,200 URLs on 2027-01-01). Only the newest run matters — cancel the ones
+# still waiting while a newer push lands. See #797.
+concurrency:
+  group: indexnow-ping
+  cancel-in-progress: true
+
 jobs:
   submit:
     runs-on: ubuntu-latest
     steps:
+      # fetch-depth: 0 — --changed diffs against github.event.before, which is
+      # not in a depth-1 checkout.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -42,5 +53,10 @@ jobs:
           echo "Timed out waiting for site deploy" >&2
           exit 1
 
+      # Only the pages this push actually touched. Full-sitemap fallback lives
+      # in the script for workflow_dispatch / unknown commits.
       - name: Submit URLs to IndexNow
-        run: python3 scripts/submit-indexnow.py
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: python3 scripts/submit-indexnow.py --changed "$BEFORE" "$AFTER"
