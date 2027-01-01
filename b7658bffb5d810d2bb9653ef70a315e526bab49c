@@ -1,0 +1,1 @@
+Why: the #749 gate shipped a fixed banner over the wiki modal and the smoke run caught it after #768/#770 merged into the branch. The banner is intended behaviour, so the test environment pre-seeds an opt-in choice and stubs GTM rather than hiding the banner in site code. Nothing else in the suite changes.
