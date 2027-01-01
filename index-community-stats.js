@@ -1,6 +1,6 @@
   (function(){
     var loadStats = function(){
-      fetch('/api/community/stats').then(function(r){return r.json()}).then(function(d){
+      fetch('/community-stats.json').then(function(r){return r.json()}).then(function(d){
         var t = d.totals || {};
         document.getElementById('stat-repos').textContent = t.repos || 0;
         document.getElementById('stat-stars').textContent = t.stars || 0;

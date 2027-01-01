@@ -16,7 +16,6 @@ const PAGES = [
   '/features.html',
   '/flash.html',
   '/governance.html',
-  '/hosting.html',
   '/immutable.html',
   '/lightweight.html',
   '/newsletter.html',
@@ -60,6 +59,40 @@ test('reader renders an ingested document without its chrome', async ({ page }) 
   await expect(page.locator('#reader-title')).not.toBeEmpty();
   await expect(page.locator('#reader-source')).toContainText('Test Wiki');
   await expect(page.locator('#reader-content script')).toHaveCount(0);
+});
+
+test('wiki guide falls back to sanitized rendered HTML and Show raw source works', async ({ page }) => {
+  await page.route('https://iso.acreetionos.org:8448/wikiapi.php**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        parse: {
+          text: '<div class="mw-parser-output"><script>window.__wikiXss=1</script><p onclick="window.__wikiXss=2">Install <a href="/title/Firefox/Privacy">Firefox</a></p><table><tr><td>Package</td></tr></table></div>',
+          wikitext: '[[Category:Web browser]]\n{{Related articles start}}\nActual wikitext'
+        }
+      }),
+    });
+  });
+  await page.route('**/api/chat', (route) => route.fulfill({
+    status: 502,
+    contentType: 'application/json',
+    body: JSON.stringify({ error: 'AI service unavailable' }),
+  }));
+  await page.goto('/wiki.html');
+  await page.evaluate(() => produceGuide('Firefox'));
+  const fallback = page.locator('#modal-body .wiki-fallback');
+  await expect(fallback).toBeVisible();
+  await expect(fallback).toContainText('Install Firefox');
+  await expect(fallback).not.toContainText('[[Category');
+  await expect(fallback.locator('script')).toHaveCount(0);
+  await expect(fallback.locator('[onclick]')).toHaveCount(0);
+  await expect(fallback.locator('a')).toHaveAttribute('href', 'https://wiki.archlinux.org/title/Firefox/Privacy');
+  await page.click('#show-raw-btn');
+  await expect(page.locator('#raw-source')).toBeVisible();
+  await expect(page.locator('#raw-source-text')).toContainText('Category:Web browser');
+  await page.click('#show-raw-btn');
+  await expect(page.locator('#raw-source')).toBeHidden();
 });
 
 test('reader refuses an off-site document', async ({ page }) => {

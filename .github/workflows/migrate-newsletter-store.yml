@@ -1,0 +1,48 @@
+name: Migrate R2 store to sqlite
+
+# One-shot / re-runnable data move for #760: copy the acreetionos-hosting
+# subscriber + provider objects from R2 into acreetionos-db BEFORE flipping
+# the Worker to DB_BACKEND=sqlite. Needs the Cloudflare token, which only CI
+# holds, so it lives here instead of on a laptop. Idempotent (upserts).
+#
+# After it succeeds and the read-back counts look right:
+#   1. gh secret set DB_BACKEND --body sqlite
+#   2. gh secret set DB_API_BASE --body https://db.acreetionos.org
+#   3. gh secret set DB_API_TOKEN --body "$(ssh-us 'cat /opt/acreetionos-db/secrets/api_token')"
+#   4. gh workflow run deploy-worker.yml   (refreshes the Worker secrets)
+#
+# The R2 objects are left in place on purpose: storage.js says do not delete
+# the fallback copies until the sqlite path is trusted in production.
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete_probe:
+        description: 'Also delete the newsletter-probe@acreetionos.org row from R2'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Copy R2 subscribers/providers into sqlite
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DB_API_BASE: ${{ secrets.DB_API_BASE || 'https://db.acreetionos.org' }}
+          DB_API_TOKEN: ${{ secrets.DB_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.delete_probe }}" = "true" ]; then
+            python3 scripts/migrate-r2-to-sqlite.py --delete-probe
+          else
+            python3 scripts/migrate-r2-to-sqlite.py
+          fi
