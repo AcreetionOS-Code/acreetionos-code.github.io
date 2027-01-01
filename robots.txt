@@ -79,3 +79,4 @@ Disallow: /tests/
 Allow: /
 
 Sitemap: https://acreetionos.org/sitemap.xml
+Sitemap: https://acreetionos.org/sitemap_index.xml
