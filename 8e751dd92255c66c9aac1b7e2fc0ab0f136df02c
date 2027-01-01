@@ -1,0 +1,5 @@
+Security & CVE audit 2026-12-17 found the live edge CSP had moved ahead of every repo copy: header allowed Clarity (per #674/Data Analytics) and dropped google-analytics.com + cloudflareinsights.com, while scripts/cloudflare-edge-hardening.sh and _headers still had the old set, and the 18 meta CSP tags carried the old origins too. Next edge-hardening run would have reverted production to the stale policy.
+
+Canonicalized on the live intended policy: GTM + Ahrefs + Clarity origins, unused google-analytics.com / analytics.google.com / cloudflareinsights.com removed (also the allowlist side of #698), and script-src 'unsafe-inline' removed because the only two inline handlers were stylesheet onload attrs in gitlab-migration.html (replaced with plain links) and the 16 existing meta tags already omitted it without breaking. style-src 'unsafe-inline' stays for the site's inline style attributes.
+
+Applied the same meta CSP to all root pages (fixes the CSP-less pages in #691), wiki-guides and newsletter-archive, and added it to the gen-wiki-guides.py / gen-newsletter-archive.py templates so regenerated pages stay in sync.

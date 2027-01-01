@@ -1,0 +1,1 @@
+Why: the zone's css/js 30d cache rule serves a stale /sw.js and /index.js after merges; local ~/.bashrc Cloudflare creds are rejected/insufficient, so this manual workflow uses the existing repo secrets to purge specific URLs. Branch-only for now, not merged.

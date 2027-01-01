@@ -1,0 +1,9 @@
+Why: the newsletter and wiki AI chain was still dead after the 2026-12-08/25 fixes because the live worker is deployed from this repo (AcreetionOS-Code) and PR #751 was never merged — the mirror repo spivanatalie64/acreetionos_website has 0 Actions secrets, so its deploy-worker.yml has failed on every push since 2026-12-08 and its index.js never reached Cloudflare.
+
+This commit corrects the d472b5f chain itself, which would have failed again on deploy:
+- @cf/meta/llama-3.1-8b-instruct-fp8-fast is delisted from the Workers AI catalog as of 2026-12-27 (catalog search for llama-3.1 returns only llama-guard-3-8b).
+- gemma-4-26b-a4b-it is a reasoning model: 32s, empty content, finish_reason=length.
+- gemma/llama/granite measured against the real newsletter prompt (9 paragraphs, max_tokens 4096): 17s/208n, 19s/81n, 23s/11n. gpt-oss-120b 38s and qwen3.8-27b 54s both exceed the old 25s race, which is why it is now 45s.
+- granite puts text in choices[0].message.content with response:"" — the old out.response-only check would have classed it empty, hence aiContent().
+
+Not deployed: PR #751 still needs Natalie's review; deploy-worker.yml in this repo has working secrets and will publish on merge to main. deploy-worker.yml: the mirror repo acreetionos_website has no secrets at all (gh secret list => 0), so its newsletter workflow runs without X-Admin-Key (browser budget, 1024 max_tokens) and never emails; that is a separate config gap in that repo, not code.

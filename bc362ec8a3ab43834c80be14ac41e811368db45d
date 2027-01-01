@@ -1,0 +1,1 @@
+Why: edge-hardening has failed on every run since 2026-08 because secrets.CLOUDFLARE_TOKEN_GITHUB is rejected by the rulesets API (code 10000). #735 merged the _headers + script fix but the live edge still serves browsing-topics/interest-cohort. Before switching the workflow secret, verify which of the two repo Cloudflare secrets is valid and has Zone Rulesets access.

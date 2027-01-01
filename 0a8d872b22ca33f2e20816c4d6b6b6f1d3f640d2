@@ -1,0 +1,1 @@
+#718 companion for the declined path: noanalytic.acreetionos.org needs the same pages with consent-init, GTM, the /lib/tag.js fallback, Ahrefs and their CSP origins gone, generated from this same tree so there is no hand-kept duplicate. Example nginx vhost is NOT deployed; DNS/cert/vhost for the host are a separate approval.
