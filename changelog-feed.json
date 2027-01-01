@@ -1,6 +1,46 @@
 {
  "entries": [
   {
+   "sha": "c937d2a57457",
+   "repo": "acreetionos-code.github.io",
+   "message": "chore(feed): regenerate changelog-feed.json [bot]",
+   "date": "2027-01-01",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/c937d2a57457905a91bfdd24d23dee30919c6e3f",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "032c62c77f14",
+   "repo": "acreetionos-code.github.io",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2027-01-01-0430",
+   "date": "2027-01-01",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/032c62c77f14a51aa03a3bb4c74a331b0c17f970",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "8d37e50efec8",
+   "repo": "acreetionos-website",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2027-01-01-0033",
+   "date": "2027-01-01",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/8d37e50efec805f8eff2592e46f69286579b53e9",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "5a47e78225a2",
+   "repo": "acreetionos_website",
+   "message": "intelligence sync: newsletter + wiki guides 2027-01-01-0005",
+   "date": "2027-01-01",
+   "author": "github-actions",
+   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/5a47e78225a2c04ff8719faaee3a73905f037a2e",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
    "sha": "01086aaced2b",
    "repo": "acreetionos-code.github.io",
    "message": "chore(feed): regenerate changelog-feed.json [bot]",
@@ -147,26 +187,6 @@
    "date": "2026-12-29",
    "author": "github-actions",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/ef1ddce73bf0c90475ec983e4611a20b9059b5bd",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "cec24505e416",
-   "repo": "acreetionos-code.github.io",
-   "message": "fix(worker): keep mail-queue id <= 64 chars for the db shim (refs #760)",
-   "date": "2026-12-29",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/cec24505e416a9c667a59e7a9d3724ca75e30741",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "83a5120dcaff",
-   "repo": "acreetionos-code.github.io",
-   "message": "chore(feed): regenerate changelog-feed.json [bot]",
-   "date": "2026-12-29",
-   "author": "github-actions",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/83a5120dcaff01359b8895f5ea0cb87fc72a5335",
    "category": "system",
    "source": "GitHub"
   },
@@ -361,16 +381,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "4fd014dcb3f3",
-   "repo": "acreetionos_website",
-   "message": "Daily newsletter 2026-12-25",
-   "date": "2026-12-25",
-   "author": "AcreetionOS Bot",
-   "url": "https://github.com/spivanatalie64/acreetionos_website/commit/4fd014dcb3f304baa4285cccb0a01054849be830",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "22a43aab2844",
    "repo": "acreetionos-blog",
    "message": "Fix billing error pattern to match OpenCode free tier limit error",
@@ -467,16 +477,6 @@
    "date": "2026-12-20",
    "author": "github-actions",
    "url": "https://github.com/spivanatalie64/acreetionos-website/commit/2e7bc928e2416d7882b779120c7323029e1827b3",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "068e35a33b07",
-   "repo": "acreetionos-website",
-   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2026-12-19-0027",
-   "date": "2026-12-19",
-   "author": "github-actions",
-   "url": "https://github.com/spivanatalie64/acreetionos-website/commit/068e35a33b07e44bc12d6fc0cfa0b7ac49b7d0b1",
    "category": "system",
    "source": "GitHub"
   },
@@ -1162,5 +1162,5 @@
   }
  ],
  "count": 116,
- "updated": "2026-12-31T19:59:04.099885+00:00"
+ "updated": "2027-01-01T07:15:14.310374+00:00"
 }
