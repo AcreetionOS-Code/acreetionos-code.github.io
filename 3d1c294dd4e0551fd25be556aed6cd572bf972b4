@@ -1,0 +1,7 @@
+why: Media Writer now has its own site (Cloudflare Pages), but acreetionos.org
+never pointed at it — the card only described it and flash.html only linked
+GitHub Releases. Added the link in the two places Media Writer is talked
+about, matching each page's existing inline link styling. Checked headless
+desktop + mobile: link present, no horizontal overflow.
+
+Refs #779
