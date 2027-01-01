@@ -13,8 +13,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # fetch-depth: 0 — gen-sitemap.py reads each page's real lastmod from
+      # git history. On the default depth-1 checkout every file looks like it
+      # was last changed by the single grafted commit, so the script refuses
+      # to write lastmod at all and the sitemap ships without dates.
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Python
         uses: actions/setup-python@v5
