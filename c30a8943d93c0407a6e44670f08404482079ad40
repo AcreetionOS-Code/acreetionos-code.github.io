@@ -1,0 +1,1 @@
+Why: robots.txt only listed the apex sitemap.xml. sitemap_index.xml exists and covers docs (93 URLs), wiki and iso, but nothing linked it — Google has those via Search Console, Bing/Yandex/IndexNow partners had no path. Emitted from gen-robots.py and regenerated, not hand-edited.
