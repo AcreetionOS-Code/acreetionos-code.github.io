@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
 // Analytics on this site is OPT-IN. The Consent Mode v2 defaults above are
 // denied, and they stay denied until a visitor chooses otherwise:
 //   - No choice stored yet: show the opt-in prompt below and load NOTHING
-//     (no GTM tag, no fallback, zero analytics requests).
+//     (no GTM tag, zero analytics requests).
 //   - Choice "granted": grant analytics_storage only, then load GTM once.
 //   - Choice "declined": send the visitor to the no-analytics version of
 //     this site (noanalytic.acreetionos.org, same page) -- unless they are
@@ -24,8 +24,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var COOKIE_NAME = 'acreetion-analytics-choice';
   var GTM_SRC = 'https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B';
   var NOANALYTIC_HOST = 'noanalytic.acreetionos.org';
-  var FALLBACK_SRC = '/lib/tag.js';
-  var fallbackStarted = false;
   var gtmStarted = false;
 
   function readChoice() {
@@ -59,46 +57,18 @@ document.addEventListener('DOMContentLoaded', function () {
     goNoanalytic();
   }
 
-  // --- GTM fallback route -------------------------------------------------
-  // If the direct googletagmanager.com load is blocked or fails, retry the
-  // same container script through a first-party route on this origin
-  // (/lib/tag.js, proxied by our server) so Tag Manager still initializes.
-  // If that route also fails, stay silent: no console spam, no page behavior
-  // depends on GTM. This logic is only ever ARMED after a grant (see
-  // loadGTM below), so the fallback can never fire for a visitor who has
-  // not opted in.
-  function gtmReady() {
-    if (window.google_tag_manager) return true;
-    var dl = window.dataLayer || [];
-    for (var i = 0; i < dl.length; i++) {
-      if (dl[i] && typeof dl[i] === 'object' && 'gtm.start' in dl[i]) return true;
-    }
-    return false;
-  }
-
-  function loadFallback() {
-    if (fallbackStarted || gtmReady()) return;
-    fallbackStarted = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = FALLBACK_SRC;
-    s.onerror = function () { /* both routes blocked: degrade silently */ };
-    document.head.appendChild(s);
-  }
-
-  // Load GTM exactly once, and arm the fallback watchdog around that load:
-  // the direct tag's error event fires loadFallback immediately, and the
-  // 3s/6s watchdog re-checks in case the block never surfaces an error.
+  // Load GTM exactly once, only ever after a grant. There is no retry: the
+  // old first-party fallback was never implemented in the Worker (the path
+  // only hit its catch-all), and retrying past a visitor's content blocker
+  // was working against their choice anyway.
+  // If the direct load fails, stay silent -- nothing on the page depends on GTM.
   function loadGTM() {
     if (gtmStarted) return;
     gtmStarted = true;
     var s = document.createElement('script');
     s.async = true;
     s.src = GTM_SRC;
-    s.addEventListener('error', loadFallback);
     document.head.appendChild(s);
-    setTimeout(loadFallback, 3000);
-    setTimeout(loadFallback, 6000);
   }
 
   function grant() {
@@ -153,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var text = document.createElement('p');
     text.style.margin = '0 0 0.5rem';
-    text.appendChild(document.createTextNode('Analytics on AcreetionOS.org is opt-in. If you opt in, this site loads Google Tag Manager (container GTM-WW9RFH5B) \u2014 directly from googletagmanager.com, or, if that is blocked, through a first-party route on this site (/lib/tag.js). GTM loads one measurement tag: Ahrefs Web Analytics (aggregate, cookie-free). Nothing loads until you opt in. '));
+    text.appendChild(document.createTextNode('Analytics on AcreetionOS.org is opt-in. If you opt in, this site loads Google Tag Manager (container GTM-WW9RFH5B) from googletagmanager.com. GTM loads one measurement tag: Ahrefs Web Analytics (aggregate, cookie-free). Nothing loads until you opt in. '));
     var disclosure = document.createElement('a');
     disclosure.href = '/analytics.html';
     disclosure.textContent = 'Analytics Disclosure';
