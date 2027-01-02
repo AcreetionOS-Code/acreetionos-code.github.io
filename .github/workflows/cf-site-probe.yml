@@ -8,13 +8,16 @@ jobs:
       - name: Probe
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
+          CF_TOKEN_A: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set +e
           ZONE=db323c9c253366cf392af8d90d2b7f69
-          echo "tok_len=${#CF_TOKEN} acct_len=${#CF_ACCOUNT}"
-          echo "=== routes"
-          curl -s --max-time 30 -w '\nHTTP=%{http_code}\n' -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/zones/$ZONE/workers/routes" | head -c 3000
+          echo "=== selected routes"
+          curl -s --max-time 30 -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/zones/$ZONE/workers/routes" | jq -c '.result[] | select(.pattern|test("account|support|auth|portal|natalie|acreetionos.org/\\*"))'
+          echo "=== natalie-home-v2 service"
+          curl -s --max-time 30 -H "Authorization: Bearer $CF_TOKEN_A" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/services/natalie-home-v2" | head -c 2500
           echo
-          echo "=== subdomain"
-          curl -s --max-time 30 -w '\nHTTP=%{http_code}\n' -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain" | head -c 500
+          echo "=== natalie-home-v2 content"
+          curl -s --max-time 30 -H "Authorization: Bearer $CF_TOKEN_A" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/services/natalie-home-v2/environments/production/content" | head -c 1000
+          echo
