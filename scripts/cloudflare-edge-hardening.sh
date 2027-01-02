@@ -254,6 +254,15 @@ REDIRECTS = [
     ("/unofficial/sway.html -> /unofficial.html (old wiki-style path)",
      f'{HOST_APEX} and http.request.uri.path eq "/unofficial/sway.html"',
      APEX + "/unofficial.html", None),
+    # The wiki host is the canonical home of wiki.html (its canonical URL is
+    # https://wiki.acreetionos.org/), so the page redirects there in one hop.
+    # The hand-made "AI wiki generator endpoint" rule (untagged, preserved
+    # below) is for /wiki.html/<subpath> endpoints only; its old
+    # starts_with("/wiki.html") also caught the bare page and bounced it
+    # through wiki-ai.acreetionos.org first (#812).
+    ("/wiki.html -> https://wiki.acreetionos.org/ (the wiki host, one hop)",
+     f'{HOST_APEX} and http.request.uri.path eq "/wiki.html"',
+     "https://wiki.acreetionos.org/", None),
 ]
 
 def redirect_rule(desc, expr, static, dynamic):

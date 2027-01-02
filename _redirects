@@ -48,3 +48,8 @@
 # Search Console shows it still indexed (last crawl 2026-12-06) — 301 it to the
 # real page instead of dropping it into a 404.
 /private-browsing-myths /private-browsing-myths.html 301
+
+# wiki.html is a shell page whose canonical is the wiki host; it redirects
+# there directly, in one hop (#812). The hand-made generator-endpoint edge
+# rule only matches /wiki.html/<subpath> now, not the page itself.
+/wiki.html https://wiki.acreetionos.org/ 301
