@@ -1,0 +1,35 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export LD_LIBRARY_PATH=/data/data/com.termux/files/usr/tmp/libfix/root/data/data/com.termux/files/usr/lib
+ANDROID=/data/data/com.termux/files/usr/tmp/sdk/android-36/android.jar
+KS=/data/data/com.termux/files/home/.config/acreetion-webapps-signing/webapps.jks
+OUT="${1:-build/AcreetionFind-2.0.apk}"
+
+rm -rf build/gen build/classes build/dex build/res.zip build/base.apk build/classes.jar build/unsigned.apk
+mkdir -p build/gen build/classes build/dex
+aapt2 compile --dir res -o build/res.zip
+aapt2 link -o build/base.apk -I "$ANDROID" --manifest AndroidManifest.xml -R build/res.zip --java build/gen --auto-add-overlay
+javac -source 8 -target 8 -bootclasspath "$ANDROID" -d build/classes $(find src build/gen -name '*.java')
+jar cf build/classes.jar -C build/classes .
+d8 --min-api 26 --lib "$ANDROID" --output build/dex build/classes.jar > build/d8.log 2>&1
+python3 - <<'PY'
+import zipfile
+entries = []
+with zipfile.ZipFile('build/base.apk') as z:
+    for info in z.infolist():
+        entries.append((info.filename, z.read(info.filename), info.compress_type, info.date_time, info.external_attr))
+entries.append(('classes.dex', open('build/dex/classes.dex', 'rb').read(), zipfile.ZIP_DEFLATED, (2027, 1, 2, 0, 0, 0), 0o644 << 16))
+with zipfile.ZipFile('build/unsigned.apk', 'w', allowZip64=True) as z:
+    for name, data, method, dt, ext in entries:
+        zi = zipfile.ZipInfo(name, dt)
+        zi.compress_type = zipfile.ZIP_STORED if (name == 'resources.arsc' or name.endswith('.png')) else method
+        zi.external_attr = ext
+        zi.create_system = 3
+        z.writestr(zi, data)
+PY
+apksigner sign --ks "$KS" --ks-pass pass:acreetion --ks-key-alias webapps --key-pass pass:acreetion \
+    --min-sdk-version 26 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
+    --out "$OUT" build/unsigned.apk
+apksigner verify --verbose --print-certs "$OUT" | head -12
+ls -lh "$OUT"
