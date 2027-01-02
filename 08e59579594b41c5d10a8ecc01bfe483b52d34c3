@@ -1,0 +1,1 @@
+CodeQL flagged the substring assertion in the new unit test as incomplete URL sanitization (high). Parsing each script URL and comparing origin + pathname + query is both stricter and what the rule expects; same coverage.
