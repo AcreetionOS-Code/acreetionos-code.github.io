@@ -1,0 +1,28 @@
+name: Check server access secrets
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe secret names (values never printed)
+        shell: bash
+        env:
+          S1: ${{ secrets.US_SERVER_PASSWORD }}
+          S2: ${{ secrets.US_SERVER_PASS }}
+          S3: ${{ secrets.USISO_PASSWORD }}
+          S4: ${{ secrets.SERVER_PASSWORD }}
+          S5: ${{ secrets.USISO_SSH_KEY }}
+          S6: ${{ secrets.US_SERVER_SSH_KEY }}
+          S7: ${{ secrets.USISO_KEY }}
+          S8: ${{ secrets.US_SERVER_KEY }}
+          S9: ${{ secrets.SSH_PRIVATE_KEY }}
+          S10: ${{ secrets.DEPLOY_SSH_KEY }}
+          S11: ${{ secrets.MIRROR_KEY }}
+          S12: ${{ secrets.SSH_KEY }}
+          S13: ${{ secrets.US_SERVER_SSH_PRIVATE_KEY }}
+          S14: ${{ secrets.USISO_SSH_PRIVATE_KEY }}
+        run: |
+          for i in $(seq 1 14); do
+            v="S$i"; val="${!v}"
+            echo "$v set=${#val}"
+          done
