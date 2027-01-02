@@ -266,7 +266,8 @@ async function signJwt(env, payload, headerExtra = {}) {
 }
 
 function issuer(env, origin) {
-  return (env.ACCOUNT_ISSUER || (origin + ACCOUNT_PREFIX)).replace(/\/$/, '');
+  // Stable canonical issuer; the API is also reachable at account.acreetionos.org.
+  return (env.ACCOUNT_ISSUER || ('https://acreetionos.org' + ACCOUNT_PREFIX)).replace(/\/$/, '');
 }
 
 function absolute(env, origin, path) {

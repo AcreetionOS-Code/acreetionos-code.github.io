@@ -3178,6 +3178,35 @@ export default {
       return handleAccountRequest(request, env);
     }
 
+    // account.acreetionos.org — unified account portal + API, served from the
+    // main site repo's /account directory (Cloudflare route points here).
+    if (url.hostname === 'account.acreetionos.org') {
+      if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
+        return handleAccountRequest(request, env);
+      }
+      let repoPath = url.pathname;
+      if (repoPath === '/' || repoPath === '/account' || repoPath === '/account/') repoPath = '/account/index.html';
+      let rawRes;
+      try {
+        rawRes = await fetchAgentReadinessAr(repoPath);
+      } catch (e) {
+        return new Response('Account portal unavailable', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
+      if (!rawRes.ok) {
+        return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
+      const ext = (repoPath.match(/\.[A-Za-z0-9]+$/) || [''])[0].toLowerCase();
+      const type = AR_EXT_TYPES[ext] || 'application/octet-stream';
+      return new Response(request.method === 'HEAD' ? null : rawRes.body, {
+        status: 200,
+        headers: {
+          'Content-Type': type,
+          'Cache-Control': ext === '.html' ? 'public, max-age=300' : 'public, max-age=3600',
+          'X-Content-Type-Options': 'nosniff',
+        },
+      });
+    }
+
     // ─── darren.acreetionos.org — serve from GitHub Pages (AI removed) ─────
     if (url.hostname === 'darren.acreetionos.org') {
       if (url.pathname.startsWith('/api/')) {
