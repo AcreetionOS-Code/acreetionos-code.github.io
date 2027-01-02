@@ -11,19 +11,19 @@
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="Acreetion Photos, AcreetionOS, Android app, F-Droid, Graphics">
   <title>Acreetion Photos — AcreetionOS</title>
-  <meta name="description" content="Personal photo gallery, part of the Acreetion suite">
+  <meta name="description" content="Native Material 3 gallery for your phone and your own Immich server">
   <link rel="canonical" href="https://acreetionos.org/apps/photos/">
   <meta property="og:type" content="website" >
   <meta property="og:url" content="https://acreetionos.org/apps/photos/" >
   <meta property="og:title" content="Acreetion Photos — AcreetionOS" >
-  <meta property="og:description" content="Personal photo gallery, part of the Acreetion suite" >
+  <meta property="og:description" content="Native Material 3 gallery for your phone and your own Immich server" >
   <meta property="og:image" content="https://acreetionos.org/og-image.png" >
   <meta property="og:site_name" content="AcreetionOS" >
   <meta name="twitter:card" content="summary_large_image" >
   <meta name="twitter:site" content="@acreetionos" >
   <meta name="twitter:url" content="https://acreetionos.org/apps/photos/" >
   <meta name="twitter:title" content="Acreetion Photos — AcreetionOS" >
-  <meta name="twitter:description" content="Personal photo gallery, part of the Acreetion suite" >
+  <meta name="twitter:description" content="Native Material 3 gallery for your phone and your own Immich server" >
   <meta name="twitter:image" content="https://acreetionos.org/og-image.png" >
   <link rel="icon" type="image/svg+xml" href="rocket.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -160,27 +160,28 @@ td{color:var(--text)}
           <div class="app-hero-text">
             <p class="app-kicker">AcreetionOS App</p>
             <h1>Acreetion Photos</h1>
-            <p class="app-summary">Personal photo gallery, part of the Acreetion suite</p>
+            <p class="app-summary">Native Material 3 gallery for your phone and your own Immich server</p>
             <div class="app-chips"><span class="chip">Graphics</span></div>
-            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.photos_7.apk">Download APK (92.6 MB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
+            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.photos_1.7_8_dcac7c8.apk">Download APK (82 KB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
             <p class="meta">Package <code>org.acreetionos.photos</code></p>
           </div>
         </div>
 
         <div class="card">
           <h2>About Acreetion Photos</h2>
-          <p>Acreetion Photos replaces Google Photos. Your library lives on your own Immich server; Google Photos is an optional second source for importing pictures out.</p>
-<p>How it works: the main library is Immich, the self-hosted photo server -- the app browses, searches and uploads to it using Immich&#x27;s own API, talking directly to the server you configure (photos go from the phone to your server, nowhere else). The Google side uses Google&#x27;s official Picker: you pick photos in Google&#x27;s own picker page, shown inside the app in a Mozilla Gecko browser view, and only the photos you picked are downloaded. Uploads to Google are one-way, of files you choose.</p>
-<p>Sign-in details are kept in the app; Immich uses an API key from your Immich account.</p>
-<p>New in 1.6: an on-device gallery. The Device tab reads the phone&#x27;s own photo and video library through MediaStore, grouped by album (bucket), with thumbnails. Videos play inside the app on a real playback surface with media controls. Share hands a photo or video to any app you pick, and Edit hands it to an editor app if one is installed (the app says so plainly when none is). The on-device library is read-only and never leaves the phone. Honest limits: the app does not back anything up in the background, and the Immich side still has no in-app editing. Proof level: emulator-proven with planted photos and videos in multiple albums (album listing, video surface, share chooser all exercised); on-phone acceptance is still owed.</p>
-<p>Photos uses whichever provider you have chosen for photos in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The provider kind for photos is Immich, included as a deletable preset. You can delete a preset and point Photos at your own Immich server instead. Change the photos provider in AcreetionServices and Photos uses the new one. Photos keeps its own sign-in screen as a fallback and as the way to reach the Google Picker.</p>
-<p>Your accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else&#x27;s server, and nothing routes through the developer&#x27;s accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android&#x27;s app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.</p>
+          <p>Acreetion Photos is AcreetionOS&#x27;s native, Material 3 photo gallery for Android -- a designated app built directly on the Android SDK, not a web wrapper. It replaces the separate GeckoView-based photos wrapper: there is no GeckoView, no embedded browser, no Google sign-in, no Google Photos and no Google Play services in this app.</p>
+          <p><strong>On this device.</strong> Photos reads the phone&#x27;s own photo and video library through MediaStore, shows a three-column timeline grouped by day, and groups the same library into albums by folder. The full-screen viewer supports pinch zoom, pan, double-tap zoom and swipe to the next or previous item, plays videos natively with media controls, and offers share, edit hand-off and an info sheet. The device library is local and read-only: nothing is uploaded unless you choose Upload.</p>
+          <p><strong>Your own Immich server.</strong> The Cloud tab is a native Immich REST client. It signs in with your own server address and an API key, loads your timeline page by page, browses Immich albums, opens full images and streams videos, shares media, and uploads photos or videos you pick with Android&#x27;s own file picker. The API key is encrypted at rest with Android Keystore (AES-256-GCM); requests go only to the server you enter, over HTTPS. Photos can also pick up the Immich provider already set up in AcreetionServices.</p>
+          <p><strong>Material 3.</strong> Photos has four bottom-navigation destinations (Photos, Albums, Cloud, Settings), Material 3 tonal colour roles, Material You dynamic colour from your wallpaper on Android 12+ (with a switch to turn it off), a light / dark / system theme setting, pill navigation, tonal cards, an extended upload FAB, and an edge-to-edge layout that respects the status bar and Acreetion gesture pill.</p>
+          <p><strong>New in 1.7.</strong> This is the ground-up native rewrite. Version 1.6 bundled GeckoView for a Google Picker workflow that has been removed; 1.7 is about 82 KB instead of 92.6 MB, has no Google integration, and adds material theming, native Immich albums, encrypted API-key storage and a native viewer. The package remains <code>org.acreetionos.photos</code>. Because this release is signed with the Acreetion Web Apps key after the old suite signing key was lost, Android requires uninstalling the 1.6 build once before installing 1.7. The duplicate <code>org.acreetionos.mobile.photos</code> wrapper package is retired and should be uninstalled.</p>
+          <p><strong>Honest limits.</strong> The device library is read-only -- there is no delete or in-app editor; Edit hands the file to an editor app you already have. Background backup is not implemented; uploads are manual. Immich upload of very large videos is streaming, but there is no resumable upload queue. Videos stream from the server&#x27;s original file; server-side transcoding is used only if Immich provides it.</p>
+          <p><strong>Source code.</strong> The complete source is published in the AcreetionOS website repository at <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/tree/main/source/acreetion-photos" target="_blank" rel="noopener">source/acreetion-photos</a> under the MIT licence.</p>
         </div>
 
         <div class="app-two-col">
           <div class="card">
             <h2>App details</h2>
-            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.photos</code></dd><dt>Version</dt><dd>1.6 (7)</dd><dt>Updated</dt><dd>2026-12-10</dd><dt>Size</dt><dd>92.6 MB</dd><dt>License</dt><dd>Unknown</dd></dl>
+            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.photos</code></dd><dt>Version</dt><dd>1.7 (8)</dd><dt>Updated</dt><dd>2027-01-02</dd><dt>Size</dt><dd>82 KB</dd><dt>License</dt><dd>MIT</dd></dl>
           </div>
           <div class="card">
             <h2>Install and updates</h2>
@@ -190,7 +191,7 @@ td{color:var(--text)}
           </div>
         </div>
 
-        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>READ_MEDIA_IMAGES</code></li><li><code>READ_MEDIA_VIDEO</code></li><li><code>READ_EXTERNAL_STORAGE</code></li><li><code>INTERNET</code></li><li><code>ACCESS_NETWORK_STATE</code></li><li><code>WAKE_LOCK</code></li><li><code>MODIFY_AUDIO_SETTINGS</code></li></ul></div>
+        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>READ_MEDIA_IMAGES</code> &mdash; show photos on this device</li><li><code>READ_MEDIA_VIDEO</code> &mdash; show videos on this device</li><li><code>READ_MEDIA_VISUAL_USER_SELECTED</code> &mdash; Android 14+ selected-photos access</li><li><code>READ_EXTERNAL_STORAGE</code> &mdash; Android 12 and older only</li><li><code>INTERNET</code> &mdash; talk to your own Immich server</li><li><code>ACCESS_NETWORK_STATE</code> &mdash; report network errors honestly</li></ul><p>No location, microphone, contacts, wake-lock, storage-write or background permissions. There are no Google services in the app.</p></div>
         </main>
       </div>
       <script src="scale-page.js?v=20260824" defer></script>

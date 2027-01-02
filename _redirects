@@ -49,6 +49,10 @@
 # real page instead of dropping it into a 404.
 /private-browsing-myths /private-browsing-myths.html 301
 
+# The GeckoView photos web-wrapper is retired; Photos is the native app at /apps/photos/.
+/apps/mobile-photos /apps/photos/ 301
+/apps/mobile-photos/ /apps/photos/ 301
+
 # wiki.html is a shell page whose canonical is the wiki host; it redirects
 # there directly, in one hop (#812). The hand-made generator-endpoint edge
 # rule only matches /wiki.html/<subpath> now, not the page itself.
