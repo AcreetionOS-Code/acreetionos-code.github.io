@@ -1,0 +1,30 @@
+name: Probe Cloudflare sites
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          echo "acct_len=${#CF_ACCOUNT} tok_len=${#CF_TOKEN}"
+          for p in "/accounts/$CF_ACCOUNT/pages/projects" "/accounts/$CF_ACCOUNT/workers/scripts" "/zones?name=acreetionos.org"; do
+            echo "=== $p"
+            curl -s --max-time 30 -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4$p" -o /tmp/out.json
+            python3 - <<'PY'
+import json
+try:
+ d=json.load(open('/tmp/out.json'))
+ print('success',d.get('success'),'errors',d.get('errors'))
+ r=d.get('result')
+ if isinstance(r,list):
+  for x in r:
+   print({k:x.get(k) for k in ['name','subdomain','domains','source','url','id'] if k in x})
+ else: print(r)
+except Exception as e:
+ print('parse err',e,open('/tmp/out.json').read()[:500])
+PY
+          done
