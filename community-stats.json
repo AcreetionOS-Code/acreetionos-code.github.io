@@ -100,6 +100,15 @@
    "language": "Shell"
   },
   {
+   "name": "acreetion-dialer",
+   "description": "AcreetionOS acreetion-dialer source (org.acreetionos.phone)",
+   "url": "https://github.com/spivanatalie64/acreetion-dialer",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "Java"
+  },
+  {
    "name": "acreetion-fdroid-repo",
    "description": "F-Droid repository for the AcreetionOS Android apps",
    "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo",
@@ -107,6 +116,15 @@
    "forks": 0,
    "issues": 0,
    "language": "HTML"
+  },
+  {
+   "name": "acreetion-files",
+   "description": "AcreetionOS acreetion-files source",
+   "url": "https://github.com/spivanatalie64/acreetion-files",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": "Kotlin"
   },
   {
    "name": "acreetion-git-xfce-iso",
@@ -123,7 +141,16 @@
    "url": "https://github.com/spivanatalie64/acreetion-gmsguard",
    "stars": 0,
    "forks": 0,
-   "issues": 0,
+   "issues": 2,
+   "language": "Java"
+  },
+  {
+   "name": "acreetion-healthportals",
+   "description": "AcreetionOS acreetion-healthportals source",
+   "url": "https://github.com/spivanatalie64/acreetion-healthportals",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
    "language": "Java"
   },
   {
@@ -169,6 +196,15 @@
    "stars": 0,
    "forks": 0,
    "issues": 0,
+   "language": "Java"
+  },
+  {
+   "name": "acreetion-protonbridge",
+   "description": "AcreetionOS acreetion-protonbridge source",
+   "url": "https://github.com/spivanatalie64/acreetion-protonbridge",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
    "language": "Java"
   },
   {
@@ -537,7 +573,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-gnome",
    "stars": 0,
    "forks": 0,
-   "issues": 7,
+   "issues": 9,
    "language": "Python"
   },
   {
@@ -2476,6 +2512,15 @@
    "language": "C"
   },
   {
+   "name": "judici-search",
+   "description": "Search every participating Illinois court on Judici.com for a case number or litigant name in one run (Playwright, hCaptcha-aware)",
+   "url": "https://github.com/spivanatalie64/judici-search",
+   "stars": 0,
+   "forks": 0,
+   "issues": 2,
+   "language": null
+  },
+  {
    "name": "k9-desktop",
    "description": "",
    "url": "https://github.com/spivanatalie64/k9-desktop",
@@ -3925,10 +3970,10 @@
   }
  ],
  "totals": {
-  "repos": 434,
+  "repos": 439,
   "stars": 7,
   "forks": 16,
-  "open_issues": 477,
+  "open_issues": 491,
   "members": 3
  },
  "per_source": {
@@ -3938,9 +3983,9 @@
    "issues": 96
   },
   "github-user:spivanatalie64": {
-   "repos": 282,
+   "repos": 287,
    "stars": 3,
-   "issues": 375
+   "issues": 389
   },
   "github-user:cobra3282000": {
    "repos": 37,
@@ -3965,5 +4010,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2027-01-02T06:45:26.592907+00:00"
+ "updated": "2027-01-02T18:34:11.907133+00:00"
 }

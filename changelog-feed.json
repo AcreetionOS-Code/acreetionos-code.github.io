@@ -1,232 +1,152 @@
 {
  "entries": [
   {
-   "sha": "f9cde7aa3518",
+   "sha": "f191de4291f7",
    "repo": "acreetionos-code.github.io",
-   "message": "Account portal: note Nextcloud, Immich, Matrix and Navidrome are now connected; remove temp client workflow",
+   "message": "Daily newsletter 2027-01-02",
    "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/f9cde7aa3518fbc3afa33019b20b70a7141979f9",
+   "author": "AcreetionOS Bot",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/f191de4291f798b236065ce0f76147a6691c70b8",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "69087b020312",
+   "sha": "28d31c895e50",
    "repo": "acreetionos-code.github.io",
-   "message": "Temp: add Music OAuth client",
+   "message": "intelligence sync: newsletter + archive + wiki guides + feed 2027-01-02-1245",
    "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/69087b0203129c1f13ee9f265faa981531b7af39",
+   "author": "github-actions",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/28d31c895e509052305149f076535e3058b5b410",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "6b7aa857f6e2",
+   "sha": "76b27d2f964c",
    "repo": "acreetionos-code.github.io",
-   "message": "Temp: create first-party OAuth clients",
+   "message": "List Acreetion Share on the network page",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/6b7aa857f6e211838262c1dac8f9658476032602",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/76b27d2f964c9ca726274e2494d56fce329aa063",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "6382002a5058",
+   "sha": "da7d006ee7ef",
    "repo": "acreetionos-code.github.io",
-   "message": "Network page: describe the new unified Acreetion Account and OAuth provider",
+   "message": "Acreetion YouTube 2.1: picture-in-picture, sorting and channel pages on app page + source",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/6382002a5058b2b11f56f6ede9fad27bb7108f4d",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/da7d006ee7ef655dc1b2419374a25b8f65aa86da",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "29fb6521be46",
+   "sha": "1ae7954b6bd3",
    "repo": "acreetionos-code.github.io",
-   "message": "Account subdomain: redirect non-portal paths to main site after Cloudflare link rewriting",
+   "message": "Acreetion Account/Chat/Cloud/Guide/Music 2.0: native Material 3 pages, icons, cards and source trees",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/29fb6521be466329568dd988fea365b91f467097",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/1ae7954b6bd3005dd67f91127a9483d6c526a69f",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "9733b5bec523",
+   "sha": "4365b1a82f9e",
    "repo": "acreetionos-code.github.io",
-   "message": "Restrict account portal Worker route to portal assets; remove temp route workflow",
+   "message": "Acreetion Call 2.1: use Acreetion own Jitsi server and refresh page/source",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/9733b5bec523d98c64174f876845e130ec95077f",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/4365b1a82f9ecd3a688e50e666da1a3429c356f4",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "8d7fd127b6df",
+   "sha": "5f32d1f093cb",
    "repo": "acreetionos-code.github.io",
-   "message": "Temp: add account.acreetionos.org Worker route",
+   "message": "Acreetion Call 2.0 and Acreetion Find 2.0: native Material 3 pages, icons, cards and source trees",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/8d7fd127b6dfd8ec72434452a69082c943eb4380",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/5f32d1f093cb086be9372dd3d473afeee7a8b815",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "d039db1f3257",
+   "sha": "a46d7c879c62",
    "repo": "acreetionos-code.github.io",
-   "message": "Serve unified account portal + API on account.acreetionos.org too; stable OAuth issuer; remove probe workflow",
+   "message": "Publish Acreetion YouTube 2.0 source and F-Droid download page",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/d039db1f3257c3f99c3cc5a3ac4c424ca13d20e8",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/a46d7c879c62405b57bfeaab5316f31b7f746543",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "e7e86904cd4b",
+   "sha": "9bf0dc9b77c8",
    "repo": "acreetionos-code.github.io",
-   "message": "Temp: probe CF routes and natalie-home-v2",
+   "message": "Acreetion Support 2.0: native Material 3 app page, icon, directory card and source tree",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/e7e86904cd4b594ef297f55e00b65cdc1f0cab5a",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/9bf0dc9b77c85e43ab7db70bb09ed40c4ddbcd20",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "bdd6fdae64f9",
+   "sha": "df10cd1629c6",
    "repo": "acreetionos-code.github.io",
-   "message": "Temp: probe CF routes with deploy token",
+   "message": "Acreetion Video 2.0: VLC-style player + Kodi media centre page and v2.0 directory entry",
    "date": "2027-01-02",
    "author": "AcreetionOS",
-   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/bdd6fdae64f97a801d7248c4defe21e3c0204b0a",
+   "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/commit/df10cd1629c6dea149be1e27cf1b5ab6fe4d5568",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "1447ed29ce2e",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Fix APK signer parsing for Ubuntu apksigner output format",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/1447ed29ce2ee50dabab1d0b056ac69e22862b9a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a5d1dc36be39",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Add gated auto-deploy network: 5-check fleet -> GitHub Pages + US server mirror -> live edge verification",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/a5d1dc36be39a42ede6ab7ef89579f186bb14c8b",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "820a565d81d2",
-   "repo": "acreetion-fdroid-repo",
-   "message": "App list: regenerate root page from the repo index (gen-applist.py)",
+   "sha": "730454939194",
+   "repo": "acreetion-protonbridge",
+   "message": "Acreetion Proton Bridge 0.3 source (org.acreetionos.protonbridge)",
    "date": "2027-01-02",
    "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/820a565d81d2867a2b63f4bab9f00d7aa65ab7b7",
+   "url": "https://github.com/spivanatalie64/acreetion-protonbridge/commit/730454939194b17718c839da7effda5ba7978cb8",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "87929bc39e9f",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Root page: link the Acreetion network and credit Darren Clift, Natalie Cole-Clift Spiva, and the community",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/87929bc39e9ff10191e3c61e709e6ac3689d3d1a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "46f0be9bee81",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Root app list: Acreetion Support 1.1 download link",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/46f0be9bee814685a3ec79235ed5c44abeb055c1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "a39d8342a612",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Index: Acreetion Support 1.1 (versionCode 2) -- 46 packages / 72 versions",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/a39d8342a61233ca654f577849f49db4b1553998",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "85b291bb6d5e",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Acreetion Support 1.1 (versionCode 2): fix launch crash",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/85b291bb6d5e4a8cdc66e154c0d119813e74e706",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "cacd408ce4b4",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Deploy Pages with Git LFS launcher APKs",
+   "sha": "dac7a474191e",
+   "repo": "acreetion-dialer",
+   "message": "Acreetion Phone 2.2 source (org.acreetionos.phone)",
    "date": "2027-01-02",
    "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/cacd408ce4b4babcb3ccefcd2adaee62ebb76d7d",
+   "url": "https://github.com/spivanatalie64/acreetion-dialer/commit/dac7a474191e32b3f4c5574cdf5574bc46febf7c",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "aee15d1bad35",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Rotate repo signing key (2027-01-01) and add 9 Acreetion apps: webapps, Tor 1.5, Player 1.0, GMS Guard 1.0 -- signed index",
+   "sha": "f54fb343c3eb",
+   "repo": "judici-search",
+   "message": "Bootstrap repo with a placeholder README",
    "date": "2027-01-02",
    "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/aee15d1bad357d8a254a29d43d84982fc029eafb",
+   "url": "https://github.com/spivanatalie64/judici-search/commit/f54fb343c3eb6a92608613d51d6d9cf5de24cec8",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "9e59d29dc0d2",
-   "repo": "acreetion-fdroid-repo",
-   "message": "Add 9 Acreetion apps: webapps (FollowMyHealth, X, YouTube, GitHub, DeepSeek, Public Registry), Tor 1.5, Player 1.0, GMS Guard 1.0 -- APKs + metadata",
+   "sha": "f25a3598d1d3",
+   "repo": "acreetion-healthportals",
+   "message": "Health Portals 1.2 source (org.acreetionos.healthportals)",
    "date": "2027-01-02",
    "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/9e59d29dc0d256e6895503562b00ebea960249e8",
+   "url": "https://github.com/spivanatalie64/acreetion-healthportals/commit/f25a3598d1d392f6f66db7f6fed6e2e0a1545b73",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "5fcb845dd852",
-   "repo": "spivanatalie64.github.io",
-   "message": "Source footer/contact: cross-link Acreetion network, Darren, nataliespiva.us and official services",
+   "sha": "cef0bdac930c",
+   "repo": "acreetion-files",
+   "message": "Acreetion Files 0.2 source (org.acreetionos.files)",
    "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/5fcb845dd852e7737f4505a13cd9922fcbc7e2b9",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "1a9a3cb520a5",
-   "repo": "spivanatalie64.github.io",
-   "message": "Tie Darren page into Acreetion network and nataliespiva.us; add credits",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/1a9a3cb520a5bf32f934698891f9c1d7a5f1916f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "8eae3280b7f0",
-   "repo": "darren",
-   "message": "Tie Darren site into the Acreetion network; link Natalie personal site and add credits",
-   "date": "2027-01-02",
-   "author": "AcreetionOS",
-   "url": "https://github.com/spivanatalie64/darren/commit/8eae3280b7f0707a7772d201f1d636c3086b2f2b",
+   "author": "Natalie Cole-Clift",
+   "url": "https://github.com/spivanatalie64/acreetion-files/commit/cef0bdac930c67feeb2c4a256389f7ea1b807234",
    "category": "system",
    "source": "GitHub"
   },
@@ -241,32 +161,102 @@
    "source": "GitHub"
   },
   {
-   "sha": "5a5f23c06f61",
-   "repo": "acreetion-player",
-   "message": "acreetion-player source (AcreetionOS app changes)",
+   "sha": "03889589572e",
+   "repo": "acreetion-fdroid-repo",
+   "message": "App list: regenerate root page from the repo index (gen-applist.py)",
    "date": "2027-01-02",
    "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-player/commit/5a5f23c06f616e7cec6f97d76547a1cf90ab385e",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/03889589572e1eb32a91fde1fe9f62bd76983a6d",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "f426c668236d",
-   "repo": "acreetion-tor",
-   "message": "acreetion-tor source (AcreetionOS app changes)",
+   "sha": "179f09b6fe36",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish Acreetion YouTube 2.1 (picture-in-picture, sorting, channel pages)",
    "date": "2027-01-02",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-tor/commit/f426c668236dc19da1704ba6621ffbd3c76656a3",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/179f09b6fe3694d4ea89a949e1d47c71fb609d28",
    "category": "system",
    "source": "GitHub"
   },
   {
-   "sha": "6c6d025d8af3",
-   "repo": "acreetion-webapps",
-   "message": "acreetion-webapps source (AcreetionOS app changes)",
+   "sha": "75fbfa87f7d0",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish native Acreetion Account/Chat/Cloud/Guide/Music 2.0 to F-Droid",
+   "date": "2027-01-02",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/75fbfa87f7d0e0395c7413e56bda01c920d074a9",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "575460b6015d",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish Acreetion Call 2.1: point room links at Acreetion own Jitsi",
+   "date": "2027-01-02",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/575460b6015db5a6e2d0148737c1b04955e6b467",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "b97c26aaefbe",
+   "repo": "acreetion-fdroid-repo",
+   "message": "App list: regenerate root page from the repo index (gen-applist.py)",
    "date": "2027-01-02",
    "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetion-webapps/commit/6c6d025d8af39ae08fcb80d169988fb3d1353a9f",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/b97c26aaefbe6cd7cf48ef965f5ce80b2a5a7201",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "36ae1dac1594",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish Acreetion Call 2.0 and Acreetion Find 2.0 native Material 3 apps",
+   "date": "2027-01-02",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/36ae1dac1594ac4bedbdc8a0cd159886102bff7d",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "98e45ea54551",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish native Acreetion YouTube 2.0 to F-Droid",
+   "date": "2027-01-02",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/98e45ea54551b63abf0b97e050da157aa82ca589",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "90c49ad9f12d",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish Acreetion Support 2.0: native Material 3 client replacing GeckoView wrapper",
+   "date": "2027-01-02",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/90c49ad9f12d13f8ae35e0a27682f3eb98ec6480",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "0d486f1b6f1a",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish Acreetion Video 2.0 (native VLC-style player + Kodi media centre, code 2)",
+   "date": "2027-01-02",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/0d486f1b6f1ae14884bcb33cebacd79e1ed37a53",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "eee9b0d502ca",
+   "repo": "acreetion-fdroid-repo",
+   "message": "Publish Acreetion Photos 1.7 (native Material 3, code 8) and retire the mobile.photos wrapper",
+   "date": "2027-01-02",
+   "author": "AcreetionOS",
+   "url": "https://github.com/spivanatalie64/acreetion-fdroid-repo/commit/eee9b0d502cada5007135b8ce53329380f6558b1",
    "category": "system",
    "source": "GitHub"
   },
@@ -277,66 +267,6 @@
    "date": "2027-01-01",
    "author": "Natalie Cole-Clift",
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/088059999f487f7152a2c2a436ea77a0edf898ce",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "5d00c6398894",
-   "repo": "acreetionos-server",
-   "message": "fix(partition): BIOS partitioning needs a parted partition type (primary)",
-   "date": "2027-01-01",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/5d00c6398894f56ec76c5be79a10cfc68e3b061f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "9c0066a6092e",
-   "repo": "acreetionos-server",
-   "message": "fix(calamares): name the unattended storage module `partition`",
-   "date": "2027-01-01",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/9c0066a6092ecb60227c4fc84efe38c8cd5adaa8",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c387b66fb78d",
-   "repo": "acreetionos-server",
-   "message": "docs(packages): gnome-terminal comment no longer claims the installer screen is a terminal window",
-   "date": "2027-01-01",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/c387b66fb78de3b400def802d6769386089f82f4",
-   "category": "package",
-   "source": "GitHub"
-  },
-  {
-   "sha": "6ca46484ce4e",
-   "repo": "acreetionos-server",
-   "message": "feat(installer): TTY-only live installer \u2014 no X, no WM, no GUI",
-   "date": "2027-01-01",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/6ca46484ce4ee9d6bb5f635a36cb81643bd91b78",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "50492119e9f3",
-   "repo": "acreetionos-server",
-   "message": "fix(build): the work/ mount guard never fired \u2014 findmnt -R needs --target, plus -l",
-   "date": "2027-01-01",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/50492119e9f3150eba8f3146f3d53c32e0fa45b4",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "1d3427fdaf5a",
-   "repo": "acreetionos-server",
-   "message": "docs(plymouth): comment says contain, not cover, after the Math.Min fix",
-   "date": "2027-01-01",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/acreetionos-server/commit/1d3427fdaf5aa9ade99023d603c20848baca92f1",
    "category": "system",
    "source": "GitHub"
   },
@@ -531,36 +461,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "086c03e07d35",
-   "repo": "spivanatalie64.github.io",
-   "message": "Modernize Darren's site: AcreetionOS design, father-daughter team, corrected edition timeline, 7DTD server, remove GitLab",
-   "date": "2026-12-20",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/086c03e07d35a5f8127ca03590f1e9a11b0ee1a3",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "f9736eb34b91",
-   "repo": "darren",
-   "message": "Modernize Darren's site: AcreetionOS design, father-daughter team, corrected edition timeline, 7DTD server, remove GitLab",
-   "date": "2026-12-20",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/darren/commit/f9736eb34b916180f3a9e0691cb63589c5de24fe",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
-   "sha": "4ef280d058f1",
-   "repo": "darren",
-   "message": "Modernize Darren's site: AcreetionOS design, father-daughter team, corrected edition timeline, 7DTD server, remove GitLab",
-   "date": "2026-12-20",
-   "author": "Natalie Cole-Clift",
-   "url": "https://github.com/spivanatalie64/darren/commit/4ef280d058f10f92570d0b8ec10d460b8611b538",
-   "category": "edition",
-   "source": "GitHub"
-  },
-  {
    "sha": "bdd8174d8bea",
    "repo": "AcreetionOS-Xlibre",
    "message": "fixed the taskbar not being clickable and wallpaper program with the background.",
@@ -641,13 +541,103 @@
    "source": "GitHub"
   },
   {
-   "sha": "60bdbc2c325a",
-   "repo": "spivanatalie64.github.io",
-   "message": "ci: add bidirectional mirror workflow",
-   "date": "2026-08-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/60bdbc2c325aec0e253bad485293fd3a9e5e841f",
+   "sha": "ba4d89391d57",
+   "repo": "acreetionos-gnome",
+   "message": "feat(boot): switch installed hosts to systemd-boot; GRUB becomes legacy-BIOS-only fallback",
+   "date": "2026-10-08",
+   "author": "Natalie",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/ba4d89391d5747303999a7d366e959ccb812bfba",
    "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4f575ce94ad0",
+   "repo": "acreetionos-gnome",
+   "message": "fix: add missing run_before_squashfs.sh",
+   "date": "2026-10-03",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/4f575ce94ad0c73ba7a6dca5f06aa950ccb4bb95",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "388f729a7f50",
+   "repo": "acreetionos-gnome",
+   "message": "fix: ensure HORIZON_BUILD_DIR is set for ISO build step",
+   "date": "2026-09-28",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/388f729a7f50d3afd7f8ede9b65f97649fef4310",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "167505a809e8",
+   "repo": "acreetionos-gnome",
+   "message": "fix: add custom repository to CI build environment",
+   "date": "2026-09-28",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/167505a809e87e96d80c6a4bf615fbe77ab32e88",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "357fc3a792df",
+   "repo": "acreetionos-gnome",
+   "message": "fix: remove tests option from gnome-shell",
+   "date": "2026-09-25",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/357fc3a792df668629dd3ab9a15d045341a3d4b5",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "ec85f4d56b15",
+   "repo": "acreetionos-gnome",
+   "message": "fix: change gnome-shell test option",
+   "date": "2026-09-25",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/ec85f4d56b15983332b042de81b6fe9acfb6b07c",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "a473c334575d",
+   "repo": "acreetionos-gnome",
+   "message": "fix: add wireplumber to audio dependencies",
+   "date": "2026-09-25",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/a473c334575d39e6bf7e1a6c5c9b3fd70ed493b8",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "67d0087b6311",
+   "repo": "acreetionos-gnome",
+   "message": "feat(horizon): X11 diagnostic boot path bypassing GDM for failure isolation",
+   "date": "2026-09-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/67d0087b63113b8fb4afd9e761f5ec8653db2672",
+   "category": "edition",
+   "source": "GitHub"
+  },
+  {
+   "sha": "4f4d3a76fb28",
+   "repo": "acreetionos-gnome",
+   "message": "fix(horizon): add XLibre fallback video drivers; mirror X11 diagnostic output to serial console",
+   "date": "2026-09-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/4f4d3a76fb2845fdf120152e32636950b26b3420",
+   "category": "system",
+   "source": "GitHub"
+  },
+  {
+   "sha": "7520498c72ee",
+   "repo": "acreetionos-gnome",
+   "message": "fix(tools): correct FILE variable casing in server-side ISO rotation block",
+   "date": "2026-09-14",
+   "author": "Natalie Spiva",
+   "url": "https://github.com/spivanatalie64/acreetionos-gnome/commit/7520498c72eeb6dd600d851e2534ad422405ae5a",
+   "category": "edition",
    "source": "GitHub"
   },
   {
@@ -691,36 +681,6 @@
    "source": "GitHub"
   },
   {
-   "sha": "e89e82e351bc",
-   "repo": "spivanatalie64.github.io",
-   "message": "ci: add welcome message for first-time contributors",
-   "date": "2026-07-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/e89e82e351bca12a0b511b3faaae3d9fb5e2b828",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "1a3cca8ae1e8",
-   "repo": "spivanatalie64.github.io",
-   "message": "ci: add stale issue/PR auto-management workflow",
-   "date": "2026-07-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/1a3cca8ae1e85747ef7817ae7a049789c72de74a",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "6f83da683a2b",
-   "repo": "spivanatalie64.github.io",
-   "message": "ci: add Dependabot config for weekly dependency updates",
-   "date": "2026-07-17",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/6f83da683a2b740e08333a0e714bacfed9411ff6",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
    "sha": "977209b57834",
    "repo": "acreetionos-code-acreetionos-terminal",
    "message": "ci: add GitHub \u2192 GitLab mirror workflow",
@@ -759,108 +719,8 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal/commit/fbcfec1f02afc94fd06e00437d02e6ff7e370ef0",
    "category": "system",
    "source": "GitHub"
-  },
-  {
-   "sha": "9256c0fdb46c",
-   "repo": "spivanatalie64.github.io",
-   "message": "Add AGPL-3.0 license",
-   "date": "2026-06-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/9256c0fdb46c24a9381d351b7415bd045405367f",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "e317c78b791d",
-   "repo": "darren",
-   "message": "Add AGPL-3.0 license",
-   "date": "2026-06-25",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/darren/commit/e317c78b791d896d601a10e91cab689b6a66450d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "0b7535d1691c",
-   "repo": "spivanatalie64.github.io",
-   "message": "Update hosting: we use Contabo VPS now, no longer self-host at home. Infrastructure runs on Contabo behind Cloudflare.",
-   "date": "2026-06-20",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/0b7535d1691cb2beac2c1d1ca5202dbe40536d66",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "9396022aa452",
-   "repo": "spivanatalie64.github.io",
-   "message": "Add light sensitivity: fluorescent lights I can't stop staring at, LED can fuck off, institutional lighting hell",
-   "date": "2026-06-20",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/spivanatalie64.github.io/commit/9396022aa452fd438c6ec271dfdbe5d58893e186",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "b7adfbc51f00",
-   "repo": "darren",
-   "message": "Fix titles: Co-Developer",
-   "date": "2026-06-02",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/darren/commit/b7adfbc51f005a788d17ae3e33db292be56eb1db",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "35f4b12a8ab3",
-   "repo": "darren",
-   "message": "Update titles to codeveloper",
-   "date": "2026-06-02",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/darren/commit/35f4b12a8ab3d7b58a1119123350e851e3cdbef1",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c1c3eea7837a",
-   "repo": "darren",
-   "message": "Update tagline to co-developer",
-   "date": "2026-06-02",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/darren/commit/c1c3eea7837a317793bb0752b70f9a3638fc2d64",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "c6b877ca6cd5",
-   "repo": "darren",
-   "message": "Add GitHub Pages deployment workflow",
-   "date": "2026-06-02",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/darren/commit/c6b877ca6cd51ac29ade5505e506b6e66c3cd5e0",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "f120b388ff79",
-   "repo": "darren",
-   "message": "Add 'Made with love by Natalie' footer message",
-   "date": "2026-06-02",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/darren/commit/f120b388ff79282d6dbf62258e058f75b59df95d",
-   "category": "system",
-   "source": "GitHub"
-  },
-  {
-   "sha": "6bf3f2eba32c",
-   "repo": "darren",
-   "message": "Change accent to green",
-   "date": "2026-06-02",
-   "author": "Natalie Spiva",
-   "url": "https://github.com/spivanatalie64/darren/commit/6bf3f2eba32ca2ec7674c4da647d69b93e38e3a3",
-   "category": "system",
-   "source": "GitHub"
   }
  ],
- "count": 86,
- "updated": "2027-01-02T06:45:26.592907+00:00"
+ "count": 72,
+ "updated": "2027-01-02T18:34:11.907133+00:00"
 }
