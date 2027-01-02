@@ -54,6 +54,8 @@
 /apps/mobile-photos/ /apps/photos/ 301
 /apps/video /apps/player/ 301
 /apps/video/ /apps/player/ 301
+/apps/support /apps/mobile-support/ 301
+/apps/support/ /apps/mobile-support/ 301
 
 # wiki.html is a shell page whose canonical is the wiki host; it redirects
 # there directly, in one hop (#812). The hand-made generator-endpoint edge

@@ -11,19 +11,19 @@
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="Acreetion Support, AcreetionOS, Android app, F-Droid, Internet">
   <title>Acreetion Support — AcreetionOS</title>
-  <meta name="description" content="The Acreetion Support service as an app -- GeckoView, no WebView, no trackers">
+  <meta name="description" content="Native Material 3 client for support.acreetionos.org">
   <link rel="canonical" href="https://acreetionos.org/apps/mobile-support/">
   <meta property="og:type" content="website" >
   <meta property="og:url" content="https://acreetionos.org/apps/mobile-support/" >
   <meta property="og:title" content="Acreetion Support — AcreetionOS" >
-  <meta property="og:description" content="The Acreetion Support service as an app -- GeckoView, no WebView, no trackers" >
+  <meta property="og:description" content="Native Material 3 client for support.acreetionos.org" >
   <meta property="og:image" content="https://acreetionos.org/og-image.png" >
   <meta property="og:site_name" content="AcreetionOS" >
   <meta name="twitter:card" content="summary_large_image" >
   <meta name="twitter:site" content="@acreetionos" >
   <meta name="twitter:url" content="https://acreetionos.org/apps/mobile-support/" >
   <meta name="twitter:title" content="Acreetion Support — AcreetionOS" >
-  <meta name="twitter:description" content="The Acreetion Support service as an app -- GeckoView, no WebView, no trackers" >
+  <meta name="twitter:description" content="Native Material 3 client for support.acreetionos.org" >
   <meta name="twitter:image" content="https://acreetionos.org/og-image.png" >
   <link rel="icon" type="image/svg+xml" href="rocket.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
@@ -160,24 +160,27 @@ td{color:var(--text)}
           <div class="app-hero-text">
             <p class="app-kicker">AcreetionOS App</p>
             <h1>Acreetion Support</h1>
-            <p class="app-summary">The Acreetion Support service as an app -- GeckoView, no WebView, no trackers</p>
+            <p class="app-summary">Native Material 3 client for support.acreetionos.org</p>
             <div class="app-chips"><span class="chip">Internet</span></div>
-            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.mobile.support_1.1_2_e09aa55.apk">Download APK (92.6 MB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
+            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.mobile.support_2.0_3_888e09f.apk">Download APK (46 KB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
             <p class="meta">Package <code>org.acreetionos.mobile.support</code></p>
           </div>
         </div>
 
         <div class="card">
           <h2>About Acreetion Support</h2>
-          <p>The Acreetion Support site (<a href="https://support.acreetionos.org/" target="_blank" rel="noopener">https://support.acreetionos.org/</a>) as a standalone Android app. File a support ticket, follow it up, or contact the AcreetionOS team -- the same form and cubicle ticket system as the website.</p>
-<p>How it works: the service&#x27;s web page is rendered with GeckoView 161, Mozilla&#x27;s browser engine bundled inside the app -- never the Android system WebView. One full-screen session with its own storage partition for this service, tracking protection on, hardware back walks the web history before exiting, and an honest error screen (naming the service, with retry) when the service is unreachable. File downloads are stubbed with an on-screen explanation rather than failing silently.</p>
-<p>No trackers, no analytics, no accounts of the developer&#x27;s: you sign in with your own account on the service itself. The app is about 97 MB because the GeckoView engine is bundled in it.</p>
+          <p>Acreetion Support is the native Material 3 Android client for <a href="https://support.acreetionos.org/" target="_blank" rel="noopener">support.acreetionos.org</a>. It replaces the old 92.6 MB GeckoView web wrapper with a 46 KB native app built directly on the Android SDK. The package remains <code>org.acreetionos.mobile.support</code> so existing installs update in place.</p>
+          <p><strong>Report:</strong> loads the live public Support configuration (announcements, expectations, categories, Discord link) and files a report through the Support API with name, reply email, category, edition, version/ISO date, installed or live mode, short title, description and optional announcements opt-in. A filed report shows the ticket number, cubicle path and note, and can jump straight to Follow up.</p>
+          <p><strong>Follow up:</strong> exchange a ticket number and reply email for a follow-up token, then read the ticket status, cubicle path and full message thread. Reply directly to the team; resolved tickets can be confirmed as resolved or sent back to support.</p>
+          <p><strong>Help:</strong> reads published help articles from the Support service. <strong>About:</strong> app and privacy information, Material 3 light/dark/system theme, Material You dynamic colour on Android 12+ and links to the Support site, Discord and source code.</p>
+          <p><strong>Native Material 3 UI:</strong> edge-to-edge safe areas, bottom navigation (Report, Follow up, Help, About), tonal cards and chips. No WebView, no GeckoView, no Google services, no analytics and no ads. Network access is limited to <code>https://support.acreetionos.org</code>; permissions are INTERNET and ACCESS_NETWORK_STATE only.</p>
+          <p><strong>Source code:</strong> <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/tree/main/source/acreetion-support" target="_blank" rel="noopener">source/acreetion-support</a> under the MIT licence.</p>
         </div>
 
         <div class="app-two-col">
           <div class="card">
             <h2>App details</h2>
-            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.mobile.support</code></dd><dt>Version</dt><dd>1.1 (2)</dd><dt>Updated</dt><dd>2027-01-02</dd><dt>Size</dt><dd>92.6 MB</dd><dt>License</dt><dd>Unknown</dd></dl>
+            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.mobile.support</code></dd><dt>Version</dt><dd>2.0 (3)</dd><dt>Updated</dt><dd>2027-01-02</dd><dt>Size</dt><dd>46 KB</dd><dt>License</dt><dd>MIT</dd></dl>
           </div>
           <div class="card">
             <h2>Install and updates</h2>
