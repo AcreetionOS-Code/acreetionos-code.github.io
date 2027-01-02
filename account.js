@@ -12,7 +12,7 @@ const SESSION_TTL = 30 * 24 * 60 * 60;       // 30 days
 const CODE_TTL = 5 * 60;                     // 5 minutes
 const ACCESS_TTL = 60 * 60;                  // 1 hour
 const REFRESH_TTL = 30 * 24 * 60 * 60;       // 30 days
-const PBKDF2_ITERATIONS = 150000;
+const PBKDF2_ITERATIONS = 100000;
 const SUPPORTED_SCOPES = ['openid', 'profile', 'email'];
 const CLIENT_ID_PREFIX = 'acr_';
 const CLIENT_SECRET_PREFIX = 'acs_';
@@ -700,6 +700,15 @@ async function handleJwks(env) {
 }
 
 export async function handleAccountRequest(request, env) {
+  try {
+    return await handleAccountRequestUnsafe(request, env);
+  } catch (err) {
+    console.error("account_error", err && err.stack || String(err));
+    return json({ error: "server_error", message: "The account service hit an unexpected error. Please try again." }, 500);
+  }
+}
+
+async function handleAccountRequestUnsafe(request, env) {
   const url = new URL(request.url);
   const origin = url.origin;
   let path = url.pathname.startsWith(ACCOUNT_PREFIX) ? url.pathname.slice(ACCOUNT_PREFIX.length) : url.pathname;
