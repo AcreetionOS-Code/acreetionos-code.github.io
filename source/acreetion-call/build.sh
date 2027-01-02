@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 export LD_LIBRARY_PATH=/data/data/com.termux/files/usr/tmp/libfix/root/data/data/com.termux/files/usr/lib
 ANDROID=/data/data/com.termux/files/usr/tmp/sdk/android-36/android.jar
 KS=/data/data/com.termux/files/home/.config/acreetion-webapps-signing/webapps.jks
-OUT="${1:-build/AcreetionCall-2.0.apk}"
+OUT="${1:-build/AcreetionCall-2.1.apk}"
 
 rm -rf build/gen build/classes build/dex build/res.zip build/base.apk build/classes.jar build/unsigned.apk
 mkdir -p build/gen build/classes build/dex

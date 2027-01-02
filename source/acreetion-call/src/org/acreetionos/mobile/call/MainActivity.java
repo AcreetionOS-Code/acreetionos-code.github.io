@@ -27,7 +27,8 @@ import java.util.Locale;
 
 /** Acreetion Call 2.0: native Material 3 room-name/link helper for public Jitsi rooms. */
 public final class MainActivity extends Activity {
-    private static final String JITSI_BASE = "https://meet.jit.si/";
+    private static final String JITSI_BASE = "https://jitsi.acreetionos.org/";
+    private static final String JITSI_ALIAS = "https://meet.acreetionos.org/";
     private static final String[] ADJ = {"calm", "bright", "quiet", "swift", "green", "golden", "kind", "clear", "brave", "gentle", "silver", "sunny"};
     private static final String[] NOUN = {"river", "meadow", "harbor", "forest", "lantern", "bridge", "garden", "comet", "valley", "island", "signal", "cloud"};
 
@@ -159,7 +160,7 @@ public final class MainActivity extends Activity {
         card.setLayoutParams(cardLp(c));
         card.addView(Ui.text(c, "Start a call.", 24, UiTheme.c.onSurface, true));
         card.addView(Ui.text(c, "Share the link.", 24, UiTheme.c.primary, true));
-        TextView body = Ui.text(c, "Pick a room name — or let this page make one up for you — and you get a shareable link. Anyone with the link can join the call from a browser, with no account.", 14, UiTheme.c.onSurfaceVariant, false);
+        TextView body = Ui.text(c, "Pick a room name — or let this app make one up for you — and you get a shareable link. Anyone with the link can join the call from a browser, with no account. Rooms run on Acreetion's own Jitsi server.", 14, UiTheme.c.onSurfaceVariant, false);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         blp.topMargin = Ui.dp(c, 8);
         card.addView(body, blp);
@@ -235,13 +236,13 @@ public final class MainActivity extends Activity {
         LinearLayout honesty = Ui.card(c);
         honesty.setLayoutParams(cardLp(c));
         honesty.addView(Ui.text(c, "Where the call actually runs", 17, UiTheme.c.onSurface, true));
-        TextView hb = Ui.text(c, "Rooms do NOT run on Acreetion's own server. Acreetion does not have its own Jitsi server yet. When you tap Join the call, you leave this app and go to meet.jit.si, the public Jitsi instance operated by Jitsi / 8x8, a third party. Your call runs there under their terms and privacy policy — not Acreetion's.\n\nPick a room name that is hard to guess if you want the call to stay between the people you invite: anyone who knows or guesses the room name on meet.jit.si can try to join it. Do not treat a meet.jit.si room as private to Acreetion.\n\nThis app is plain native code. It sets no cookies, runs no analytics, loads nothing from third-party servers and collects nothing about you. The room-name generator and link builder run entirely on your phone. Nothing leaves your device until you tap Join, Copy or Share.", 13, UiTheme.c.onSurfaceVariant, false);
+        TextView hb = Ui.text(c, "Rooms run on Acreetion's own Jitsi server at jitsi.acreetionos.org (also reachable as meet.acreetionos.org), hosted on the Acreetion US server. Calls no longer go to meet.jit.si or Jitsi / 8x8; the server runs the open-source Jitsi stack (Apache 2.0) under Acreetion's control. When you tap Join the call, your browser opens the room on Acreetion's server, with no account needed.\n\nPick a room name that is hard to guess if you want the call to stay between the people you invite: anyone who knows or guesses the room name on Acreetion's server can try to join it.\n\nThis app is plain native code. It sets no cookies, runs no analytics, loads nothing from third-party servers and collects nothing about you. The room-name generator and link builder run entirely on your phone. Nothing leaves your device until you tap Join, Copy or Share.", 13, UiTheme.c.onSurfaceVariant, false);
         LinearLayout.LayoutParams hblp = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         hblp.topMargin = Ui.dp(c, 8);
         honesty.addView(hb, hblp);
-        TextView site = Ui.textButton(c, "Open call.acreetionos.org", UiTheme.c.primary);
+        TextView site = Ui.textButton(c, "Open meet.acreetionos.org", UiTheme.c.primary);
         site.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { openUrl("https://call.acreetionos.org/"); }
+            @Override public void onClick(View v) { openUrl("https://meet.acreetionos.org/"); }
         });
         honesty.addView(site);
         pad.addView(honesty);
@@ -269,10 +270,10 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         tlp.topMargin = Ui.dp(c, 12);
         hero.addView(t, tlp);
-        TextView v = Ui.text(c, "Version 2.0 (2) · Native Material 3 app", 13, UiTheme.c.primary, true);
+        TextView v = Ui.text(c, "Version 2.1 (3) · Native Material 3 app", 13, UiTheme.c.primary, true);
         v.setGravity(Gravity.CENTER);
         hero.addView(v);
-        TextView b = Ui.text(c, "A native replacement for the old GeckoView Acreetion Call web wrapper: room-name generator, link builder, copy/share and browser handoff. No WebView, no GeckoView, no Google services, no analytics, no ads and no permissions.", 13, UiTheme.c.onSurfaceVariant, false);
+        TextView b = Ui.text(c, "A native replacement for the old GeckoView Acreetion Call web wrapper: room-name generator, link builder, copy/share and browser handoff to Acreetion's own Jitsi instance at jitsi.acreetionos.org. No WebView, no GeckoView, no Google services, no analytics, no ads and no permissions.", 13, UiTheme.c.onSurfaceVariant, false);
         b.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         blp.topMargin = Ui.dp(c, 12);
@@ -282,7 +283,7 @@ public final class MainActivity extends Activity {
         LinearLayout free = Ui.card(c);
         free.setLayoutParams(cardLp(c));
         free.addView(Ui.text(c, "Free and honest", 17, UiTheme.c.onSurface, true));
-        TextView fb = Ui.text(c, "Acreetion Call is free, and meet.jit.si rooms are free to use. Acreetion takes no money for this — no paid tier, no tip jar, no sponsors, no ads — and your data is never sold. Until Acreetion's own Jitsi exists, the app will keep saying plainly that calls run on meet.jit.si (Jitsi / 8x8), not on Acreetion servers. If that changes, it will say so with the new server named.", 13, UiTheme.c.onSurfaceVariant, false);
+        TextView fb = Ui.text(c, "Acreetion Call is free, and rooms on Acreetion's own Jitsi server are free to use. Acreetion takes no money for this — no paid tier, no tip jar, no sponsors, no ads — and your data is never sold. Calls now run on Acreetion's own Jitsi server at jitsi.acreetionos.org (meet.acreetionos.org), on the Acreetion US server — not on meet.jit.si or Jitsi / 8x8.", 13, UiTheme.c.onSurfaceVariant, false);
         LinearLayout.LayoutParams fblp = new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         fblp.topMargin = Ui.dp(c, 8);
         free.addView(fb, fblp);
@@ -364,8 +365,11 @@ public final class MainActivity extends Activity {
 
     private void makeLink() {
         String raw = roomField.value();
+        raw = raw.trim();
         if (raw.startsWith(JITSI_BASE)) raw = raw.substring(JITSI_BASE.length());
-        raw = raw.trim().replaceAll("\\s+", "-").replaceAll("[^A-Za-z0-9_-]", "");
+        else if (raw.startsWith(JITSI_ALIAS)) raw = raw.substring(JITSI_ALIAS.length());
+        if (raw.startsWith("meet.jit.si/")) raw = raw.substring("meet.jit.si/".length());
+        raw = raw.replaceAll("\\s+", "-").replaceAll("[^A-Za-z0-9_-]", "");
         if (raw.length() < 3) {
             roomField.setErrorText("Enter a room name of at least 3 letters/digits");
             return;
