@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="styles.css?v=20261031b">
   <link rel="stylesheet" href="reader.css?v=20261108">
 <!-- Google tag (gtag.js) -- GTM-WW9RFH5B -- compliance + relationship-building only, no ads, no identifiable cookies, Consent Mode v2 default denied -->
-<script src="consent-init.js?v=20261205"></script>
+<script src="consent-init.js?v=20270101"></script>
   <link rel="stylesheet" href="pill-nav.css?v=20261130">
 </head>
 <body>
@@ -129,7 +129,9 @@
 
     <p id="reader-status" class="reader-status" hidden></p>
 
-    <article id="reader-article" hidden>
+    <!-- data-clarity-mask: the ingested document is visitor content; session
+         recordings (loaded only after the analytics opt-in) must not see it. -->
+    <article id="reader-article" data-clarity-mask="true" hidden>
       <header class="reader-meta">
         <h1 id="reader-title"></h1>
         <p id="reader-source" class="reader-source"></p>

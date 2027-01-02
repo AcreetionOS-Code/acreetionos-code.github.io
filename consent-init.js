@@ -26,8 +26,10 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   var COOKIE_NAME = 'acreetion-analytics-choice';
   var GTM_SRC = 'https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B';
+  var CLARITY_ID = 'zfm163rh20';
   var NOANALYTIC_HOST = 'noanalytic.acreetionos.org';
   var gtmStarted = false;
+  var clarityStarted = false;
 
   function readChoice() {
     var parts = document.cookie ? document.cookie.split(';') : [];
@@ -74,11 +76,35 @@ document.addEventListener('DOMContentLoaded', function () {
     document.head.appendChild(s);
   }
 
+  // Microsoft Clarity (heatmaps + session recordings), project zfm163rh20.
+  // Loaded only after the same opt-in grant as GTM -- the tag is not on the
+  // page and no request to clarity.ms happens before that. GPC never gets
+  // here (the GPC check below returns before grant()); declined visitors
+  // are on the no-analytics host, where consent-init.js does not exist.
+  // What Clarity may not see (visitor-provided content on the AI chat,
+  // translator and reader pages) is masked with data-clarity-mask="true";
+  // input fields are masked by Clarity in every masking mode regardless.
+  function loadClarity() {
+    if (clarityStarted) return;
+    clarityStarted = true;
+    // Official Clarity tag snippet for project zfm163rh20.
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
+    // Consent API v2 (keys are case-sensitive): analytics granted -- that is
+    // why we load at all; advertising storage always denied, so Microsoft's
+    // ad cookies (MUID) are never consented to from this site.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+
   function grant() {
     // ONLY analytics_storage is granted -- every other Consent Mode v2
     // category keeps the denied default set at the top of this file.
     gtag('consent', 'update', { analytics_storage: 'granted' });
     loadGTM();
+    loadClarity();
   }
 
   // --- Opt-in prompt --------------------------------------------------------
@@ -126,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var text = document.createElement('p');
     text.style.margin = '0 0 0.5rem';
-    text.appendChild(document.createTextNode('Analytics on AcreetionOS.org is opt-in. If you opt in, this site loads Google Tag Manager (container GTM-WW9RFH5B) from googletagmanager.com. GTM loads one measurement tag: Ahrefs Web Analytics (aggregate, cookie-free). Nothing loads until you opt in. '));
+    text.appendChild(document.createTextNode('Analytics on AcreetionOS.org is opt-in. If you opt in, this site loads Google Tag Manager (container GTM-WW9RFH5B) from googletagmanager.com and Microsoft Clarity (project zfm163rh20) from clarity.ms. GTM loads one measurement tag: Ahrefs Web Analytics (aggregate, cookie-free); Clarity records heatmaps and session replays (input fields are always masked, ad storage stays denied). Nothing loads until you opt in. '));
     var disclosure = document.createElement('a');
     disclosure.href = '/analytics.html';
     disclosure.textContent = 'Analytics Disclosure';

@@ -369,6 +369,10 @@
 
     els.messages = el('div');
     els.messages.id = 'acai-messages';
+    // Chat questions and answers are visitor content: keep them out of
+    // Microsoft Clarity session recordings (analytics is opt-in anyway, but
+    // if a visitor did opt in the replay must not show what they asked).
+    els.messages.setAttribute('data-clarity-mask', 'true');
     els.messages.setAttribute('aria-live', 'polite');
     els.panel.appendChild(els.messages);
 

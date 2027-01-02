@@ -26,10 +26,10 @@ CSP_TOKENS = [
     "https://cloudflareinsights.com",
     "https://static.cloudflareinsights.com",
     "https://analytics.ahrefs.com",
-    # Clarity origins sit in the site CSP ahead of #674 shipping (added by
-    # the #723 CSP sync); Clarity is not loaded anywhere, but the
-    # no-analytics build must not allow it either -- the allowlist is the
-    # second lock, so strip those origins here too.
+    # Clarity origins sit in the site CSP (added by the #723 CSP sync ahead
+    # of the Clarity rollout, #810). Clarity loads from consent-init.js,
+    # which this build deletes; the allowlist is the second lock, so strip
+    # those origins here too.
     "https://www.clarity.ms",
     "https://*.clarity.ms",
     "https://c.bing.com",
@@ -48,10 +48,13 @@ NOSCRIPT_RE = re.compile(
 # consent-init.js, so make the same flip at build time or the pages render
 # with no base CSS for screen.
 LAZY_CSS_RE = re.compile(r' media="print" data-acss(?=>)')
-# Only an actual Clarity loader or project id is a failure; the bare
-# clarity.ms origins are CSP allowlist entries (checked by OFFENDER_RE if
-# they ever appear as a tag src) and are stripped by CSP_TOKENS above.
-CLARITY_RE = re.compile(r'clarity\.js|zfm163rh20', re.IGNORECASE)
+# Clarity ships on main (#810) from consent-init.js only -- this build
+# deletes consent-init.js, so the loader is gone. What must never be in an
+# HTML file is a Clarity LOADER of its own (a src= attribute pointing at
+# clarity -- the tag script or clarity.js). Prose about Clarity --
+# analytics.html names the tag URL and the project in <code> -- is expected
+# and fine, which is why this checks src= attributes, not the bare string.
+CLARITY_LOADER_RE = re.compile(r'\bsrc\s*=\s*"[^"]*clarity', re.IGNORECASE)
 # Self-check: only tag src/href attributes count as analytics CODE.
 # Prose mentions (e.g. disclosure text in analytics.html) are expected.
 OFFENDER_RE = re.compile(
@@ -98,10 +101,10 @@ def main():
             if name.endswith(".html"):
                 html_files += 1
                 text = open(path, encoding="utf-8").read()
-                if CLARITY_RE.search(text):
-                    print("FAIL: Clarity reference found in %s -- main must "
-                          "stay Clarity-free; refusing to generate." % path,
-                          file=sys.stderr)
+                if CLARITY_LOADER_RE.search(text):
+                    print("FAIL: Clarity loader found in %s -- Clarity loads "
+                          "only from consent-init.js (deleted in this build); "
+                          "refusing to generate." % path, file=sys.stderr)
                     return 1
                 text, n = CONSENT_TAG_RE.subn("", text)
                 counts["consent_tags"] += n
