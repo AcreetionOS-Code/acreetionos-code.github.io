@@ -3184,8 +3184,12 @@ export default {
       if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
         return handleAccountRequest(request, env);
       }
-      let repoPath = url.pathname;
-      if (repoPath === '/' || repoPath === '/account' || repoPath === '/account/') repoPath = '/account/index.html';
+      let repoPath;
+      if (url.pathname === '/' || url.pathname === '/account' || url.pathname === '/account/') repoPath = '/account/index.html';
+      else if (url.pathname === '/rocket.svg') repoPath = '/rocket.svg';
+      else if (url.pathname === '/account.css' || url.pathname === '/account.js') repoPath = '/account' + url.pathname;
+      else if (url.pathname === '/account/account.css' || url.pathname === '/account/account.js') repoPath = url.pathname;
+      else return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       let rawRes;
       try {
         rawRes = await fetchAgentReadinessAr(repoPath);
