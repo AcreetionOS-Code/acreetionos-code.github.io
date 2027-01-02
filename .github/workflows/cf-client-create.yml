@@ -1,0 +1,20 @@
+name: Create first-party OAuth clients
+on:
+  workflow_dispatch:
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create
+        env:
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+        run: |
+          set -e
+          create() {
+            curl -sS --max-time 30 -X POST "https://acreetionos.org/api/account/admin/clients" \
+              -H "Content-Type: application/json" -H "X-Admin-Key: $ADMIN_KEY" -d "$1" \
+              | jq -c '{name,client_id,public,redirect_uris,error,error_description,message}'
+          }
+          create '{"name":"Acreetion Nextcloud","public":true,"scopes":["openid","profile","email"],"redirect_uris":["https://nextcloud.acreetionos.org/apps/user_oidc/code","https://nextcloud.acreetionos.org/index.php/apps/user_oidc/code","https://cloud.acreetionos.org/apps/user_oidc/code","https://cloud.acreetionos.org/index.php/apps/user_oidc/code"]}'
+          create '{"name":"Acreetion Photos","public":true,"scopes":["openid","profile","email"],"redirect_uris":["https://photos.acreetionos.org/auth/login","https://immich.acreetionos.org/auth/login"]}'
+          create '{"name":"Acreetion Chat","public":true,"scopes":["openid","profile","email"],"redirect_uris":["https://matrix.acreetionos.org/_synapse/client/oidc/callback"]}'
