@@ -1,0 +1,26 @@
+:root{--bg:#0f1117;--panel:#171b24;--panel2:#1e2430;--line:#2c3443;--text:#eef2f6;--muted:#9ba8b8;--green:#2ecc71;--green-ink:#57c785;--danger:#ff7b7b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--green-ink)}a:hover{color:var(--green)}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:rgba(46,204,113,.09);padding:.1em .35em;border-radius:5px;word-break:break-all}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(15,17,23,.9);backdrop-filter:blur(12px);border-bottom:2px solid var(--green)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;font-size:1.25rem;letter-spacing:-.01em}
+.brand b{color:var(--green)}nav{display:flex;gap:6px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 10px;border-radius:999px}nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+main{padding:42px 20px 64px}.hero{max-width:780px;margin-bottom:34px}
+.eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--green);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px}h1 span{color:var(--green)}
+.lead{color:var(--muted);font-size:1.05rem;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card h2{font-size:1.15rem;margin:0 0 14px;color:var(--text)}
+.auth-card{padding:0;overflow:hidden}.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:15px 12px;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:var(--text);border-bottom-color:var(--green);background:var(--panel)}
+.form{display:flex;flex-direction:column;gap:7px;padding:22px}.form label{font-size:.82rem;color:var(--muted);font-weight:600;margin-top:7px}
+.form input{width:100%;background:#0d1016;border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text);font:inherit}.form input:focus{outline:2px solid rgba(46,204,113,.55);border-color:var(--green)}
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:700;padding:11px 16px;border-radius:10px;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--green)}.btn.primary{background:var(--green);border-color:var(--green);color:#06120b;margin-top:12px}.btn.primary:hover{filter:brightness(1.06)}
+.hint{font-size:.8rem;color:var(--muted);margin:8px 0 0}.small{font-size:.83rem}.muted{color:var(--muted)}
+.notice{margin:14px 22px 0;padding:11px 13px;border-radius:10px;border:1px solid rgba(46,204,113,.35);background:rgba(46,204,113,.08);font-size:.88rem}.notice.error{border-color:rgba(255,123,123,.45);background:rgba(255,123,123,.1);color:#ffd1d1}
+.ticks{margin:0;padding-left:20px;color:var(--muted)}.ticks li{margin:9px 0}.ticks strong{color:var(--text)}
+.dashboard{margin-top:22px}.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+.dash-head h2{margin:0 0 4px;font-size:1.5rem}.kv{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;margin:0;font-size:.9rem}.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-word}.kv.small{font-size:.82rem}
+.service-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.service-links a{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 13px;text-decoration:none;font-weight:600;font-size:.88rem}
+.site-footer{margin-top:36px;border-top:1px solid var(--line);padding:28px 20px 40px;color:var(--muted);font-size:.84rem;text-align:center;line-height:1.9}
+@media(max-width:620px){.bar{padding:10px 16px}main{padding-top:28px}.grid{gap:14px}.card{padding:18px}.form{padding:18px}}

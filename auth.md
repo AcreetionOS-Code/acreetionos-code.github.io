@@ -9,9 +9,13 @@ accessing acreetionos.org.
 - The public APIs listed in the API catalog at
   https://acreetionos.org/.well-known/api-catalog require no authentication,
   no API key, and no agent registration.
-- There is no OAuth provider, no sign-up, and no account system on
-  acreetionos.org. Agents should not attempt to log in, register, or obtain
-  credentials for this site -- there is nothing to log in to.
+- Acreetion now runs its own unified account system at
+  https://acreetionos.org/account/ with an OAuth 2.0 / OpenID Connect provider
+  built from scratch into the AcreetionOS Worker. The provider discovery
+  document is https://acreetionos.org/api/account/.well-known/openid-configuration.
+- Automated agents must not create accounts, log in, register OAuth clients, or
+  obtain credentials. Public website and public API access still requires no
+  authentication.
 - Please respect reasonable request rates. Public API responses are JSON.
 
 ## Protected services (not available to agents)

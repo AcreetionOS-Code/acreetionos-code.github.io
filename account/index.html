@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acreetion Account — One Login, OAuth Across Services</title>
+  <meta name="description" content="The unified Acreetion account: one login built from scratch with OAuth 2.0 and OpenID Connect support for Acreetion services.">
+  <link rel="canonical" href="https://acreetionos.org/account/">
+  <link rel="icon" type="image/svg+xml" href="/rocket.svg">
+  <link rel="stylesheet" href="/account/account.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/rocket.svg" alt="" width="32" height="32"><span>Acreetion<b>OS</b></span></a>
+      <nav aria-label="Account navigation">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps</a>
+        <a href="/network.html">Network</a>
+        <a href="https://support.acreetionos.org/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Acreetion Accounts &middot; built from scratch</p>
+      <h1>One Acreetion account.<br><span>OAuth for every service.</span></h1>
+      <p class="lead">Acreetion now has its own unified account system, built directly into the AcreetionOS Worker. No third-party identity provider, no borrowed auth framework. Sign in once; services connect with standard OAuth 2.0 / OpenID Connect.</p>
+    </section>
+
+    <section id="auth-panel" class="grid">
+      <div class="card auth-card">
+        <div class="tabs" role="tablist" aria-label="Account access">
+          <button class="tab active" id="tab-login" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button class="tab" id="tab-register" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <div id="return-note" class="notice" hidden></div>
+        <div id="form-error" class="notice error" role="alert" hidden></div>
+
+        <form id="login-form" class="form" autocomplete="on">
+          <label for="login-id">Email or username</label>
+          <input id="login-id" name="identifier" type="text" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="btn primary" type="submit">Sign in</button>
+          <p class="hint">Your Acreetion account is managed here. Cloud apps can later be connected to this same login through OAuth.</p>
+        </form>
+
+        <form id="register-form" class="form" autocomplete="on" hidden>
+          <label for="reg-name">Display name</label>
+          <input id="reg-name" name="name" type="text" autocomplete="name" placeholder="Natalie Spiva">
+          <label for="reg-username">Username</label>
+          <input id="reg-username" name="username" type="text" autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}" placeholder="natalie" required>
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" required>
+          <label for="reg-password">Password</label>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="btn primary" type="submit">Create Acreetion account</button>
+          <p class="hint">Passwords are hashed on the server with PBKDF2-SHA256 and never stored in plain text.</p>
+        </form>
+      </div>
+
+      <aside class="card info-card">
+        <h2>How it works</h2>
+        <ul class="ticks">
+          <li><strong>One account</strong> for Acreetion websites and services.</li>
+          <li><strong>OAuth 2.0 + OpenID Connect</strong> discovery, authorization code flow, PKCE (S256), refresh tokens and signed ID tokens.</li>
+          <li><strong>Your choice of apps:</strong> a service only receives the scopes you approve, and tokens can be revoked.</li>
+          <li><strong>No Google, no third-party auth:</strong> accounts live in Acreetion's own storage.</li>
+        </ul>
+        <p class="small">Service developer? The provider discovery document is at <a href="/api/account/.well-known/openid-configuration"><code>/api/account/.well-known/openid-configuration</code></a>.</p>
+      </aside>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="dash-head">
+        <div>
+          <p class="eyebrow">Signed in</p>
+          <h2 id="welcome-name">Welcome</h2>
+          <p id="welcome-meta" class="muted"></p>
+        </div>
+        <button id="logout-btn" class="btn" type="button">Sign out</button>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Your account</h2>
+          <dl class="kv">
+            <dt>Display name</dt><dd id="acct-name"></dd>
+            <dt>Username</dt><dd id="acct-username"></dd>
+            <dt>Email</dt><dd id="acct-email"></dd>
+            <dt>Account ID</dt><dd><code id="acct-sub"></code></dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h2>Connected services</h2>
+          <p class="muted">These Acreetion services live on the same ecosystem account. Services with native OAuth support connect using the endpoints below.</p>
+          <div class="service-links">
+            <a href="https://cloud.acreetionos.org/">Cloud</a>
+            <a href="https://support.acreetionos.org/">Support</a>
+            <a href="https://chat.acreetionos.org/">Chat</a>
+            <a href="https://photos.acreetionos.org/">Photos</a>
+            <a href="https://music.acreetionos.org/">Music</a>
+            <a href="https://call.acreetionos.org/">Calls</a>
+            <a href="https://guide.acreetionos.org/">Mobile Guide</a>
+            <a href="https://apps.acreetionos.org/">Store</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Change password</h2>
+          <div id="pw-msg" class="notice" hidden></div>
+          <form id="password-form" class="form">
+            <label for="pw-current">Current password</label>
+            <input id="pw-current" type="password" autocomplete="current-password" required>
+            <label for="pw-new">New password</label>
+            <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required>
+            <button class="btn" type="submit">Update password</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>OAuth provider</h2>
+          <dl class="kv small">
+            <dt>Issuer</dt><dd><code>/api/account</code></dd>
+            <dt>Discovery</dt><dd><a href="/api/account/.well-known/openid-configuration"><code>/.well-known/openid-configuration</code></a></dd>
+            <dt>Authorization</dt><dd><code>/api/account/oauth/authorize</code></dd>
+            <dt>Token</dt><dd><code>/api/account/oauth/token</code></dd>
+            <dt>UserInfo</dt><dd><code>/api/account/oauth/userinfo</code></dd>
+            <dt>JWKS</dt><dd><a href="/api/account/jwks.json"><code>/api/account/jwks.json</code></a></dd>
+          </dl>
+          <p class="hint">First-party services are connected as OAuth clients. Redirect URIs must be registered before an app can request authorization.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Acreetion network:</strong>
+        <a href="https://acreetionos.org/">AcreetionOS</a> &middot;
+        <a href="https://acreetionos.org/apps/">Apps</a> &middot;
+        <a href="https://fdroid.acreetionos.org/">F-Droid Repo</a> &middot;
+        <a href="https://support.acreetionos.org/">Support</a> &middot;
+        <a href="https://cloud.acreetionos.org/">Cloud</a> &middot;
+        <a href="https://docs.acreetionos.org/">Docs</a> &middot;
+        <a href="https://blog.acreetionos.org/">Blog</a> &middot;
+        <a href="https://darren.acreetionos.org/">Darren Clift</a> &middot;
+        <a href="https://natalie.acreetionos.org/">Natalie Spiva</a> &middot;
+        <a href="https://nataliespiva.us/">nataliespiva.us</a> &middot;
+        <a href="/network.html">All sites &amp; credits</a>
+      </p>
+      <p><strong>Credit:</strong> AcreetionOS is built by <strong>Darren Clift</strong> (Co-Lead Developer &mdash; Calamares, ISO builds, CI/CD) and <strong>Natalie Cole-Clift Spiva</strong> (Co-Creator &mdash; systems, Cloudflare, infrastructure, mobile apps &amp; web), with the AcreetionOS community. This account service is part of the AcreetionOS Worker, written from scratch.</p>
+      <p><a href="/privacy.html">Privacy</a> &middot; <a href="/app-terms.html">App Terms</a> &middot; <a href="https://acreetionos.org/">acreetionos.org</a></p>
+    </div>
+  </footer>
+
+  <script src="/account/account.js" defer></script>
+</body>
+</html>

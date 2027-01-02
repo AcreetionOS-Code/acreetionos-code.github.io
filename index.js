@@ -28,6 +28,7 @@ import {
   confirmSubscriber, findSubscriberByToken,
   sharedLimit, sharedReplay, enqueueMail,
 } from './storage.js';
+import { handleAccountRequest } from './account.js';
 
 // opencode-go API — set OPENCODE_GO_API_KEY and OPENCODE_GO_BASE_URL in worker secrets
 // OPENCODE_GO_BASE_URL defaults to https://opencode-go.ai/api/v1 if not set
@@ -3170,6 +3171,11 @@ export default {
     // CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(request) });
+    }
+
+    // Acreetion Accounts + OAuth 2.0 / OpenID Connect (built from scratch; see account.js)
+    if (url.pathname === '/api/account' || url.pathname.startsWith('/api/account/')) {
+      return handleAccountRequest(request, env);
     }
 
     // ─── darren.acreetionos.org — serve from GitHub Pages (AI removed) ─────

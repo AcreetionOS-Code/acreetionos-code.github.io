@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.js'
+      - 'account.js'
       - 'storage.js'
       - 'wrangler.toml'
   workflow_dispatch:
