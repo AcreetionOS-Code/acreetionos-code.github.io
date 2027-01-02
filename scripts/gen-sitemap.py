@@ -48,6 +48,7 @@ PAGE_HINTS = {
     "/newsletter.html": ("weekly", "0.7"),
     "/analytics.html": ("yearly", "0.4"),
     "/privacy.html": ("yearly", "0.4"),
+    "/app-terms.html": ("yearly", "0.4"),
     "/security.html": ("yearly", "0.4"),
     "/private-browsing-myths.html": ("monthly", "0.6"),
     "/how-it-works.html": ("monthly", "0.6"),
