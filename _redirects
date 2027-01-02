@@ -52,6 +52,8 @@
 # The GeckoView photos web-wrapper is retired; Photos is the native app at /apps/photos/.
 /apps/mobile-photos /apps/photos/ 301
 /apps/mobile-photos/ /apps/photos/ 301
+/apps/video /apps/player/ 301
+/apps/video/ /apps/player/ 301
 
 # wiki.html is a shell page whose canonical is the wiki host; it redirects
 # there directly, in one hop (#812). The hand-made generator-endpoint edge

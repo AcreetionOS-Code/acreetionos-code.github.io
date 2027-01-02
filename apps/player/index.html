@@ -9,23 +9,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="Acreetion Player, AcreetionOS, Android app, F-Droid, Multimedia">
-  <title>Acreetion Player — AcreetionOS</title>
-  <meta name="description" content="Personal video player built on mpv, part of the Acreetion suite">
+  <meta name="keywords" content="Acreetion Video, Acreetion Player, AcreetionOS, Android app, F-Droid, Multimedia, VLC, Kodi, mpv">
+  <title>Acreetion Video — AcreetionOS</title>
+  <meta name="description" content="Native VLC-style player with a Kodi-style media centre, powered by mpv/FFmpeg">
   <link rel="canonical" href="https://acreetionos.org/apps/player/">
   <meta property="og:type" content="website" >
   <meta property="og:url" content="https://acreetionos.org/apps/player/" >
-  <meta property="og:title" content="Acreetion Player — AcreetionOS" >
-  <meta property="og:description" content="Personal video player built on mpv, part of the Acreetion suite" >
+  <meta property="og:title" content="Acreetion Video — AcreetionOS" >
+  <meta property="og:description" content="Native VLC-style player with a Kodi-style media centre, powered by mpv/FFmpeg" >
   <meta property="og:image" content="https://acreetionos.org/og-image.png" >
   <meta property="og:site_name" content="AcreetionOS" >
   <meta name="twitter:card" content="summary_large_image" >
   <meta name="twitter:site" content="@acreetionos" >
   <meta name="twitter:url" content="https://acreetionos.org/apps/player/" >
-  <meta name="twitter:title" content="Acreetion Player — AcreetionOS" >
-  <meta name="twitter:description" content="Personal video player built on mpv, part of the Acreetion suite" >
+  <meta name="twitter:title" content="Acreetion Video — AcreetionOS" >
+  <meta name="twitter:description" content="Native VLC-style player with a Kodi-style media centre, powered by mpv/FFmpeg" >
   <meta name="twitter:image" content="https://acreetionos.org/og-image.png" >
-  <link rel="icon" type="image/svg+xml" href="rocket.svg">
+  <link rel="icon" type="image/png" href="/apps/icons/org.acreetionos.player.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
@@ -156,37 +156,42 @@ td{color:var(--text)}
       <div class="wrap">
         <main id="main-content">
         <div class="app-hero">
-          <img class="app-icon-lg" src="/apps/icons/org.acreetionos.player.svg" alt="Acreetion Player icon" width="160" height="160">
+          <img class="app-icon-lg" src="/apps/icons/org.acreetionos.player.png" alt="Acreetion Video icon" width="160" height="160">
           <div class="app-hero-text">
             <p class="app-kicker">AcreetionOS App</p>
-            <h1>Acreetion Player</h1>
-            <p class="app-summary">Personal video player built on mpv, part of the Acreetion suite</p>
+            <h1>Acreetion Video</h1>
+            <p class="app-summary">Native VLC-style player with a Kodi-style media centre, powered by mpv/FFmpeg</p>
             <div class="app-chips"><span class="chip">Multimedia</span></div>
-            <div class="app-actions"><a class="btn" href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/releases/download/apps-2027-01/org.acreetionos.player_1.0_1_5a5f23c.apk">Download APK (30.6 MB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
-            <p class="meta">Package <code>org.acreetionos.player</code></p>
+            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.player_2.0_2_1e50422.apk">Download APK (30.7 MB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
+            <p class="meta">Package <code>org.acreetionos.player</code> &middot; label Acreetion Video</p>
           </div>
         </div>
 
         <div class="card">
-          <h2>About Acreetion Player</h2>
-          <p>Acreetion Player is a native video player for the AcreetionOS phone suite.<br>It uses the mpv/FFmpeg playback libraries with a custom Acreetion user<br>interface and plays local files (file:// and content:// URIs) without any<br>Google Play services, ads, analytics or accounts.</p>
-<p>It is a personal app with a clean-room Acreetion UI over the mpv JNI<br>libraries; no WebView and no tracking.</p>
+          <h2>About Acreetion Video</h2>
+          <p><strong>Acreetion Video is a true VLC-style player with a Kodi-style media centre</strong>, built natively on Android with the mpv/FFmpeg engine. The package remains <code>org.acreetionos.player</code> so existing installs update in place, while the app is now labelled Acreetion Video.</p>
+          <p><strong>Home (Kodi-style):</strong> Continue watching with resume positions, recently added videos, video folders, music shortcuts and network shortcuts. Videos has search, Favorites, Folders, sorting by recent/name/duration and rich thumbnail rows. Music has Songs, Albums and Artists views with detail lists and queue playback. Network opens stream URLs, WebDAV/Nextcloud servers and M3U playlists.</p>
+          <p><strong>Player (VLC-style):</strong> seek bar, play/pause, backward/forward seek, previous/next, speed 0.25x–3x, aspect ratio, zoom, rotate, audio and subtitle track selection, external subtitle files, audio/subtitle delay, screenshot to Pictures/Acreetion Video, sleep timer, playback info, playlist dialog, shuffle/repeat, resume playback and watch history. Gestures: double-tap left/right skips, centre toggles play, horizontal swipe seeks with preview, vertical swipe on the left changes brightness and on the right changes volume, pinch zooms and controls lock.</p>
+          <p><strong>Network:</strong> direct HTTP/HTTPS/RTSP/HLS/DASH URLs; WebDAV/Nextcloud folder browsing (PROPFIND) with saved servers whose passwords are encrypted with Android Keystore (AES-256-GCM); M3U/M3U8 playlists from a file or URL. Audio playback gets a dedicated artwork screen.</p>
+          <p><strong>Design and privacy:</strong> Material 3 dark UI in Acreetion purple and mint, tonal cards, pill navigation and safe areas for the status bar and Acreetion gesture pill. No Google services, no WebView/GeckoView, no analytics and no ads. Playback uses the mpv-android JNI libraries with FFmpeg and MediaCodec hardware decoding.</p>
+          <p><strong>Honest limits:</strong> playback pauses when the app goes to the background — there is no background playback service, and Picture-in-Picture is deliberately not requested so it cannot displace Moonfin or Stargate PiP. WebDAV only (no SMB/NFS/UPnP browser), no downloads, no in-app equalizer UI. Music album art falls back to a music icon when the system has no album art.</p>
+          <p><strong>Source:</strong> <a href="https://github.com/spivanatalie64/acreetion-player" target="_blank" rel="noopener">github.com/spivanatalie64/acreetion-player</a> (GPL-3.0-or-later; updated source at <code>mpvwork/player</code>).</p>
         </div>
 
         <div class="app-two-col">
           <div class="card">
             <h2>App details</h2>
-            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.player</code></dd><dt>Version</dt><dd>1.0 (1)</dd><dt>Updated</dt><dd>2027-01-02</dd><dt>Size</dt><dd>30.6 MB</dd><dt>License</dt><dd>Unknown</dd><dt>Source code</dt><dd><a href="https://github.com/spivanatalie64/acreetion-player" target="_blank" rel="noopener">https://github.com/spivanatalie64/acreetion-player</a></dd></dl>
+            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.player</code></dd><dt>Version</dt><dd>2.0 (2)</dd><dt>Updated</dt><dd>2027-01-02</dd><dt>Size</dt><dd>30.7 MB</dd><dt>License</dt><dd>GPL-3.0-or-later</dd><dt>Source code</dt><dd><a href="https://github.com/spivanatalie64/acreetion-player" target="_blank" rel="noopener">https://github.com/spivanatalie64/acreetion-player</a></dd></dl>
           </div>
           <div class="card">
             <h2>Install and updates</h2>
-            <p>This direct download is hosted on the AcreetionOS GitHub release while the live F-Droid index finishes syncing. Once synced it will also be available from the Acreetion F-Droid repository <a href="https://fdroid.acreetionos.org/repo/">https://fdroid.acreetionos.org/repo/</a>.</p>
+            <p>Direct downloads come from the AcreetionOS F-Droid repository <a href="https://fdroid.acreetionos.org/repo/">https://fdroid.acreetionos.org/repo/</a>. Add that repo in F-Droid or Acreetion Store for updates.</p>
             <p>All apps work with your own accounts and your own servers. Nothing is preconfigured with someone else's accounts, and none of the apps require Google Play services.</p>
             <p><a href="/apps/">Browse all AcreetionOS apps</a> &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/app-terms.html">App Terms</a></p>
           </div>
         </div>
 
-        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>INTERNET</code></li><li><code>READ_MEDIA_VIDEO</code></li><li><code>READ_MEDIA_AUDIO</code></li><li><code>READ_MEDIA_IMAGES</code></li></ul></div>
+        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>INTERNET</code> &mdash; stream URLs, WebDAV and playlists</li><li><code>ACCESS_NETWORK_STATE</code> &mdash; report network errors honestly</li><li><code>READ_MEDIA_VIDEO</code> &mdash; index videos on this device</li><li><code>READ_MEDIA_AUDIO</code> &mdash; index music on this device</li><li><code>READ_MEDIA_VISUAL_USER_SELECTED</code> &mdash; Android 14+ selected media access</li><li><code>READ_EXTERNAL_STORAGE</code> &mdash; Android 12/12L only</li></ul><p>No location, microphone, contacts or storage-write permissions. No Google services or embedded browser in the app.</p></div>
         </main>
       </div>
       <script src="scale-page.js?v=20260824" defer></script>
