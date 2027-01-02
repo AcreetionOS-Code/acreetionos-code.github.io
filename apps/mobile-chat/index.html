@@ -160,24 +160,25 @@ td{color:var(--text)}
           <div class="app-hero-text">
             <p class="app-kicker">AcreetionOS App</p>
             <h1>Acreetion Chat</h1>
-            <p class="app-summary">The Acreetion Chat service as an app -- GeckoView, no WebView, no trackers</p>
+            <p class="app-summary">Native Material 3 Matrix client for Acreetion Chat (matrix.acreetionos.org)</p>
             <div class="app-chips"><span class="chip">Internet</span></div>
-            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.mobile.chat_1.0_1_4e3ced8.apk">Download APK (92.6 MB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
+            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.mobile.chat_2.0_2_af18a63.apk">Download APK (51 KB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
             <p class="meta">Package <code>org.acreetionos.mobile.chat</code></p>
           </div>
         </div>
 
         <div class="card">
           <h2>About Acreetion Chat</h2>
-          <p>The Acreetion Chat service (<a href="https://chat.acreetionos.org/" target="_blank" rel="noopener">https://chat.acreetionos.org/</a>) as a standalone Android app. Chat is the Element web client for Acreetion&#x27;s own Matrix server -- sign in with your Matrix account. Camera and microphone are requested at runtime only when a page asks for them, mid-call.</p>
-<p>How it works: the service&#x27;s web page is rendered with GeckoView 161, Mozilla&#x27;s browser engine bundled inside the app -- never the Android system WebView. One full-screen session with its own storage partition for this service, tracking protection on, hardware back walks the web history before exiting, and an honest error screen (naming the service, with retry) when the service is unreachable. File downloads are stubbed with an on-screen explanation rather than failing silently.</p>
-<p>No trackers, no analytics, no accounts of the developer&#x27;s: you sign in with your own account on the service itself. The app is about 97 MB because the GeckoView engine is bundled in it.</p>
+          <p>Acreetion Chat is the native Material 3 replacement for the old 92.6 MB GeckoView Element Web wrapper. It is a 51 KB native Matrix client that talks directly to Acreetion's own homeserver at <a href="https://matrix.acreetionos.org/" target="_blank" rel="noopener">matrix.acreetionos.org</a>.</p>
+          <p>Sign in with your Matrix username and password, browse your joined rooms with last-message previews, timestamps and an encrypted-room indicator, read native room timelines and send messages. The access token is stored encrypted with Android Keystore.</p>
+          <p><strong>Honest limit:</strong> encrypted E2EE rooms are shown as encrypted placeholders — this client does not decrypt Megolm yet. Use <a href="https://chat.acreetionos.org/" target="_blank" rel="noopener">Element Web at chat.acreetionos.org</a> for encrypted rooms. No WebView, no GeckoView, no Google services, no analytics, no ads.</p>
+          <p><strong>Source code:</strong> <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/tree/main/source/acreetion-chat" target="_blank" rel="noopener">source/acreetion-chat</a> (MIT).</p>
         </div>
 
         <div class="app-two-col">
           <div class="card">
             <h2>App details</h2>
-            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.mobile.chat</code></dd><dt>Version</dt><dd>1.0 (1)</dd><dt>Updated</dt><dd>2026-12-22</dd><dt>Size</dt><dd>92.6 MB</dd><dt>License</dt><dd>Unknown</dd></dl>
+            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.mobile.chat</code></dd><dt>Version</dt><dd>2.0 (2)</dd><dt>Updated</dt><dd>2027-01-02</dd><dt>Size</dt><dd>51 KB</dd><dt>License</dt><dd>MIT</dd></dl>
           </div>
           <div class="card">
             <h2>Install and updates</h2>
@@ -187,7 +188,7 @@ td{color:var(--text)}
           </div>
         </div>
 
-        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>INTERNET</code></li><li><code>CAMERA</code></li><li><code>RECORD_AUDIO</code></li></ul></div>
+        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>INTERNET</code></li><li><code>ACCESS_NETWORK_STATE</code></li></ul></div>
         </main>
       </div>
       <script src="scale-page.js?v=20260824" defer></script>
