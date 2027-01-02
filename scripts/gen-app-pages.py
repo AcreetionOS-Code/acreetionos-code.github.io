@@ -6,13 +6,26 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FDROID = sys.argv[1] if len(sys.argv) > 1 else "/data/data/com.termux/files/home/acreetion-fdroid-repo"
 INDEX = os.path.join(FDROID, "repo", "index-v2.json")
 ICON_SRC = os.path.join(FDROID, "repo", "icons")
 FDROID_BASE = "https://fdroid.acreetionos.org/repo/"
+RELEASE_BASE = "https://github.com/AcreetionOS-Code/acreetionos-code.github.io/releases/download/apps-2027-01/"
+RELEASE_PACKAGES = {
+    "org.acreetionos.apps.deepseek",
+    "org.acreetionos.apps.followmyhealth",
+    "org.acreetionos.apps.github",
+    "org.acreetionos.gmsguard",
+    "org.acreetionos.player",
+    "org.acreetionos.apps.publicregistry",
+    "org.acreetionos.tor",
+    "org.acreetionos.apps.x",
+}
 SITE = "https://acreetionos.org"
 TEMPLATE = open(os.path.join(ROOT, "analytics.html"), encoding="utf-8").read()
 
@@ -184,7 +197,108 @@ def make_fallback_icon(dest_svg, name):
         f.write(svg)
 
 
-def resolve_icon(pkg, slug, name, meta, icons_out):
+VECTOR_ICONS = {
+    "org.acreetionos.player": "res/drawable/ic_launcher.xml",
+    "org.acreetionos.gmsguard": "res/drawable/ic_gmsguard.xml",
+    "org.acreetionos.tor": "res/drawable/ic_launcher.xml",
+}
+ADAPTIVE_RING_ICONS = {
+    "org.acreetionos.eclipse": "res/drawable/ic_ring.xml",
+    "org.acreetionos.eclipse.icons": "res/drawable/ic_ring.xml",
+}
+
+
+def aapt2_env():
+    env = os.environ.copy()
+    lib = "/data/data/com.termux/files/usr/tmp/libfix/root/data/data/com.termux/files/usr/lib"
+    if os.path.isdir(lib):
+        env["LD_LIBRARY_PATH"] = lib + (":" + env.get("LD_LIBRARY_PATH", "") if env.get("LD_LIBRARY_PATH") else "")
+    return env
+
+
+def extract_apk_png_icon(apk, icons_out, pkg):
+    """Extract the highest-density mipmap/ic_launcher PNG from an APK."""
+    try:
+        out = subprocess.run(["aapt2", "dump", "resources", apk], capture_output=True, text=True, env=aapt2_env()).stdout
+    except Exception:
+        out = ""
+    rank = {"mdpi": 1, "hdpi": 2, "xhdpi": 3, "xxhdpi": 4, "xxxhdpi": 5, "anydpi": 0, "anydpi-v26": 0, "anydpi-v33": 0}
+    best = None
+    for m in re.finditer(r"    resource 0x[0-9a-f]+ (?:mipmap|drawable)/ic_launcher\n((?:      .*\n)+)", out):
+        block = m.group(1)
+        for em in re.finditer(r"\(([^)]+)\) \(file\) (\S+) type=(\w+)", block):
+            dens, path, typ = em.group(1), em.group(2), em.group(3)
+            if typ != "PNG":
+                continue
+            score = rank.get(dens, 0.5)
+            if best is None or score > best[0]:
+                best = (score, path)
+    if best is None:
+        return None
+    try:
+        with zipfile.ZipFile(apk) as z:
+            data = z.read(best[1])
+        dest = pkg + ".png"
+        with open(os.path.join(icons_out, dest), "wb") as f:
+            f.write(data)
+        return dest
+    except Exception:
+        return None
+
+
+def parse_vector_paths(apk, xml_path, fallback_color="#3ddc97"):
+    try:
+        out = subprocess.run(["aapt2", "dump", "xmltree", apk, "--file", xml_path],
+                             capture_output=True, text=True, env=aapt2_env()).stdout
+    except Exception:
+        out = ""
+    vw = re.search(r"viewportWidth\([^)]*\)=([0-9.]+)", out)
+    vh = re.search(r"viewportHeight\([^)]*\)=([0-9.]+)", out)
+    w = vw.group(1) if vw else "48"
+    h = vh.group(1) if vh else "48"
+    paths = []
+    chunks = re.split(r"\n      E: path", out)
+    for block in chunks[1:]:
+        fc = re.search(r"fillColor\([^)]*\)=([^\n]+)", block)
+        pd = re.search(r'pathData\([^)]*\)="([^"]+)"', block)
+        if not pd:
+            continue
+        color = fc.group(1).strip() if fc else fallback_color
+        if color.startswith("#"):
+            if len(color) == 9:
+                color = "#" + color[3:]
+        else:
+            color = fallback_color
+        fill_type = re.search(r"fillType\([^)]*\)=(\d+)", block)
+        rule = ' fill-rule="evenodd"' if fill_type and fill_type.group(1) == "1" else ""
+        paths.append(f'<path d="{html.escape(pd.group(1))}" fill="{html.escape(color)}"{rule}/>')
+    return w, h, "".join(paths)
+
+
+def make_vector_svg(dest_svg, apk, xml_path):
+    w, h, paths = parse_vector_paths(apk, xml_path)
+    if not paths:
+        return False
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="192" height="192">{paths}</svg>\n'
+    with open(dest_svg, "w", encoding="utf-8") as f:
+        f.write(svg)
+    return True
+
+
+def make_ring_icon_svg(dest_svg, apk, xml_path):
+    w, h, paths = parse_vector_paths(apk, xml_path, fallback_color="#3ddc97")
+    if not paths:
+        return False
+    # 108dp adaptive canvas, center the 24dp ring at 3x.
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="192" height="192">'
+           '<rect width="108" height="108" fill="#141218"/>'
+           f'<g transform="translate(18,18) scale(3)">{paths}</g></svg>\n')
+    with open(dest_svg, "w", encoding="utf-8") as f:
+        f.write(svg)
+    return True
+
+
+def resolve_icon(pkg, slug, name, meta, icons_out, apk):
     """Copy a real icon from the F-Droid repo when present, otherwise make a branded SVG fallback."""
     icon_meta = meta.get("icon", {}).get("en-US") if isinstance(meta.get("icon"), dict) else None
     candidates = []
@@ -200,6 +314,18 @@ def resolve_icon(pkg, slug, name, meta, icons_out):
             dest = pkg + ".png"
             shutil.copy2(src, os.path.join(icons_out, dest))
             return dest
+    if apk and os.path.exists(apk):
+        png = extract_apk_png_icon(apk, icons_out, pkg)
+        if png:
+            return png
+        if pkg in VECTOR_ICONS:
+            dest = pkg + ".svg"
+            if make_vector_svg(os.path.join(icons_out, dest), apk, VECTOR_ICONS[pkg]):
+                return dest
+        if pkg in ADAPTIVE_RING_ICONS:
+            dest = pkg + ".svg"
+            if make_ring_icon_svg(os.path.join(icons_out, dest), apk, ADAPTIVE_RING_ICONS[pkg]):
+                return dest
     master = MASTER_ICONS.get(slug)
     if master:
         src = os.path.join(FDROID, "icons", master)
@@ -238,7 +364,8 @@ def main():
         man = v.get("manifest", {})
         slug = slug_for(pkg)
         name_pre = (meta.get("name") or {}).get("en-US") or pkg
-        icon_name = resolve_icon(pkg, slug, name_pre, meta, icons_out)
+        apk_path = os.path.join(FDROID, "repo", v.get("file", {}).get("name", "").lstrip("/"))
+        icon_name = resolve_icon(pkg, slug, name_pre, meta, icons_out, apk_path)
 
         name = (meta.get("name") or {}).get("en-US") or pkg
         summary = (meta.get("summary") or {}).get("en-US") or ""
@@ -255,6 +382,10 @@ def main():
         size_text = human_size(size)
         apk_name = os.path.basename(v.get("file", {}).get("name", ""))
         download = FDROID_BASE + apk_name if apk_name else ""
+        from_release = False
+        if pkg in RELEASE_PACKAGES and apk_name:
+            download = RELEASE_BASE + apk_name
+            from_release = True
         last_updated = date_from_ms(meta.get("lastUpdated") or v.get("added"))
         perms = []
         for p in man.get("usesPermission", []) or []:
@@ -277,9 +408,10 @@ def main():
             license_name = ov["license"]
             source = ov["source"]
             version_name, version_code = ov["override_version"]
-            download = ""
-            size_text = ""
-            apk_name = ""
+            download = RELEASE_BASE + "AcreetionYouTube-2.0.apk"
+            from_release = True
+            size_text = "33 MB"
+            apk_name = "AcreetionYouTube-2.0.apk"
             last_updated = "2027-01-01"
             perms = ["INTERNET", "ACCESS_NETWORK_STATE"]
 
@@ -288,7 +420,7 @@ def main():
             "categories": categories, "license": license_name, "source": source, "issue": issue,
             "website": website, "author": author, "version_name": version_name, "version_code": version_code,
             "size_text": size_text, "download": download, "apk_name": apk_name, "icon": icon_name,
-            "last_updated": last_updated, "perms": perms,
+            "last_updated": last_updated, "perms": perms, "from_release": from_release,
         })
 
     apps.sort(key=lambda a: a["name"].lower())
@@ -301,12 +433,16 @@ def main():
         ver = html.escape(str(a["version_name"])) + (f" ({a['version_code']})" if a["version_code"] != "" else "")
         if a["download"]:
             dl = f'<a class="btn" href="{html.escape(a["download"])}">Download APK ({html.escape(a["size_text"])})</a>'
-            install_note = ("Direct downloads come from the AcreetionOS F-Droid repository "
-                            f'<a href="{FDROID_BASE}">{FDROID_BASE}</a>. Add that repo in F-Droid or Acreetion Store for updates.')
+            if a.get("from_release"):
+                install_note = ("This direct download is hosted on the AcreetionOS GitHub release while the live F-Droid index finishes syncing. "
+                                f'Once synced it will also be available from the Acreetion F-Droid repository <a href="{FDROID_BASE}">{FDROID_BASE}</a>.')
+            else:
+                install_note = ("Direct downloads come from the AcreetionOS F-Droid repository "
+                                f'<a href="{FDROID_BASE}">{FDROID_BASE}</a>. Add that repo in F-Droid or Acreetion Store for updates.')
         else:
             dl = f'<a class="btn" href="{FDROID_BASE}">Acreetion F-Droid repo</a>'
-            install_note = ("This native 2.0 build is installed on the Pixel 10. F-Droid repo publishing is pending the next server sync; "
-                            f'the repository lives at <a href="{FDROID_BASE}">{FDROID_BASE}</a>.')
+            install_note = ("This build is installed on the Pixel 10. "
+                            f'The repository lives at <a href="{FDROID_BASE}">{FDROID_BASE}</a>.')
         src_html = f'<a href="{html.escape(a["source"])}" target="_blank" rel="noopener">{html.escape(a["source"])}</a>' if a["source"] else "Not listed"
         issue_html = f'<a href="{html.escape(a["issue"])}" target="_blank" rel="noopener">{html.escape(a["issue"])}</a>' if a["issue"] else "Not listed"
         site_html = f'<a href="{html.escape(a["website"])}" target="_blank" rel="noopener">{html.escape(a["website"])}</a>' if a["website"] else ""
