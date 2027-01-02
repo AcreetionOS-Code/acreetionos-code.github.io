@@ -169,6 +169,17 @@ def main():
         freq, prio = PAGE_HINTS.get(path, DEFAULT_HINT)
         entries.append(entry(path, rel, freq, prio))
 
+    # 1b. App directory hub and individual app pages.
+    if os.path.exists(os.path.join(ROOT, "apps", "index.html")):
+        entries.append(entry("/apps/", os.path.join("apps", "index.html"), "weekly", "0.7"))
+    for app_page in sorted(glob.glob(os.path.join(ROOT, "apps", "*", "index.html"))):
+        slug = os.path.basename(os.path.dirname(app_page))
+        entries.append(entry(
+            f"/apps/{slug}/",
+            os.path.join("apps", slug, "index.html"),
+            "monthly", "0.6",
+        ))
+
     # 2. Reviews directory & video review pages.
     for path, rel, freq, prio in REVIEW_PAGES:
         if os.path.exists(os.path.join(ROOT, rel)):

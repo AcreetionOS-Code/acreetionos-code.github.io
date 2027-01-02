@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<!-- Google tag (gtag.js) -- GTM-WW9RFH5B -- compliance + relationship-building only, no ads, no identifiable cookies, Consent Mode v2 default denied -->
+<script src="consent-init.js?v=20270101"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="Acreetion TTY, AcreetionOS, Android app, F-Droid, System">
+  <title>Acreetion TTY — AcreetionOS</title>
+  <meta name="description" content="Terminal watcher for build logs, part of the Acreetion suite">
+  <link rel="canonical" href="https://acreetionos.org/apps/tty/">
+  <meta property="og:type" content="website" >
+  <meta property="og:url" content="https://acreetionos.org/apps/tty/" >
+  <meta property="og:title" content="Acreetion TTY — AcreetionOS" >
+  <meta property="og:description" content="Terminal watcher for build logs, part of the Acreetion suite" >
+  <meta property="og:image" content="https://acreetionos.org/og-image.png" >
+  <meta property="og:site_name" content="AcreetionOS" >
+  <meta name="twitter:card" content="summary_large_image" >
+  <meta name="twitter:site" content="@acreetionos" >
+  <meta name="twitter:url" content="https://acreetionos.org/apps/tty/" >
+  <meta name="twitter:title" content="Acreetion TTY — AcreetionOS" >
+  <meta name="twitter:description" content="Terminal watcher for build logs, part of the Acreetion suite" >
+  <meta name="twitter:image" content="https://acreetionos.org/og-image.png" >
+  <link rel="icon" type="image/svg+xml" href="rocket.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link rel="preload" href="vendor/icons/icons-subset.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825" media="print" data-acss><noscript><link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825"></noscript>
+  <style>:root{--green:#2ecc71;--bg:#121212;--panel:#1a1a1a;--border:#333;--text:#b2b2b2;--text-bright:#e5e5e5;--font-sans:'Roboto',sans-serif;--font-mono:'Fira Code',monospace}
+html{touch-action:manipulation}input,textarea,select{font-size:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);line-height:1.6}
+.wrap{max-width:840px;margin:2rem auto;padding:0 1.5rem}
+.hero{text-align:center;padding:2rem 1rem 1rem}
+.hero h1{font-size:2rem;font-weight:800;color:var(--text-bright);margin-bottom:.4rem;line-height:1.2}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--text);font-size:1.02rem;max-width:640px;margin:0 auto;line-height:1.7}
+.badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:.78rem;background:var(--panel)}
+.meta{color:#888;font-size:.8rem;text-align:center;margin-top:.6rem}
+.meta a{color:var(--green)}
+.card{margin:1.4rem 0;padding:1.25rem;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.card h2{color:var(--green);font-size:1.05rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem}
+.card h3{color:var(--text-bright);font-size:.95rem;margin:1rem 0 .3rem}
+.card p{color:var(--text);font-size:.92rem;line-height:1.65;margin:0 0 .7rem}
+.card ul{margin:.2rem 0 .7rem 1.2rem;color:var(--text);font-size:.9rem;line-height:1.6}
+.card li{margin-bottom:.25rem}
+.card a{color:var(--green)}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:.5rem 1rem;margin:.6rem 0}
+.kv dt{color:var(--text-bright);font-weight:700;font-size:.85rem}
+.kv dd{color:var(--text);font-size:.85rem}
+.notice{border-left:3px solid var(--green);padding:.7rem .9rem;background:rgba(46,204,113,.07);border-radius:8px;margin:.8rem 0}
+.notice p{margin:0;color:var(--text);font-size:.88rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--green);color:#000;padding:.75rem 1.4rem;border-radius:10px;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.05)}
+.table-wrap{overflow-x:auto;margin:.6rem 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--border);padding:.55rem .6rem;text-align:left}
+th{background:#1e1e1e;color:var(--text-bright)}
+td{color:var(--text)}
+@media(max-width:600px){.hero h1{font-size:1.5rem}.kv{grid-template-columns:1fr}}
+  </style>
+    <link rel="stylesheet" href="pill-nav.css?v=20261130">
+  <link rel="stylesheet" href="/apps/apps.css">
+</head>
+<body>
+  <div id="page-wrap">
+    <div id="page-scale">
+      <!-- Floating pill navigation (replaces the retired sidebar/hamburger drawer) -->
+<div class="pill-top" id="pillTop">
+  <div class="pill-top-in">
+    <a class="pill-wordmark" href="index.html"><img src="rocket.svg" alt="" class="pill-logo" width="34" height="34">Acreetion<b>OS</b></a>
+    <nav class="pill-nav" aria-label="Primary">
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Downloads <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="flash.html">Downloads <span>Grab the latest ISO</span></a>
+          <a href="mirrors.html">Mirrors <span>Worldwide mirror list</span></a>
+        </div>
+      </div>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Editions <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="features.html">Features <span>What is inside</span></a>
+          <a href="lightweight.html">Lightweight Edition <span>For older hardware</span></a>
+          <a href="immutable.html">Immutable Edition <span>Read-only root, atomic updates</span></a>
+          <a href="unofficial.html">Community Editions <span>Built by the community</span></a>
+          <a href="compare.html">Compare Distros <span>Side by side</span></a>
+        </div>
+      </div>
+      <a href="https://wiki.acreetionos.org/">Wiki</a>
+      <a href="status.html">Status</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Community <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="community.html">Our Community <span>Who we are</span></a>
+          <a href="https://discord.gg/VHqQkJASw7">Discord <span>Chat with us</span></a>
+          <a href="https://matrix.acreetionos.org">Matrix Chat</a>
+          <a href="https://irc.acreetionos.org">IRC Web Chat</a>
+          <a href="https://xmpp.acreetionos.org">XMPP Chat</a>
+          <a href="https://github.com/AcreetionOS-Code">GitHub</a>
+        </div>
+      </div>
+      <!-- Projects: entry for the dynamic projects view (generated in real time
+           from the GitLab/GitHub project list; framework supplied separately).
+           Target: /projects.html -->
+      <a href="projects.html">Projects</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">About <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="about.html">About <span>The project</span></a>
+          <a href="beginner.html">Beginner Guide <span>New to Linux? Start here</span></a>
+          <a href="changelog.html">Changelog</a>
+          <a href="newsletter.html">Newsletter</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://darren.acreetionos.org">Darren</a>
+          <a href="https://natalie.acreetionos.org">Natalie</a>
+          <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues">Issues</a>
+          <a href="https://security.archlinux.org">Security</a>
+        </div>
+      </div>
+    </nav>
+    <div class="pill-actions">
+      <a class="pill-icon-btn pill-status-ic" href="status.html" title="Status" aria-label="Status">&#9673;</a>
+      <a class="pill-cta" href="flash.html">Download</a>
+      <button class="pill-icon-btn pill-menu-btn" id="pillMenuBtn" aria-expanded="false" aria-controls="pillMobilePanel" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+  <div class="pill-mobile-panel" id="pillMobilePanel">
+    <h3>Get AcreetionOS</h3>
+    <a href="flash.html">Downloads</a>
+    <a href="mirrors.html">Mirrors</a>
+    <a href="lightweight.html">Lightweight Edition</a>
+    <a href="immutable.html">Immutable Edition</a>
+    <a href="unofficial.html">Community Editions</a>
+    <h3>Learn</h3>
+    <a href="beginner.html">Beginner Guide</a>
+    <a href="https://wiki.acreetionos.org/">Wiki</a>
+    <a href="features.html">Features</a>
+    <a href="compare.html">Compare Distros</a>
+    <a href="status.html">Status</a>
+    <h3>Community &amp; About</h3>
+    <a href="community.html">Our Community</a>
+    <a href="https://discord.gg/VHqQkJASw7">Discord</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+      <div class="wrap">
+        <main id="main-content">
+        <div class="app-hero">
+          <img class="app-icon-lg" src="/apps/icons/org.acreetionos.tty.png" alt="Acreetion TTY icon" width="160" height="160">
+          <div class="app-hero-text">
+            <p class="app-kicker">AcreetionOS App</p>
+            <h1>Acreetion TTY</h1>
+            <p class="app-summary">Terminal watcher for build logs, part of the Acreetion suite</p>
+            <div class="app-chips"><span class="chip">System</span></div>
+            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.tty_3.apk">Download APK (251 KB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
+            <p class="meta">Package <code>org.acreetionos.tty</code></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>About Acreetion TTY</h2>
+          <p>Acreetion TTY is a small terminal watcher. It lets you follow a live terminal session -- for example a build running in tmux on your own computer or server -- from the phone.</p>
+<p>How it works: it connects to your machine over SSH (the encrypted protocol every Linux server speaks), with the host, user and password you enter. It lists your tmux windows, then re-reads the visible text of the pane you picked every couple of seconds and shows it in a plain monospace view. That is the whole trick: the session lives on your machine, and the phone just keeps asking what is on its screen.</p>
+<p>Honest limits: it is a watcher, not a terminal -- you cannot type into the session or run commands from it. It uses password sign-in only, and it does not verify the server&#x27;s host key, so it is meant for your own machines on networks you trust.</p>
+<p>Your accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else&#x27;s server, and nothing routes through the developer&#x27;s accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android&#x27;s app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.</p>
+        </div>
+
+        <div class="app-two-col">
+          <div class="card">
+            <h2>App details</h2>
+            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.tty</code></dd><dt>Version</dt><dd>1.2 (3)</dd><dt>Updated</dt><dd>2026-12-01</dd><dt>Size</dt><dd>251 KB</dd><dt>License</dt><dd>Unknown</dd></dl>
+          </div>
+          <div class="card">
+            <h2>Install and updates</h2>
+            <p>Direct downloads come from the AcreetionOS F-Droid repository <a href="https://fdroid.acreetionos.org/repo/">https://fdroid.acreetionos.org/repo/</a>. Add that repo in F-Droid or Acreetion Store for updates.</p>
+            <p>All apps work with your own accounts and your own servers. Nothing is preconfigured with someone else's accounts, and none of the apps require Google Play services.</p>
+            <p><a href="/apps/">Browse all AcreetionOS apps</a> &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/app-terms.html">App Terms</a></p>
+          </div>
+        </div>
+
+        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>INTERNET</code></li><li><code>ACCESS_NETWORK_STATE</code></li></ul></div>
+        </main>
+      </div>
+      <script src="scale-page.js?v=20260824" defer></script>
+      
+    </div>
+  </div>
+  <script src="footer.js?v=20260825" defer></script>
+  <script src="vendor/instantpage.min.js?v=20260825" type="module" defer></script>
+  <script src="tor-badge.js?v=20260825" defer></script>
+<!-- "Why the redesign?" bubble -->
+<button id="why-bubble" aria-haspopup="dialog" aria-expanded="false" aria-controls="why-popover" aria-label="Why the new navigation?" title="Why the new navigation?">?</button>
+<div id="why-popover" role="dialog" aria-labelledby="why-title" hidden>
+  <button id="why-close" aria-label="Close">&times;</button>
+  <h2 id="why-title">Why the new navigation?</h2>
+  <p>This redesign has been a long time coming.</p>
+  <p>As AcreetionOS grew, the menu bar grew with it -- every new page added another link, until the bar was too long. The old sidebar menu that was meant to catch the overflow kept breaking at different screen sizes and zoom levels, sliding over the page's own links and making some of them unclickable.</p>
+  <p>The new design condenses everything. Links are grouped and tucked down into dropdowns where they belong, so the pages are cleaner and the content sits pushed down properly in its own space, instead of fighting the menu for room.</p>
+  <p>It is dynamic, too. When a new AcreetionOS project appears on <a href="https://github.com/AcreetionOS-Code">GitHub</a>, the site finds it and adds its page automatically -- generated in real time from the project list, not piled up as static pages, so the site does not bloat as the project grows.</p>
+  <p>Background: <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues/709">GitHub issue #709</a></p>
+</div>
+<script src="pill-nav.js?v=20261130" defer></script>
+<!-- acreetion-ai-assistant -->
+<script src="ai-loader.js?v=20261130d" defer></script>
+</body>
+</html>

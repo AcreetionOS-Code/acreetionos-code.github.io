@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<!-- Google tag (gtag.js) -- GTM-WW9RFH5B -- compliance + relationship-building only, no ads, no identifiable cookies, Consent Mode v2 default denied -->
+<script src="consent-init.js?v=20270101"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://analytics.ahrefs.com https://ajax.cloudflare.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: https: https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com https://gitlab.acreetionos.org https://iso.acreetionos.org:8448 https://wiki.archlinux.org https://analytics.ahrefs.com https://text.pollinations.ai https://www.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.qwant.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="Acreetion Launcher, AcreetionOS, Android app, F-Droid, Theming">
+  <title>Acreetion Launcher — AcreetionOS</title>
+  <meta name="description" content="The AcreetionOS home screen launcher">
+  <link rel="canonical" href="https://acreetionos.org/apps/launcher/">
+  <meta property="og:type" content="website" >
+  <meta property="og:url" content="https://acreetionos.org/apps/launcher/" >
+  <meta property="og:title" content="Acreetion Launcher — AcreetionOS" >
+  <meta property="og:description" content="The AcreetionOS home screen launcher" >
+  <meta property="og:image" content="https://acreetionos.org/og-image.png" >
+  <meta property="og:site_name" content="AcreetionOS" >
+  <meta name="twitter:card" content="summary_large_image" >
+  <meta name="twitter:site" content="@acreetionos" >
+  <meta name="twitter:url" content="https://acreetionos.org/apps/launcher/" >
+  <meta name="twitter:title" content="Acreetion Launcher — AcreetionOS" >
+  <meta name="twitter:description" content="The AcreetionOS home screen launcher" >
+  <meta name="twitter:image" content="https://acreetionos.org/og-image.png" >
+  <link rel="icon" type="image/svg+xml" href="rocket.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link rel="preload" href="vendor/icons/icons-subset.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825" media="print" data-acss><noscript><link rel="stylesheet" href="vendor/icons/icons-subset.css?v=20260825"></noscript>
+  <style>:root{--green:#2ecc71;--bg:#121212;--panel:#1a1a1a;--border:#333;--text:#b2b2b2;--text-bright:#e5e5e5;--font-sans:'Roboto',sans-serif;--font-mono:'Fira Code',monospace}
+html{touch-action:manipulation}input,textarea,select{font-size:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text-bright);line-height:1.6}
+.wrap{max-width:840px;margin:2rem auto;padding:0 1.5rem}
+.hero{text-align:center;padding:2rem 1rem 1rem}
+.hero h1{font-size:2rem;font-weight:800;color:var(--text-bright);margin-bottom:.4rem;line-height:1.2}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--text);font-size:1.02rem;max-width:640px;margin:0 auto;line-height:1.7}
+.badge{display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:20px;color:var(--text);font-size:.78rem;background:var(--panel)}
+.meta{color:#888;font-size:.8rem;text-align:center;margin-top:.6rem}
+.meta a{color:var(--green)}
+.card{margin:1.4rem 0;padding:1.25rem;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.card h2{color:var(--green);font-size:1.05rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.45rem}
+.card h3{color:var(--text-bright);font-size:.95rem;margin:1rem 0 .3rem}
+.card p{color:var(--text);font-size:.92rem;line-height:1.65;margin:0 0 .7rem}
+.card ul{margin:.2rem 0 .7rem 1.2rem;color:var(--text);font-size:.9rem;line-height:1.6}
+.card li{margin-bottom:.25rem}
+.card a{color:var(--green)}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:.5rem 1rem;margin:.6rem 0}
+.kv dt{color:var(--text-bright);font-weight:700;font-size:.85rem}
+.kv dd{color:var(--text);font-size:.85rem}
+.notice{border-left:3px solid var(--green);padding:.7rem .9rem;background:rgba(46,204,113,.07);border-radius:8px;margin:.8rem 0}
+.notice p{margin:0;color:var(--text);font-size:.88rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--green);color:#000;padding:.75rem 1.4rem;border-radius:10px;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.05)}
+.table-wrap{overflow-x:auto;margin:.6rem 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{border:1px solid var(--border);padding:.55rem .6rem;text-align:left}
+th{background:#1e1e1e;color:var(--text-bright)}
+td{color:var(--text)}
+@media(max-width:600px){.hero h1{font-size:1.5rem}.kv{grid-template-columns:1fr}}
+  </style>
+    <link rel="stylesheet" href="pill-nav.css?v=20261130">
+  <link rel="stylesheet" href="/apps/apps.css">
+</head>
+<body>
+  <div id="page-wrap">
+    <div id="page-scale">
+      <!-- Floating pill navigation (replaces the retired sidebar/hamburger drawer) -->
+<div class="pill-top" id="pillTop">
+  <div class="pill-top-in">
+    <a class="pill-wordmark" href="index.html"><img src="rocket.svg" alt="" class="pill-logo" width="34" height="34">Acreetion<b>OS</b></a>
+    <nav class="pill-nav" aria-label="Primary">
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Downloads <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="flash.html">Downloads <span>Grab the latest ISO</span></a>
+          <a href="mirrors.html">Mirrors <span>Worldwide mirror list</span></a>
+        </div>
+      </div>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Editions <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="features.html">Features <span>What is inside</span></a>
+          <a href="lightweight.html">Lightweight Edition <span>For older hardware</span></a>
+          <a href="immutable.html">Immutable Edition <span>Read-only root, atomic updates</span></a>
+          <a href="unofficial.html">Community Editions <span>Built by the community</span></a>
+          <a href="compare.html">Compare Distros <span>Side by side</span></a>
+        </div>
+      </div>
+      <a href="https://wiki.acreetionos.org/">Wiki</a>
+      <a href="status.html">Status</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">Community <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="community.html">Our Community <span>Who we are</span></a>
+          <a href="https://discord.gg/VHqQkJASw7">Discord <span>Chat with us</span></a>
+          <a href="https://matrix.acreetionos.org">Matrix Chat</a>
+          <a href="https://irc.acreetionos.org">IRC Web Chat</a>
+          <a href="https://xmpp.acreetionos.org">XMPP Chat</a>
+          <a href="https://github.com/AcreetionOS-Code">GitHub</a>
+        </div>
+      </div>
+      <!-- Projects: entry for the dynamic projects view (generated in real time
+           from the GitLab/GitHub project list; framework supplied separately).
+           Target: /projects.html -->
+      <a href="projects.html">Projects</a>
+      <div class="pill-dd">
+        <button class="pill-dd-btn" aria-expanded="false" aria-haspopup="true">About <span class="pill-chev">&#9662;</span></button>
+        <div class="pill-dd-menu">
+          <a href="about.html">About <span>The project</span></a>
+          <a href="beginner.html">Beginner Guide <span>New to Linux? Start here</span></a>
+          <a href="changelog.html">Changelog</a>
+          <a href="newsletter.html">Newsletter</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://darren.acreetionos.org">Darren</a>
+          <a href="https://natalie.acreetionos.org">Natalie</a>
+          <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues">Issues</a>
+          <a href="https://security.archlinux.org">Security</a>
+        </div>
+      </div>
+    </nav>
+    <div class="pill-actions">
+      <a class="pill-icon-btn pill-status-ic" href="status.html" title="Status" aria-label="Status">&#9673;</a>
+      <a class="pill-cta" href="flash.html">Download</a>
+      <button class="pill-icon-btn pill-menu-btn" id="pillMenuBtn" aria-expanded="false" aria-controls="pillMobilePanel" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+  <div class="pill-mobile-panel" id="pillMobilePanel">
+    <h3>Get AcreetionOS</h3>
+    <a href="flash.html">Downloads</a>
+    <a href="mirrors.html">Mirrors</a>
+    <a href="lightweight.html">Lightweight Edition</a>
+    <a href="immutable.html">Immutable Edition</a>
+    <a href="unofficial.html">Community Editions</a>
+    <h3>Learn</h3>
+    <a href="beginner.html">Beginner Guide</a>
+    <a href="https://wiki.acreetionos.org/">Wiki</a>
+    <a href="features.html">Features</a>
+    <a href="compare.html">Compare Distros</a>
+    <a href="status.html">Status</a>
+    <h3>Community &amp; About</h3>
+    <a href="community.html">Our Community</a>
+    <a href="https://discord.gg/VHqQkJASw7">Discord</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+      <div class="wrap">
+        <main id="main-content">
+        <div class="app-hero">
+          <img class="app-icon-lg" src="/apps/icons/org.acreetionos.launcher.png" alt="Acreetion Launcher icon" width="160" height="160">
+          <div class="app-hero-text">
+            <p class="app-kicker">AcreetionOS App</p>
+            <h1>Acreetion Launcher</h1>
+            <p class="app-summary">The AcreetionOS home screen launcher</p>
+            <div class="app-chips"><span class="chip">Theming</span></div>
+            <div class="app-actions"><a class="btn" href="https://fdroid.acreetionos.org/repo/org.acreetionos.launcher_1.26-generic_28_6cc207d.apk">Download APK (205.3 MB)</a><a class="btn btn-ghost" href="/apps/">All apps</a></div>
+            <p class="meta">Package <code>org.acreetionos.launcher</code></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>About Acreetion Launcher</h2>
+          <p>Acreetion Launcher is the AcreetionOS home screen -- the app Android hands your Home button to. It replaces Pixel Launcher and the Google search bar, and it is built from the LineageOS Trebuchet launcher (Launcher3, Apache-2.0) with the hard LineageOS dependencies removed, so it runs on ordinary Android 12 and up phones.</p>
+<p>How it works: your home screen layout, folders and widgets are kept in the launcher&#x27;s own database on the phone. There is no account and nothing to sign into.</p>
+<p>At A Glance, without Google: the row at the top of the first home screen shows the live date, your next calendar event and your next alarm, all read from the phone itself -- the system clock, the on-device calendar and the alarm service. It refreshes when the time ticks or your calendar changes. There is no weather, deliberately: there is no on-device weather source that does not come from Google, and a weather web service would have to send your location off the phone.</p>
+<p>App predictions that stay on the phone: with your permission (Usage Access), the drawer reads the system&#x27;s own app-usage events from the last 7 days and scores each app by how often you open it, the time of day you tend to open it, and how recently -- all computed on the phone, with no storage of its own. Turn &quot;App predictions&quot; off in Settings and the row disappears and usage is never queried.</p>
+<p>The feed, built into the launcher (new in 1.5): the screen left of home -- the minus-one slot, where Google Discover sits on a Pixel -- is the launcher&#x27;s own feed panel, rendered by the launcher itself as part of the home screen. Swipe right from your first home screen and it opens. New in 1.7: its default source is Acreetion News -- our own news aggregator at news.nataliespiva.us, a public AcreetionOS project service (like this F-Droid repo, not a personal server) that collects stories server-side from public RSS feeds -- BBC World, NPR, The Guardian, Ars Technica, Hacker News, The Verge, Al Jazeera, ScienceDaily, NASA and DW -- so the panel shows real stories on the first swipe with no setup, and for stories the launcher talks to news.nataliespiva.us and nowhere else. The earlier sources remain available in Feed settings: your unread articles from Miniflux -- an open source feed reader (Apache-2.0) that you run yourself -- or, in Direct RSS mode, headlines fetched straight from feed addresses you list; switching to one of those changes where the launcher sends requests (your Miniflux address, with a revocable API key you create there, never your password, or the feed sites themselves). Either way it saves the last batch of stories on the phone so the panel works offline. The feed is off by default and fetches nothing until you turn it on -- but the slot is always there: while the feed is off, swiping to it shows a card that says so and offers a Turn on the feed button, and the feed settings sit at the top level of the launcher Settings under &quot;Feed&quot;, not buried in a submenu. (In 1.4 the panel shipped switched off with its settings inside a screen the Settings app deletes on phones without Google&#x27;s suggestions package, so on a de-Googled phone there was no visible feed at all; 1.5 is the fix, tracked as issue #8 on the launcher repo.)</p>
+<p>Search that works without Google (new in 1.6): the app drawer search bar searches the apps installed on your phone, on the phone -- typing never leaves the device. If you want web search too, Settings -&gt; Search -&gt; &quot;Web search provider&quot; takes an address you type yourself, with {query} where the search words go -- for example the search page of an Acreetionious instance you run. Nothing is pre-filled and there is no built-in provider and no Google default. While a provider is set, drawer search results end with a &quot;Search the web for ...&quot; row; tapping that row, and only tapping it, opens the address in your browser with {query} replaced by what you typed. Leave the setting empty and search stays entirely on-device. The same release cleans the out-of-box home layout: the generic default workspaces no longer ship the &quot;Google&quot; folder of Google app shortcuts or the Play Store shortcut (on a phone with no Google apps both were dead controls), and on 6x5-grid devices the default layout no longer includes Google&#x27;s search widget either. Fresh installs get the clean layout; existing home screens are not rearranged. Tracked as issue #9 on the launcher repo.</p>
+<p>AI setup, opt-in only (new in 1.8): Settings -&gt; &quot;AI features&quot; holds a master switch that is OFF by default. While it is off, the launcher makes no AI network calls at all. If you turn it on, add your own OpenRouter API key (stored only in this app&#x27;s private storage on the phone, sent only to OpenRouter), and open &quot;Describe your setup&quot;, you can describe your setup in plain words; the description is sent to OpenRouter, which routes it to a free model (model id openrouter/free) run by a third-party provider. The model answers with a setup plan; the launcher checks that plan against a fixed allowlist of things it may change (wallpaper colour, themed icons, grid, predictions, At A Glance, icon labels, workspace lock and similar), applies only those, atomically -- a plan that fails the checks changes nothing -- and shows you a receipt with one-tap Undo that restores the prior values. There is no other AI provider, no developer account and no developer key: nothing works until you supply your own key, and the feature&#x27;s settings sit at the top level of the launcher Settings under &quot;AI features&quot;. Tracked as issue #6 on the launcher repo. This release is also much smaller: the dex files are now deflated in the release packaging (8,576,594 bytes, down from 17,124,890 in 1.7).</p>
+<p>Acreetion Shade, built into the launcher (new in 1.9): swiping down on the home screen no longer opens the system shade. The launcher catches the swipe itself -- down starting on the left side opens a notifications panel, down starting on the right side opens a Quick Settings panel: a Samsung-style split shade with the Pixel / Material You look. A launcher setting (&quot;Acreetion Shade&quot;, on by default) turns it off and restores the stock behaviour exactly, and the split point is adjustable (50/50 by default, or Quick Settings on the right third only). The notifications panel shows your real notifications through the launcher&#x27;s own notification listener service. On first run it shows an honest empty state with a button to grant Notification Access, because the launcher cannot read any notifications until you grant that access in system Settings. Notification cards open their app on tap, can be dismissed one by one, and a Clear all pill dismisses them all. Honest limit: the shade covers pulls that start on the home screen -- a pull that begins on the status bar itself still belongs to the system shade, which no launcher can intercept. The Quick Settings panel only contains controls an ordinary app can really operate: flashlight is a real torch toggle with live state; brightness and auto-rotate really write system settings, and only after you grant the modify-system-settings permission (otherwise the tile opens the grant page); media volume is real; and the Wi-Fi, Bluetooth, Airplane mode and Do Not Disturb tiles read real state where the system allows it and open the matching system settings panel. No tile fakes a state it cannot read or set. Honest status: this build was built on 2026-12-16 and statically verified (package name, version, signer and manifest all checked). An emulator supporting test was launched, but its result could not be read back -- the remote route to the build PC dropped mid-test -- so the emulator result is unconfirmed, and this release has not yet been tested on a physical device; Pixel 10 acceptance is still pending.</p>
+<p>Acreetion Shade v2 (new in 1.10): the headline is a fix -- in 1.9 the shade often did not open at all. Its trigger waited for a pull of three times the touch-slop distance, but the launcher&#x27;s own long-press path cancels the gesture at twice that distance, so most pulls were cancelled before the shade could engage (in emulator testing it opened about one time in six). 1.10 triggers at one times the touch-slop distance and the cancel no longer kills a downward pull; in emulator testing every open after the first one following a reboot worked. The shade itself is reworked: the panel now follows your finger as you pull and settles on a spring, and reverses mid-gesture if you do; notifications group by app into stacks with count badges and inline expansion, with inline actions and inline reply where a notification offers them, swipe-to-dismiss, and Now / Earlier sections; Quick Settings is reorganised as a control centre -- connectivity grouped in one card, an Edit mode to reorder or hide tiles (saved in the launcher&#x27;s settings), and brightness and volume sliders that expand in place on long-press; a live strip at the top shows your real media session (title, artwork and transport controls) while something is playing, or the charging state and the date when nothing is. The panel surface is a translucent Material You colour, not a true backdrop blur: blurring what is behind the panel is not available to an overlay that lives inside the launcher&#x27;s own window, and no blur is claimed. Honest status: built on 2026-12-17 and statically verified (package name, version, signer, manifest and permissions all checked). Emulator (API 35) supporting tests exercised both panels, the live strip against a real media session, and the gesture fix; the emulator renders in software, so no smoothness claim is made from its frame numbers, and the first shade open after a reboot missed once in testing. This release has not yet been tested on a physical device; Pixel 10 acceptance is still pending.</p>
+<p>Acreetion Shade v3 and modernised settings (new in 1.11): the shade is now full-bleed -- one uniform Material You surface running from the top edge of the screen to the bottom in both panels, instead of the floating panel of 1.9 and 1.10; only the content changes when you switch between Notifications and Quick Settings. The notification list now resets to the top on every open (in 1.10, after the list had been scrolled, the first card could sit clipped under the header). The live strip&#x27;s battery readout was reworked: it now reads the fuel-gauge capacity property directly instead of the sticky battery broadcast, which in 1.10 showed a wrong 6% on the developer&#x27;s Pixel 10; the new source is correct by construction, but the displayed value itself has not yet been verified on a physical device. Home settings are restyled in the Lawnchair manner -- preferences grouped in rounded cards, a leading icon on every row, grouped section headers -- with no existing preference&#x27;s key, storage or behaviour changed. The Acreetion Shade settings gain an options subscreen with new settings, each wired to real behaviour: Default panel (split by side, always Notifications, or always Quick Settings), Haptic feedback on open and close, Live strip on/off, Follow my finger on/off (off means the shade opens instantly at its end state instead of tracking the pull), a Surface opacity slider for the panel, and an Edit Quick Settings tiles shortcut that opens the shade straight into tile edit mode. Version 1.11 adds no permissions -- its permission list is identical to 1.10&#x27;s. Honest status: built on 2026-12-17 and statically verified (package name, version, signer, manifest and permissions all checked). Emulator (API 35) supporting tests exercised the modernised settings screens, the Edit tiles shortcut opening the full-bleed shade in edit mode, and the live strip&#x27;s status mode; the workspace swipe gesture did not trigger on the cold-boot test emulator for 1.10 either -- an environment limit, and the gesture code is essentially unchanged -- so the gesture and the feel of the new settings are not emulator-proven here. This release has not yet been tested on a physical device; Pixel 10 acceptance is still pending.</p>
+<p>Acreetion Launcher 1.22 (this release; everything since 1.11 in one jump): the wallpaper chooser is now Iris Gallery (Apache-2.0, by Mohamad Oday) merged in as its own code -- its real gallery screens, albums and photo grid, running as the chooser, with the built-in AcreetionOS artwork alongside and the launcher&#x27;s own preview, editor and Home/Lock/Both apply flow behind a pick. Settings are reorganised in the Lawnchair shape -- a flat list of categories (General, Home screen, App drawer, Search bar, Gestures, AI panel, About) with plain sub-screens -- and the settings overflow menu gains a working backup and restore (all launcher preferences to a file you choose, restored only after a confirmation). Web search in the drawer is no longer a bare address field: it offers the major providers (Google, Bing, DuckDuckGo, Brave, Startpage, Ecosia, Qwant, Mojeek), SearXNG public instances or your own SearXNG instance, a custom address as before -- or an AI-answer provider that sends your query to an OpenAI-compatible endpoint you configure with your own key and shows the answer in place. The AI panel (off by default, in the shade) gains guided get-a-key workflows for its optional AirNow and NASA widgets: the service&#x27;s own signup form in-app, a paste step, and a live test call -- a key is saved only after the service accepts it. The first-run setup&#x27;s seven steps now all render their real content (in 1.13 the flow opened as an empty shell on the developer&#x27;s phone; the step bodies have been rebuilt and verified step by step). The image editor&#x27;s bottom bar is rebuilt as Material 3. Shade fixes: the battery readout now uses the same level the system itself displays, refreshed on every open (the fuel-gauge property it read since 1.11 could disagree with the system value -- it showed 40% at a real 83% on the developer&#x27;s Pixel 10); Quick Settings edit-mode moves now step to the next visible tile (a move next to a hidden tile previously appeared to do nothing); and the shade header pills are sized so none renders clipped. Honest status: this build was developed against the developer&#x27;s Pixel 10 -- every feature above was exercised on that device during development and the fixes in this release came from its on-device reports; it has not been emulator-tested, by the developer&#x27;s standing choice.</p>
+<p>Acreetion Launcher 1.26 (this release; everything since 1.22 in one jump): long-pressing an app icon now offers Uninstall (Android&#x27;s own confirmation dialog does the uninstalling; the entry is hidden for system apps and for the launcher itself), in both the home screen and the drawer. The drawer&#x27;s usage-based prediction row is gone entirely -- removed in 1.24 along with its Settings switch, its Usage Access prompt and the PACKAGE_USAGE_STATS permission, which existed only for it; the generic build never had an Overview/Recents screen or search-history suggestions, and still does not. The clock is now a real home-screen widget (new in 1.25): big time and full date kept current by the system, your next alarm with a countdown, your next calendar event, weather from the AI panel&#x27;s own provider when the panel is set up, and the phone battery level, in compact 2x1 and full 4x2 sizes with separate tap zones for Clock, Calendar and Alarms; it does not poll. New in 1.26: a swipe left in the app drawer opens a social panel in the Ferdium style -- the web versions of your social services in a rail, rendered with the launcher&#x27;s bundled GeckoView (never the Android system WebView). Services are auto-detected from the social apps installed on the phone (a fixed catalog of 18 known packages, looked up by package name only), at most three web sessions stay live and the rest hibernate with their sign-ins kept, and badges come only from what a live web page itself shows -- there are no native-app badges. Signal has no web version, so its entry opens the app instead, and it is labelled that way. If OpenRouter answers the AI panel with its regional-routing 403, the panel and AI search now show the fix that actually works -- use the global <a href="https://openrouter.ai/api/v1" target="_blank" rel="noopener">https://openrouter.ai/api/v1</a> endpoint, not the us./eu. regional ones -- with the provider&#x27;s own message kept underneath. AI answers render basic markdown (bold, italic, code, headings, lists). The AI panel&#x27;s AirNow widget moved to AirNow&#x27;s current endpoint (the old one was retired by AirNow on 2026-09-30 and answers HTTP 410 to everyone), the NASA widget got longer timeouts, one retry and a cached fallback, the &quot;Get a free key&quot; links now clear themselves once a key is saved, and sunrise/sunset day length is shown as hours and minutes instead of raw seconds. Versions 1.24, 1.25 and 1.26 add no permissions at all; 1.24 removes PACKAGE_USAGE_STATS, so this release carries one permission fewer than 1.22. Honest status: built on 2026-12-22 and verified from the source and the built artifact (signer, manifest, permissions and feature code all checked); it has not yet been tested on a physical device, and Pixel 10 acceptance is still pending.</p>
+<p>Permissions, honestly: versions up to 1.3.1 had no INTERNET permission at all. Version 1.4 added INTERNET (plus ACCESS_NETWORK_STATE) for the feed only -- a feed cannot work without fetching -- and 1.5, 1.6, 1.7 and 1.8 keep exactly those two permissions, nothing more. Version 1.8 adds no permission: the Acreetion News fetch and the opt-in AI setup both use the same INTERNET permission the feed already had. Version 1.9 adds four permissions, all for the shade: WRITE_SETTINGS (the system &quot;modify system settings&quot; grant, so the brightness and auto-rotate tiles can really write, and only after you grant it), ACCESS_WIFI_STATE (so the Wi-Fi tile can show its real state), ACCESS_NOTIFICATION_POLICY (for the Do Not Disturb tile) and FLASHLIGHT (for the torch tile). Version 1.10 adds no permissions at all -- its permission list is identical to 1.9&#x27;s. Version 1.11 adds no permissions either -- its permission list is identical to 1.10&#x27;s. Version 1.22 adds six, each for a named feature: ACCESS_COARSE_LOCATION (the AI panel&#x27;s weather widgets, requested only if you choose the device-location mode; a typed location needs no permission), READ_MEDIA_IMAGES (the gallery wallpaper chooser, asked for only when you first open it; without it the chooser falls back to the built-in art and the system photo picker), and four that Iris Gallery&#x27;s own manifest declares for its gallery and came in with the merge -- READ_MEDIA_VIDEO (its library handles video as well as images), READ_MEDIA_VISUAL_USER_SELECTED (Android 14 selected-photos access, a first-class state in its UI), ACCESS_MEDIA_LOCATION (photo location metadata it can display) and SET_WALLPAPER. Six other permissions Iris declares were deliberately not carried over, including MANAGE_EXTERNAL_STORAGE and POST_NOTIFICATIONS. Reading your notifications is not a permission at all: it uses the Notification Access you grant the launcher&#x27;s listener service separately in system Settings. The shade makes no network requests. The web search in 1.6 adds no permission and makes no requests itself: it opens your browser, and only when you tap its row. Everything else in the app still works entirely on-device, there are no Google services, no analytics and no ads, and with the feed off and AI off the launcher makes no network requests. This build also carries the 1.3.1 crash hotfixes: the At A Glance crash loop on first run without calendar permission, and a crash when opening Settings, are both fixed. Honest status: tested on an API 35 emulator on 2026-12-07 -- wiped fresh install, the first-run AI prompt skipped via its own button, launcher Settings opening with the Feed, Search and AI features sections at the top level, the AI master switch off by default, a key entered through the real Settings dialog and the master switch and key both still set after an app restart, a describe request against the real OpenRouter endpoint with a test key answered &quot;OpenRouter answered HTTP 401. Nothing was changed.&quot; on screen, the feed panel showing its off card, turning on, and loading real Acreetion News stories, the drawer search finding an app and a nonsense query ending at an honest &quot;No apps found&quot;, and no fatal exceptions in logcat across the whole run. Emulator testing caught one real crash in this release&#x27;s first build -- tapping &quot;Describe your setup now&quot; in Settings killed the launcher (an action-only intent that does not resolve to the non-exported setup activity on API 35) -- and the build published here is the fixed build that passed the full run. What was NOT proven on the emulator: a successful describe -&gt; apply round trip and its Undo. The emulator&#x27;s trust store could not take the test CA (mount requires superuser there), so the mock-endpoint round trip could not be completed on-device; the validate -&gt; apply -&gt; Undo pipeline itself is proven by the app&#x27;s own JVM test suite (26 of 26, including a mock-OpenRouter end-to-end apply, an Undo restore, and garbage model output rejected with nothing changed) run against this exact code, and the on-device runs above prove the gating, the live network path and the error honesty around it. It has not yet been tested on a physical device.</p>
+<p>Your accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else&#x27;s server, and nothing routes through the developer&#x27;s accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android&#x27;s app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.</p>
+        </div>
+
+        <div class="app-two-col">
+          <div class="card">
+            <h2>App details</h2>
+            <dl class="kv"><dt>Package</dt><dd><code>org.acreetionos.launcher</code></dd><dt>Version</dt><dd>1.26-generic (28)</dd><dt>Updated</dt><dd>2026-12-22</dd><dt>Size</dt><dd>205.3 MB</dd><dt>License</dt><dd>Apache-2.0</dd></dl>
+          </div>
+          <div class="card">
+            <h2>Install and updates</h2>
+            <p>Direct downloads come from the AcreetionOS F-Droid repository <a href="https://fdroid.acreetionos.org/repo/">https://fdroid.acreetionos.org/repo/</a>. Add that repo in F-Droid or Acreetion Store for updates.</p>
+            <p>All apps work with your own accounts and your own servers. Nothing is preconfigured with someone else's accounts, and none of the apps require Google Play services.</p>
+            <p><a href="/apps/">Browse all AcreetionOS apps</a> &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/app-terms.html">App Terms</a></p>
+          </div>
+        </div>
+
+        <div class="card"><h2>Permissions requested</h2><ul class="perm-list"><li><code>CALL_PHONE</code></li><li><code>INTERNET</code></li><li><code>SET_WALLPAPER</code></li><li><code>SET_WALLPAPER_HINTS</code></li><li><code>READ_EXTERNAL_STORAGE</code></li><li><code>READ_MEDIA_IMAGES</code></li><li><code>READ_MEDIA_VIDEO</code></li><li><code>READ_MEDIA_VISUAL_USER_SELECTED</code></li><li><code>ACCESS_MEDIA_LOCATION</code></li><li><code>SET_WALLPAPER</code></li><li><code>RECEIVE_BOOT_COMPLETED</code></li><li><code>REQUEST_DELETE_PACKAGES</code></li><li><code>QUERY_ALL_PACKAGES</code></li><li><code>VIBRATE</code></li><li><code>POST_NOTIFICATIONS</code></li><li><code>USE_BIOMETRIC</code></li><li><code>READ_CALENDAR</code></li><li><code>INTERNET</code></li><li><code>ACCESS_NETWORK_STATE</code></li><li><code>WRITE_SETTINGS</code></li><li><code>ACCESS_WIFI_STATE</code></li><li><code>ACCESS_NOTIFICATION_POLICY</code></li><li><code>FLASHLIGHT</code></li><li><code>ACCESS_COARSE_LOCATION</code></li><li><code>org.acreetionos.launcher.permission.READ_SETTINGS</code></li><li><code>org.acreetionos.launcher.permission.WRITE_SETTINGS</code></li><li><code>org.acreetionos.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></li></ul></div>
+        </main>
+      </div>
+      <script src="scale-page.js?v=20260824" defer></script>
+      
+    </div>
+  </div>
+  <script src="footer.js?v=20260825" defer></script>
+  <script src="vendor/instantpage.min.js?v=20260825" type="module" defer></script>
+  <script src="tor-badge.js?v=20260825" defer></script>
+<!-- "Why the redesign?" bubble -->
+<button id="why-bubble" aria-haspopup="dialog" aria-expanded="false" aria-controls="why-popover" aria-label="Why the new navigation?" title="Why the new navigation?">?</button>
+<div id="why-popover" role="dialog" aria-labelledby="why-title" hidden>
+  <button id="why-close" aria-label="Close">&times;</button>
+  <h2 id="why-title">Why the new navigation?</h2>
+  <p>This redesign has been a long time coming.</p>
+  <p>As AcreetionOS grew, the menu bar grew with it -- every new page added another link, until the bar was too long. The old sidebar menu that was meant to catch the overflow kept breaking at different screen sizes and zoom levels, sliding over the page's own links and making some of them unclickable.</p>
+  <p>The new design condenses everything. Links are grouped and tucked down into dropdowns where they belong, so the pages are cleaner and the content sits pushed down properly in its own space, instead of fighting the menu for room.</p>
+  <p>It is dynamic, too. When a new AcreetionOS project appears on <a href="https://github.com/AcreetionOS-Code">GitHub</a>, the site finds it and adds its page automatically -- generated in real time from the project list, not piled up as static pages, so the site does not bloat as the project grows.</p>
+  <p>Background: <a href="https://github.com/AcreetionOS-Code/acreetionos-code.github.io/issues/709">GitHub issue #709</a></p>
+</div>
+<script src="pill-nav.js?v=20261130" defer></script>
+<!-- acreetion-ai-assistant -->
+<script src="ai-loader.js?v=20261130d" defer></script>
+</body>
+</html>
