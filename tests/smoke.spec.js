@@ -31,10 +31,16 @@ const PAGES = [
 // Every page loads consent-init.js, whose opt-in prompt is fixed to the
 // bottom of the viewport (z-index 9999) and sits on top of the wiki modal
 // controls these tests click (#784). Consent is not what the smoke suite is
-// testing: pre-seed an opt-in choice so no prompt renders, and stub GTM so
-// the grant path makes no request off the runner.
+// testing: pre-seed an opt-in choice so no prompt renders, and stub GTM and
+// Clarity so the grant path makes no request off the runner (#810: the
+// granted path now loads the Clarity tag next to GTM).
 test.beforeEach(async ({ page }) => {
   await page.route('https://www.googletagmanager.com/**', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/javascript',
+    body: '',
+  }));
+  await page.route('https://www.clarity.ms/**', (route) => route.fulfill({
     status: 200,
     contentType: 'application/javascript',
     body: '',

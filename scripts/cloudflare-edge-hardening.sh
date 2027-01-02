@@ -13,7 +13,14 @@
 #      change is served immediately instead of 30 days stale.
 #   3. Single Redirects -> the retired-page and canonical-host redirects
 #      declared in the repo's `_redirects` (see the second WHY note below).
-#   4. Purge everything once at the end so new rules apply cleanly.
+#   4. WAF Custom Rule -> block the repo-internal paths GitHub Pages serves
+#      as if they were site content (#810): scripts/, tests/, docs/,
+#      .beads/, .agents/, .claude/, .codex/, .cursor/, .github/, frontend/
+#      and root files like wrangler.toml, index.js/storage.js (worker
+#      source), package.json, AGENTS.md, CLAUDE.md, _headers, _redirects,
+#      dotfiles. They stay in the public repo for contributors; the website
+#      answers 403.
+#   5. Purge everything once at the end so new rules apply cleanly.
 #
 # WHY THIS EXISTS: GitHub Pages ignores the repo's `_headers` file, so these
 # must be applied at the Cloudflare edge (zone db323c9c253366cf392af8d90d2b7f69).
@@ -70,7 +77,7 @@ if not d.get("success"):
 print(json.dumps(d.get("result"), indent=None)[:300])
 '; }
 
-echo "== 1/4 Security response headers (Transform Rules) =="
+echo "== 1/5 Security response headers (Transform Rules) =="
 # Permissions-Policy only carries camera/microphone/geolocation now.
 # browsing-topics and interest-cohort were dropped: Chrome parses them as
 # unrecognized features and logs a console error for each (ref #735).
@@ -91,7 +98,7 @@ EOF
 api PUT "/zones/$ZONE_ID/rulesets/phases/http_response_headers_transform/entrypoint" "$BODY" | check
 echo "   headers rule installed."
 
-echo "== 2/4 Cache rules for static assets =="
+echo "== 2/5 Cache rules for static assets =="
 # NOTE: built in Python — bash->heredoc->JSON escaping of regexes broke here
 # (error 400 "invalid character '\\\\'"); json.dumps handles it correctly.
 ZONE_ID="$ZONE_ID" TAG="$TAG" python3 - <<'PYEOF'
@@ -177,7 +184,7 @@ put(path_, body)
 print("   cache rules installed.")
 PYEOF
 
-echo "== 3/4 Single Redirects (the rules GitHub Pages ignores in _redirects) =="
+echo "== 3/5 Single Redirects (the rules GitHub Pages ignores in _redirects) =="
 ZONE_ID="$ZONE_ID" TAG="$TAG" python3 - <<'PYEOF'
 import json, os, urllib.request
 API = "https://api.cloudflare.com/client/v4"
@@ -279,7 +286,99 @@ put(path_, {"rules": managed + preserved})
 print(f"   {len(managed)} redirect rule(s) installed.")
 PYEOF
 
-echo "== 4/4 Purge cache =="
+echo "== 4/5 Block internal repo paths (WAF Custom Rule) =="
+# WHY: the site is published from the repo root on GitHub Pages, which
+# serves every file in the repo. scripts/, tests/, docs/, .beads/, the
+# worker source (index.js, storage.js), wrangler.toml, package.json,
+# AGENTS.md, CLAUDE.md and friends all answered 200 to anyone who asked --
+# and GitHub Pages ignores _headers/_redirects, so the repo cannot stop it
+# itself (#810). The edge is the one place that can. These paths are repo
+# material, not site content: GitHub keeps them for contributors; visitors
+# and crawlers get a 403. Intent is mirrored in _redirects for readers.
+ZONE_ID="$ZONE_ID" TAG="$TAG" python3 - <<'PYEOF'
+import json, os, urllib.request
+API = "https://api.cloudflare.com/client/v4"
+ZONE = os.environ["ZONE_ID"]
+TAG = os.environ["TAG"]
+
+def auth_headers():
+    tok = os.environ.get("CF_API_TOKEN")
+    if tok:
+        return {"Authorization": "Bearer " + tok}
+    key, mail = os.environ.get("CF_API_KEY"), os.environ.get("CF_EMAIL")
+    if key and mail:
+        return {"X-Auth-Email": mail, "X-Auth-Key": key}
+    raise SystemExit("ERROR: set CF_API_TOKEN, or CF_EMAIL + CF_API_KEY")
+
+AUTH = dict(auth_headers(), **{"Content-Type": "application/json"})
+
+def put(path, body):
+    data = json.dumps(body).encode()
+    req = urllib.request.Request(API + path, data=data, method="PUT", headers=AUTH)
+    try:
+        d = json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        print("API ERROR:", e.read().decode()[:300]); raise SystemExit(1)
+    if not d.get("success"):
+        print("API ERROR:", d.get("errors")); raise SystemExit(1)
+
+def existing_rules(path):
+    # GET on a phase entrypoint that was never created answers 404 -- that is
+    # "no rules yet", not an error.
+    req = urllib.request.Request(API + path, headers=AUTH)
+    try:
+        d = json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return []
+        print("API ERROR:", e.read().decode()[:300]); raise SystemExit(1)
+    return (d.get("result") or {}).get("rules") or []
+
+# Two shapes: whole directories (repo-internal trees), and the root-level
+# files (exact paths, case-insensitive). Deliberately NOT blocked:
+# llms.txt / llms-full.txt / agent-readiness.md / auth.md / .well-known/*
+# (intentional agent-facing files), docs.html (a real page), LICENSE,
+# README.md, MAINTAINERS, robots/sitemaps/feeds, verification files.
+INTERNAL_DIRS = [
+    "/scripts/", "/tests/", "/docs/", "/frontend/",
+    "/.beads/", "/.agents/", "/.claude/", "/.codex/", "/.cursor/", "/.github/",
+]
+INTERNAL_FILES = [
+    "/agents.md", "/claude.md", "/wrangler.toml", "/wrangler.jsonc",
+    "/index.js", "/storage.js", "/package.json", "/package-lock.json",
+    "/playwright.config.js", "/_headers", "/_redirects", "/.env.example",
+    "/.wranglerignore", "/.assetsignore", "/.gitignore", "/.nojekyll",
+]
+
+parts = ['starts_with(http.request.uri.path, "%s")' % d for d in INTERNAL_DIRS]
+parts.append("lower(http.request.uri.path) in {%s}"
+             % " ".join('"%s"' % f for f in INTERNAL_FILES))
+EXPR = "(" + " or ".join(parts) + ")"
+
+RULE = {
+    "description": f"{TAG} block internal repo paths",
+    "enabled": True,
+    "expression": EXPR,
+    "action": "block",
+}
+
+# MERGE, never blind-PUT: keep hand-made custom rules verbatim (any rule
+# whose description lacks our TAG) and only replace the ones this script owns.
+path_ = "/zones/%s/rulesets/phases/http_request_firewall_custom/entrypoint" % ZONE
+existing = existing_rules(path_)
+DROP = {"id", "ref", "version", "last_updated"}
+preserved = [
+    {k: v for k, v in r.items() if k not in DROP}
+    for r in existing if TAG not in (r.get("description") or "")
+]
+print("   preserving %d hand-made rule(s): %s"
+      % (len(preserved), ", ".join((r.get("description") or "?") for r in preserved)))
+
+put(path_, {"rules": [RULE] + preserved})
+print("   1 WAF Custom Rule installed: internal repo paths -> 403.")
+PYEOF
+
+echo "== 5/5 Purge cache =="
 api POST "/zones/$ZONE_ID/purge_cache" '{"purge_everything":true}' | check >/dev/null
 echo "DONE. Verify with:"
 echo "  curl -sI https://acreetionos.org/ | grep -iE 'strict-transport|content-security|cross-origin-opener'"
