@@ -2,6 +2,7 @@ package org.acreetionos.apps.youtube;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.PictureInPictureParams;
 import android.content.ContentResolver;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -22,6 +23,7 @@ import android.provider.Settings;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
+import android.util.Rational;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -97,6 +99,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback,
     private TextView mBtnOpen;
     private TextView mBtnUrl;
     private TextView mMoreBtn;
+    private TextView mPipBtn;
+    private boolean mInPip = false;
     private TextView mHud;
     private boolean mYouTubeMode = false;
     private SeekBar mSeekBar;
@@ -212,15 +216,27 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback,
     @Override
     protected void onResume() {
         super.onResume();
-        hideSystemBars();
+        if (!isInPictureInPictureMode()) {
+            hideSystemBars();
+        }
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        savePositionNow();
+    }
+
+    private void savePositionNow() {
         if (!mVideoId.isEmpty() && mDuration > 0 && mPosition > 0) {
             Store.setPosition(this, mVideoId, mPosition, mDuration);
         }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        savePositionNow();
         if (mInitialized && mFileLoaded && !mPaused) {
             try {
                 MPVLib.INSTANCE.setPropertyBoolean("pause", true);
@@ -230,9 +246,56 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback,
     }
 
     @Override
+    public void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (mFileLoaded && !mPaused && !mEof && !isInPictureInPictureMode()) {
+            enterPip();
+        }
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean inPip, Configuration newConfig) {
+        super.onPictureInPictureModeChanged(inPip, newConfig);
+        mInPip = inPip;
+        if (inPip) {
+            mUi.removeCallbacks(mHideControls);
+            mUi.removeCallbacks(mHudHide);
+            if (mControls != null) mControls.setVisibility(View.GONE);
+            if (mHud != null) mHud.setVisibility(View.GONE);
+            if (mWelcome != null) mWelcome.setVisibility(View.GONE);
+        } else {
+            mInPip = false;
+            if (mFileLoaded && mControls != null) {
+                mControls.setVisibility(View.VISIBLE);
+                mControls.setAlpha(1f);
+                showControls(true);
+            }
+            hideSystemBars();
+        }
+    }
+
+    private void enterPip() {
+        if (mInPip || isInPictureInPictureMode()) return;
+        if (!mFileLoaded) {
+            showHud("Start a video first", 1600);
+            return;
+        }
+        try {
+            PictureInPictureParams params = new PictureInPictureParams.Builder()
+                    .setAspectRatio(new Rational(16, 9))
+                    .build();
+            setPictureInPictureParams(params);
+            enterPictureInPictureMode(params);
+        } catch (Throwable t) {
+            showHud("Picture-in-picture is unavailable here", 1800);
+            Log.w(TAG, "PiP failed", t);
+        }
+    }
+
+    @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) hideSystemBars();
+        if (hasFocus && !isInPictureInPictureMode()) hideSystemBars();
     }
 
     @Override
@@ -505,6 +568,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback,
         list.add("Aspect ratio & zoom");
         list.add("Playback speed (" + speedText(mPlaybackSpeed) + ")");
         list.add("Rotate screen");
+        list.add("Picture-in-picture");
         list.add("Sleep timer");
         if (!mYouTubeMode) {
             list.add("Open file");
@@ -524,6 +588,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback,
                             showSpeedDialog();
                         } else if (choice.startsWith("Rotate")) {
                             toggleOrientation();
+                        } else if (choice.startsWith("Picture-in-picture")) {
+                            enterPip();
                         } else if (choice.startsWith("Sleep")) {
                             showSleepDialog();
                         } else if (choice.startsWith("Open file")) {
@@ -785,6 +851,17 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback,
         mTitle.setPadding(dp(10), 0, dp(10), 0);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, dp(46), 1f);
         topBar.addView(mTitle, tlp);
+
+        mPipBtn = textButton("PiP", false);
+        mPipBtn.setTextSize(12);
+        mPipBtn.setContentDescription("Picture in picture");
+        mPipBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                enterPip();
+            }
+        });
+        topBar.addView(mPipBtn, new LinearLayout.LayoutParams(dp(48), dp(46)));
 
         mMoreBtn = textButton("⋮", false);
         mMoreBtn.setTextSize(24);

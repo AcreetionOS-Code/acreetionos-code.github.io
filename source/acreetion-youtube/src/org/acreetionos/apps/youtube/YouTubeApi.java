@@ -91,6 +91,50 @@ public class YouTubeApi {
         public String id = "";
         public String name = "";
         public String thumbUrl = "";
+        public String publishedAt = "";
+    }
+
+    public static class ChannelInfo {
+        public String id = "";
+        public String name = "";
+        public String description = "";
+        public String thumbUrl = "";
+        public String customUrl = "";
+        public long subscribers = -1;
+        public long videos = -1;
+    }
+
+    /** Channel header details (avatar, description, subscriber/video counts) via channels.list. */
+    public static ChannelInfo channelInfo(Context ctx, String channelId) throws IOException {
+        ChannelInfo info = new ChannelInfo();
+        if (channelId == null || channelId.isEmpty()) return info;
+        String auth = authParam(ctx);
+        String url = BASE + "channels?part=snippet,statistics&id=" + enc(channelId) + auth;
+        JSONObject root = parseJson(get(url));
+        JSONArray items = root.optJSONArray("items");
+        if (items == null || items.length() == 0) return info;
+        JSONObject ch = items.optJSONObject(0);
+        if (ch == null) return info;
+        info.id = ch.optString("id", channelId);
+        JSONObject sn = ch.optJSONObject("snippet");
+        if (sn != null) {
+            info.name = sn.optString("title", "");
+            info.description = sn.optString("description", "");
+            info.customUrl = sn.optString("customUrl", "");
+            JSONObject th = sn.optJSONObject("thumbnails");
+            if (th != null) {
+                JSONObject d = th.optJSONObject("medium");
+                if (d == null) d = th.optJSONObject("high");
+                if (d == null) d = th.optJSONObject("default");
+                if (d != null) info.thumbUrl = d.optString("url", "");
+            }
+        }
+        JSONObject st = ch.optJSONObject("statistics");
+        if (st != null) {
+            if (st.has("subscriberCount")) info.subscribers = st.optLong("subscriberCount", -1);
+            if (st.has("videoCount")) info.videos = st.optLong("videoCount", -1);
+        }
+        return info;
     }
 
     /** Returns "&key=..." when an API key is set, otherwise "&access_token=..." from OAuth. */
@@ -130,6 +174,7 @@ public class YouTubeApi {
                     Channel ch = new Channel();
                     ch.id = cid;
                     ch.name = sn.optString("title", "");
+                    ch.publishedAt = sn.optString("publishedAt", "");
                     JSONObject th = sn.optJSONObject("thumbnails");
                     if (th != null) {
                         JSONObject d = th.optJSONObject("medium");

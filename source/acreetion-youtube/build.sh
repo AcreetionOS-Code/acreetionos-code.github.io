@@ -51,7 +51,7 @@ PY
 
 apksigner sign --ks "$KS" --ks-pass pass:acreetion --ks-key-alias webapps --key-pass pass:acreetion \
     --min-sdk-version 31 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
-    --out build/AcreetionYouTube-2.0.apk build/unsigned.apk
+    --out build/AcreetionYouTube-2.1.apk build/unsigned.apk
 
-apksigner verify --verbose --print-certs build/AcreetionYouTube-2.0.apk | head -20
-ls -lh build/AcreetionYouTube-2.0.apk
+apksigner verify --verbose --print-certs build/AcreetionYouTube-2.1.apk | head -20
+ls -lh build/AcreetionYouTube-2.1.apk

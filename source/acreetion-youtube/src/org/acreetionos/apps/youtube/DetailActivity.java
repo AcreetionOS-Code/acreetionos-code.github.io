@@ -29,7 +29,7 @@ public class DetailActivity extends Activity {
     private Extractor.StreamResult result;
     private List<Extractor.QualityOption> qualities = new ArrayList<>();
     private int selectedQuality = 0;
-    private TextView titleView, metaView, descView, statusView, playBtn, qualityBtn, subBtn;
+    private TextView titleView, metaView, descView, statusView, playBtn, qualityBtn, subBtn, channelBtn;
     private LinearLayout relatedContainer;
     private ImageView thumb;
     private final ExecutorService pool = Executors.newSingleThreadExecutor();
@@ -149,6 +149,24 @@ public class DetailActivity extends Activity {
         body.addView(subBtn, slp);
         body.addView(Ui.spacer(this, 8));
 
+        channelBtn = Ui.button(this, "View channel", false);
+        channelBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (video.channelId == null || video.channelId.isEmpty()) {
+                    Toast.makeText(DetailActivity.this, "Channel info not ready yet", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Intent i = new Intent(DetailActivity.this, ChannelActivity.class);
+                i.putExtra("channel_id", video.channelId);
+                i.putExtra("channel_name", video.channel);
+                startActivity(i);
+            }
+        });
+        LinearLayout.LayoutParams chlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        body.addView(channelBtn, chlp);
+        body.addView(Ui.spacer(this, 8));
+
         statusView = Ui.text(this, "Loading stream options…", 13f, Ui.MUTED, false);
         body.addView(statusView);
         body.addView(Ui.spacer(this, 12));
@@ -187,6 +205,10 @@ public class DetailActivity extends Activity {
         subBtn.setText(sub ? "Subscribed ✓ (tap to unsubscribe)" : "Subscribe");
         subBtn.setTextColor(sub ? Ui.ACCENT_DARK : Ui.FG);
         subBtn.setBackground(Ui.round(this, sub ? Ui.ACCENT : Ui.CARD2, 10));
+        if (channelBtn != null) {
+            boolean hasCh = video.channelId != null && !video.channelId.isEmpty();
+            channelBtn.setAlpha(hasCh ? 1f : 0.55f);
+        }
     }
 
     private static String cleanDescription(String raw) {

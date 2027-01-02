@@ -1,6 +1,8 @@
 package org.acreetionos.apps.youtube;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -38,7 +40,9 @@ public class MainActivity extends Activity {
     private boolean lastOAuthConnected = false;
     private List<YouTubeApi.Channel> allSubscriptions = new ArrayList<>();
     private int subsShown = 0;
+    private int subSortMode = 0;
     private TextView subsMoreBtn = null;
+    private final String[] SUB_SORTS = {"A–Z", "Z–A", "Newest subscribed", "Oldest subscribed"};
     private final ExecutorService pool = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
 
@@ -370,11 +374,9 @@ public class MainActivity extends Activity {
                                 showMessage("No subscriptions returned from this YouTube account.");
                                 return;
                             }
-                            statusView.setText("Your YouTube subscriptions • " + channels.size()
-                                    + " channels • Official YouTube Data API v3 (read-only)");
                             allSubscriptions = channels;
                             subsShown = 0;
-                            appendSubscriptionChunk();
+                            renderYouTubeSubscriptions();
                         }
                     });
                 } catch (final Exception e) {
@@ -389,6 +391,68 @@ public class MainActivity extends Activity {
                 }
             }
         });
+    }
+
+    /** Sort and render the signed-in user's subscription channels with a sort control. */
+    private void renderYouTubeSubscriptions() {
+        if (allSubscriptions.isEmpty()) {
+            statusView.setText("YouTube subscriptions");
+            showMessage("No subscriptions returned from this YouTube account.");
+            return;
+        }
+        Collections.sort(allSubscriptions, new Comparator<YouTubeApi.Channel>() {
+            @Override public int compare(YouTubeApi.Channel a, YouTubeApi.Channel b) {
+                String na = a.name == null ? "" : a.name;
+                String nb = b.name == null ? "" : b.name;
+                if (subSortMode == 0) return na.compareToIgnoreCase(nb);
+                if (subSortMode == 1) return nb.compareToIgnoreCase(na);
+                String da = a.publishedAt == null ? "" : a.publishedAt;
+                String db = b.publishedAt == null ? "" : b.publishedAt;
+                if (subSortMode == 2) {
+                    int c = db.compareTo(da);
+                    return c != 0 ? c : na.compareToIgnoreCase(nb);
+                }
+                int c = da.compareTo(db);
+                return c != 0 ? c : na.compareToIgnoreCase(nb);
+            }
+        });
+        statusView.setText("Your YouTube subscriptions • " + allSubscriptions.size()
+                + " channels • sorted " + SUB_SORTS[subSortMode] + " • Official YouTube Data API v3 (read-only)");
+        clearList();
+        subsShown = 0;
+        LinearLayout sortRow = new LinearLayout(this);
+        sortRow.setOrientation(LinearLayout.HORIZONTAL);
+        sortRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams srlp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        srlp.bottomMargin = Ui.dp(this, 6);
+        sortRow.setLayoutParams(srlp);
+        TextView count = Ui.text(this, allSubscriptions.size() + " subscribed channels", 12.5f, Ui.MUTED, false);
+        sortRow.addView(count, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        TextView sortBtn = Ui.button(this, "Sort: " + SUB_SORTS[subSortMode] + " ▾", false);
+        sortBtn.setTextSize(12.5f);
+        sortBtn.setPadding(Ui.dp(this, 10), Ui.dp(this, 7), Ui.dp(this, 10), Ui.dp(this, 7));
+        sortBtn.setMinHeight(Ui.dp(this, 38));
+        sortBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showSubSortDialog(); }
+        });
+        sortRow.addView(sortBtn);
+        listContainer.addView(sortRow);
+        appendSubscriptionChunk();
+    }
+
+    private void showSubSortDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Sort subscriptions")
+                .setSingleChoiceItems(SUB_SORTS, subSortMode, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface dialog, int which) {
+                        subSortMode = which;
+                        dialog.dismiss();
+                        if (!allSubscriptions.isEmpty()) renderYouTubeSubscriptions();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     /** Render subscribed channels in chunks so huge subscription lists stay fast and light. */
