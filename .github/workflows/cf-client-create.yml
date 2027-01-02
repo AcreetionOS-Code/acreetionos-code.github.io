@@ -17,4 +17,5 @@ jobs:
           }
           create '{"name":"Acreetion Nextcloud","public":true,"scopes":["openid","profile","email"],"redirect_uris":["https://nextcloud.acreetionos.org/apps/user_oidc/code","https://nextcloud.acreetionos.org/index.php/apps/user_oidc/code","https://cloud.acreetionos.org/apps/user_oidc/code","https://cloud.acreetionos.org/index.php/apps/user_oidc/code"]}'
           create '{"name":"Acreetion Photos","public":true,"scopes":["openid","profile","email"],"redirect_uris":["https://photos.acreetionos.org/auth/login","https://immich.acreetionos.org/auth/login"]}'
+          create '{"name":"Acreetion Music","public":true,"scopes":["openid","profile","email"],"redirect_uris":["https://music.acreetionos.org/oauth/callback"]}'
           create '{"name":"Acreetion Chat","public":true,"scopes":["openid","profile","email"],"redirect_uris":["https://matrix.acreetionos.org/_synapse/client/oidc/callback"]}'
