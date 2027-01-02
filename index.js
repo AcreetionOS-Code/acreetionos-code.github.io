@@ -3189,7 +3189,7 @@ export default {
       else if (url.pathname === '/rocket.svg') repoPath = '/rocket.svg';
       else if (url.pathname === '/account.css' || url.pathname === '/account.js') repoPath = '/account' + url.pathname;
       else if (url.pathname === '/account/account.css' || url.pathname === '/account/account.js') repoPath = url.pathname;
-      else return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      else return Response.redirect('https://acreetionos.org' + url.pathname + url.search, 302);
       let rawRes;
       try {
         rawRes = await fetchAgentReadinessAr(repoPath);
