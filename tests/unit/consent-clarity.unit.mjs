@@ -88,9 +88,15 @@ test('no choice: prompt, no Clarity, no GTM', () => {
 
 test('granted: Clarity tag + GTM load, consentv2 has ad_Storage denied', () => {
   const env = makeEnv({ cookie: 'acreetion-analytics-choice=granted' });
-  const scripts = env.scripts();
-  assert.ok(scripts.includes('https://www.googletagmanager.com/gtm.js?id=GTM-WW9RFH5B'), 'GTM loaded');
-  assert.ok(scripts.includes('https://www.clarity.ms/tag/zfm163rh20'), 'Clarity tag loaded');
+  // Compare parsed URLs (origin + path), not substrings -- the scripts run in
+  // a sandbox where a loose string match would also accept another host.
+  const urls = env.scripts().map((s) => {
+    try { return new URL(s); } catch { return null; }
+  }).filter(Boolean);
+  assert.ok(urls.some((u) => u.origin === 'https://www.googletagmanager.com'
+    && u.pathname === '/gtm.js' && u.searchParams.get('id') === 'GTM-WW9RFH5B'), 'GTM loaded');
+  assert.ok(urls.some((u) => u.origin === 'https://www.clarity.ms'
+    && u.pathname === '/tag/zfm163rh20'), 'Clarity tag loaded');
   assert.equal(env.sandbox.clarity.q.length, 1);
   const [cmd, payload] = env.sandbox.clarity.q[0];
   assert.equal(cmd, 'consentv2');
