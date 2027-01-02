@@ -118,6 +118,15 @@
    "language": null
   },
   {
+   "name": "acreetion-gmsguard",
+   "description": "AcreetionOS acreetion-gmsguard source",
+   "url": "https://github.com/spivanatalie64/acreetion-gmsguard",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Java"
+  },
+  {
    "name": "acreetion-iso",
    "description": "",
    "url": "https://github.com/cobra3282000/acreetion-iso",
@@ -145,6 +154,24 @@
    "language": null
   },
   {
+   "name": "acreetion-phone",
+   "description": "Desktop\u2194phone bridge: GTK4 app and (coming) Android app for SMS and calls over your own LAN. No cloud, no telemetry.",
+   "url": "https://github.com/spivanatalie64/acreetion-phone",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Python"
+  },
+  {
+   "name": "acreetion-player",
+   "description": "AcreetionOS acreetion-player source",
+   "url": "https://github.com/spivanatalie64/acreetion-player",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Java"
+  },
+  {
    "name": "acreetion-surf",
    "description": "AcreetionOS Surf \u2014 WebKitGTK-based surf browser, v2.0.0",
    "url": "https://github.com/spivanatalie64/acreetion-surf",
@@ -161,6 +188,24 @@
    "forks": 0,
    "issues": 3,
    "language": "C"
+  },
+  {
+   "name": "acreetion-tor",
+   "description": "AcreetionOS acreetion-tor source",
+   "url": "https://github.com/spivanatalie64/acreetion-tor",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Java"
+  },
+  {
+   "name": "acreetion-webapps",
+   "description": "AcreetionOS acreetion-webapps source",
+   "url": "https://github.com/spivanatalie64/acreetion-webapps",
+   "stars": 0,
+   "forks": 0,
+   "issues": 0,
+   "language": "Smali"
   },
   {
    "name": "acreetionious",
@@ -195,7 +240,7 @@
    "url": "https://github.com/spivanatalie64/acreetionmediawriter-website",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
+   "issues": 3,
    "language": "HTML"
   },
   {
@@ -402,8 +447,8 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code-acreetionos-terminal",
    "stars": 0,
    "forks": 0,
-   "issues": 2,
-   "language": null
+   "issues": 1,
+   "language": "Rust"
   },
   {
    "name": "acreetionos-code.github.io",
@@ -411,7 +456,7 @@
    "url": "https://github.com/AcreetionOS-Code/acreetionos-code.github.io",
    "stars": 1,
    "forks": 1,
-   "issues": 82,
+   "issues": 45,
    "language": "HTML"
   },
   {
@@ -735,7 +780,7 @@
    "url": "https://github.com/spivanatalie64/acreetionos-server",
    "stars": 0,
    "forks": 0,
-   "issues": 4,
+   "issues": 0,
    "language": "JavaScript"
   },
   {
@@ -3880,22 +3925,22 @@
   }
  ],
  "totals": {
-  "repos": 429,
+  "repos": 434,
   "stars": 7,
   "forks": 16,
-  "open_issues": 518,
+  "open_issues": 477,
   "members": 3
  },
  "per_source": {
   "github-org:AcreetionOS-Code": {
    "repos": 115,
    "stars": 2,
-   "issues": 134
+   "issues": 96
   },
   "github-user:spivanatalie64": {
-   "repos": 277,
+   "repos": 282,
    "stars": 3,
-   "issues": 378
+   "issues": 375
   },
   "github-user:cobra3282000": {
    "repos": 37,
@@ -3920,5 +3965,5 @@
   ]
  },
  "latest_release": null,
- "updated": "2027-01-01T20:02:17.094658+00:00"
+ "updated": "2027-01-02T06:45:26.592907+00:00"
 }
