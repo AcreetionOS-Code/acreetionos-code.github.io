@@ -1,0 +1,25 @@
+name: Check Cloudflare tokens
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Cloudflare tokens and DNS access
+        shell: bash
+        env:
+          T1: ${{ secrets.CLOUDFLARE_TOKEN_GITHUB }}
+          T2: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set +e
+          for name in T1 T2; do
+            tok="${!name}"
+            echo "== $name set=${#tok}"
+            if [ -z "$tok" ]; then continue; fi
+            echo -n "verify: "; curl -s --max-time 20 -H "Authorization: Bearer $tok" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -c '{success,errors,result}'
+            z=$(curl -s --max-time 20 -H "Authorization: Bearer $tok" "https://api.cloudflare.com/client/v4/zones?name=acreetionos.org")
+            echo -n "zones: "; echo "$z" | jq -c '{success,errors,result:[.result[]?|{id,name,status}]}'
+            zid=$(echo "$z" | jq -r '.result[0].id // empty')
+            if [ -n "$zid" ]; then
+              echo -n "dns: "; curl -s --max-time 20 -H "Authorization: Bearer $tok" "https://api.cloudflare.com/client/v4/zones/$zid/dns_records?name=fdroid.acreetionos.org" | jq -c '{success,errors,result:[.result[]?|{id,type,name,content,proxied,ttl}]}'
+            fi
+          done
